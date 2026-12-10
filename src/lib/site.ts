@@ -1,0 +1,56 @@
+export const SITE = {
+  name: "ScopePilot AI",
+  tagline: "Win Better Clients. Deliver With Confidence.",
+  description:
+    "ScopePilot AI helps web designers, video editors and creative studios turn client briefs into clear, priced proposals with a protected scope.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://scopepilot.ai",
+  email: "hello@scopepilot.ai",
+  founded: "2026",
+};
+
+export const NAV = [
+  { href: "/features", label: "Features" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/templates", label: "Templates" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/resources", label: "Resources" },
+];
+
+export const FOOTER_GROUPS = [
+  {
+    title: "Product",
+    links: [
+      { href: "/features", label: "Features" },
+      { href: "/how-it-works", label: "How it works" },
+      { href: "/templates", label: "Proposal templates" },
+      { href: "/pricing", label: "Pricing" },
+      { href: "/tools", label: "Free tools" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { href: "/resources", label: "Blog and guides" },
+      { href: "/help", label: "Help center" },
+      { href: "/resources/proposal-checklist", label: "Proposal checklist" },
+      { href: "/resources/scope-creep", label: "Scope creep guide" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact" },
+      { href: "/editorial", label: "Editorial policy" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { href: "/privacy", label: "Privacy policy" },
+      { href: "/terms", label: "Terms of service" },
+      { href: "/cookies", label: "Cookie policy" },
+      { href: "/refund-policy", label: "Refund policy" },
+    ],
+  },
+];

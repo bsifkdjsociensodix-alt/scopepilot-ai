@@ -1,0 +1,56 @@
+import Link from "next/link";
+import { FOOTER_GROUPS, SITE } from "@/lib/site";
+import { IconLogo } from "./icons";
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-24 border-t border-line bg-surface-sunken">
+      <div className="shell py-14">
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+          <div>
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="text-accent">
+                <IconLogo className="h-7 w-7" />
+              </span>
+              <span className="text-[15px] font-semibold tracking-tight">{SITE.name}</span>
+            </Link>
+            <p className="mt-3 max-w-xs text-sm leading-6 text-text-muted">
+              A proposal workspace for freelancers and creative studios. Clear scope, fair price,
+              fewer surprises.
+            </p>
+            <p className="mt-4 text-[13px] text-text-faint">
+              <a href={`mailto:${SITE.email}`} className="hover:text-text">
+                {SITE.email}
+              </a>
+            </p>
+          </div>
+          {FOOTER_GROUPS.map((group) => (
+            <nav key={group.title} aria-label={group.title}>
+              <h2 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-text-faint">
+                {group.title}
+              </h2>
+              <ul className="mt-3 space-y-2.5">
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-sm text-text-muted hover:text-text">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-text-faint sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {SITE.name}. Built and maintained in the open.
+          </p>
+          <p>
+            ScopePilot AI is a trading name for this project. No customer counts, reviews or
+            certifications are claimed on this site.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

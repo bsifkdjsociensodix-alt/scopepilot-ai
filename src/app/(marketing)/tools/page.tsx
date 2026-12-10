@@ -1,0 +1,118 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Breadcrumbs, ButtonLink, JsonLd } from "@/components/ui";
+import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconSpark } from "@/components/icons";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Free tools for freelance proposals and pricing",
+  description:
+    "Six free tools for freelancers: pricing calculator, quote generator, scope generator, timeline generator, service description writer and client email writer. No email wall.",
+  alternates: { canonical: "/tools" },
+};
+
+const TOOLS = [
+  {
+    href: "/tools/pricing-calculator",
+    icon: <IconCalc />,
+    name: "Freelance pricing calculator",
+    body: "Fixed or hourly price with discount, tax estimate, deposit and the effective hourly rate. Works offline.",
+    note: "No AI",
+  },
+  {
+    href: "/tools/quote-generator",
+    icon: <IconDoc />,
+    name: "Professional quote generator",
+    body: "Itemised quote with client detail, currency, validity date and a printable layout.",
+    note: "No AI",
+  },
+  {
+    href: "/tools/scope-generator",
+    icon: <IconScope />,
+    name: "Project scope generator",
+    body: "Turn a project title and deliverable list into a scope statement with an out-of-scope clause.",
+    note: "Demo writer",
+  },
+  {
+    href: "/tools/timeline-generator",
+    icon: <IconClock />,
+    name: "Project timeline generator",
+    body: "A four-phase plan with week ranges, based on your timeline and deliverables.",
+    note: "Demo writer",
+  },
+  {
+    href: "/tools/service-description",
+    icon: <IconSpark />,
+    name: "Service description writer",
+    body: "A short, plain service description for a website or proposal section.",
+    note: "Demo writer",
+  },
+  {
+    href: "/tools/email-writer",
+    icon: <IconDoc />,
+    name: "Client email and follow-up writer",
+    body: "A proposal email or a polite follow-up, with a clear ask and no pressure tactics.",
+    note: "Demo writer",
+  },
+];
+
+export default function ToolsPage() {
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Free tools",
+          url: `${SITE.url}/tools`,
+          hasPart: TOOLS.map((t) => ({ "@type": "WebPage", name: t.name, url: `${SITE.url}${t.href}` })),
+        }}
+      />
+      <div className="border-b border-line bg-surface-sunken">
+        <div className="shell py-12">
+          <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Free tools" }]} />
+          <h1 className="display mt-4 max-w-3xl text-4xl">Six tools, no email wall</h1>
+          <p className="mt-3 max-w-2xl text-[16px] leading-7 text-text-muted">
+            Each tool does one job and shows the result on the page. The two calculators run fully in
+            your browser. The four writing tools use a rules-based demo writer, or a live provider if
+            the site owner adds a server key.
+          </p>
+        </div>
+      </div>
+
+      <section className="shell py-12">
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {TOOLS.map((t) => (
+            <li key={t.href}>
+              <Link href={t.href} className="card flex h-full items-start gap-4 p-5 hover:bg-surface-sunken">
+                <span className="mt-0.5 text-accent">{t.icon}</span>
+                <span className="flex-1">
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="text-[14px] font-semibold">{t.name}</span>
+                    <span className="shrink-0 rounded-pill border border-line px-2 py-0.5 text-[10px] text-text-faint">
+                      {t.note}
+                    </span>
+                  </span>
+                  <span className="mt-1 block text-[13px] leading-6 text-text-muted">{t.body}</span>
+                  <span className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-accent-strong">
+                    Open tool
+                    <IconArrow className="h-3.5 w-3.5" />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 rounded-card border border-line bg-white p-5">
+          <p className="text-[13px] leading-6 text-text-muted">
+            Need the whole document? The workspace combines these outputs into a proposal with
+            milestones, revision limits and a print-ready layout.
+          </p>
+          <ButtonLink href="/app/proposals/new" className="mt-3">
+            Build a full proposal
+          </ButtonLink>
+        </div>
+      </section>
+    </>
+  );
+}

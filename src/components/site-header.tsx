@@ -1,0 +1,88 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { NAV, SITE } from "@/lib/site";
+import { IconLogo } from "./icons";
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,white_92%,transparent)] backdrop-blur">
+      <div className="shell flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
+          <span className="text-accent">
+            <IconLogo className="h-7 w-7" />
+          </span>
+          <span className="text-[15px] font-semibold tracking-tight">{SITE.name}</span>
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="nav-link"
+              aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link href="/app" className="btn btn-ghost hidden sm:inline-flex">
+            Open workspace
+          </Link>
+          <Link href="/app/proposals/new" className="btn btn-primary hidden sm:inline-flex">
+            New proposal
+          </Link>
+          <button
+            type="button"
+            className="btn btn-ghost md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {open ? (
+        <div id="mobile-nav" className="border-t border-line bg-white md:hidden">
+          <nav aria-label="Mobile" className="shell flex flex-col py-3">
+            {NAV.map((item) => (
+              <Link key={item.href} href={item.href} className="nav-link py-2.5">
+                {item.label}
+              </Link>
+            ))}
+            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-line pt-3">
+              <Link href="/app" className="btn btn-ghost">
+                Workspace
+              </Link>
+              <Link href="/app/proposals/new" className="btn btn-primary">
+                New proposal
+              </Link>
+            </div>
+          </nav>
+        </div>
+      ) : null}
+    </header>
+  );
+}

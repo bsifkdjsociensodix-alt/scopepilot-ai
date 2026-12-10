@@ -1,0 +1,539 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { ProposalDocument } from "@/components/proposal-document";
+import { Badge, ButtonLink, Eyebrow, JsonLd, SectionHead } from "@/components/ui";
+import {
+  IconArrow,
+  IconCalc,
+  IconCheck,
+  IconClock,
+  IconDoc,
+  IconLayers,
+  IconScope,
+  IconShield,
+  IconSpark,
+} from "@/components/icons";
+import { SAMPLE_PROPOSAL } from "@/lib/sample";
+import { SITE } from "@/lib/site";
+import { TEMPLATES } from "@/lib/templates";
+
+export const metadata: Metadata = {
+  title: "Proposal software for web designers and video editors",
+  description:
+    "ScopePilot AI turns a client brief into a clear, priced proposal with deliverables, milestones, revision limits and change-request rules. Built for web designers, video editors and creative studios.",
+  alternates: { canonical: "/" },
+};
+
+const FAQS = [
+  {
+    q: "Is ScopePilot AI a chat bot that writes proposals?",
+    a: "No. The proposal is a structured document: sections, deliverables, a priced table, milestones, revision limits and exclusions. Text generation is one part. The scope record is the product.",
+  },
+  {
+    q: "Does it work without an AI provider key?",
+    a: "Yes. The workspace runs in demo mode with a rules-based writer, and every demo output is labelled. If you add a provider key on the server, the same interface uses the live model.",
+  },
+  {
+    q: "Where is my client data stored?",
+    a: "In this build, proposals and clients are stored in your browser's local storage on your device. There is no shared server database. Export a PDF for your records before you clear browser data.",
+  },
+  {
+    q: "Can I price a project with hourly rates?",
+    a: "Yes. Choose fixed, hourly or milestone pricing. The calculator applies your discount and an estimated tax rate that you set. ScopePilot does not supply tax rates for you.",
+  },
+  {
+    q: "Do you guarantee that clients will accept?",
+    a: "No. We do not claim close rates, customer numbers or reviews. ScopePilot gives you a clearer document and a written change process. Results depend on your work and your client.",
+  },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: SITE.name,
+            url: SITE.url,
+            email: SITE.email,
+            foundingDate: SITE.founded,
+            description: SITE.description,
+            sameAs: [],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: SITE.name,
+            url: SITE.url,
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: SITE.name,
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            description: SITE.description,
+            url: SITE.url,
+            featureList: [
+              "Proposal scope generation",
+              "Pricing calculator",
+              "Proposal editor with live preview",
+              "Milestones and revision policy",
+              "PDF export",
+            ],
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: FAQS.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ]}
+      />
+
+      {/* Hero */}
+      <section className="border-b border-line bg-ink-900 text-text-inverse">
+        <div className="shell grid gap-12 py-14 lg:grid-cols-[1.02fr_1fr] lg:items-center lg:py-20">
+          <div>
+            <span className="eyebrow text-[#b6aef7]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#b6aef7]" />
+              For web designers, video editors and studios
+            </span>
+            <h1 className="display mt-5 text-[40px] sm:text-[56px] lg:text-[62px]">
+              Win better clients.
+              <br />
+              <span className="text-[#c9c2fb]">Deliver with confidence.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-[16px] leading-7 text-[#b9c1d4]">
+              ScopePilot AI turns a client brief into a proposal that names the deliverables, the
+              price, the milestones and the point where new work becomes paid work. One document.
+              No ambiguity.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/app/proposals/new" className="btn btn-primary px-5">
+                Build a proposal
+                <IconArrow />
+              </Link>
+              <Link
+                href="/templates"
+                className="btn border-[#2b3348] bg-transparent text-text-inverse hover:bg-[#182034]"
+              >
+                See templates
+              </Link>
+            </div>
+            <p className="mt-5 text-[13px] text-[#8f99b1]">
+              No account needed. Demo mode uses a rules-based writer and says so.
+            </p>
+            <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t border-[#232c42] pt-6 text-[13px] sm:grid-cols-3">
+              <div>
+                <dt className="text-[#8f99b1]">Scope guard</dt>
+                <dd className="mt-1 font-medium">Includes and excludes</dd>
+              </div>
+              <div>
+                <dt className="text-[#8f99b1]">Pricing</dt>
+                <dd className="mt-1 font-medium">Fixed, hourly, milestone</dd>
+              </div>
+              <div>
+                <dt className="text-[#8f99b1]">Output</dt>
+                <dd className="mt-1 font-medium">Print-ready PDF</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="relative">
+            <div
+              className="absolute -inset-6 rounded-2xl border border-[#252e45] bg-[#111a2c]"
+              aria-hidden="true"
+            />
+            <div className="relative">
+              <div className="mb-3 flex items-center justify-between px-1">
+                <span className="text-[11px] uppercase tracking-[0.16em] text-[#8f99b1]">
+                  Live document preview
+                </span>
+                <Badge tone="accent">Sample data</Badge>
+              </div>
+              <div className="max-h-[520px] overflow-hidden rounded-xl bg-white shadow-pop">
+                <ProposalDocument proposal={SAMPLE_PROPOSAL} layout="editorial" compact />
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <div className="rounded-lg border border-[#252e45] bg-[#111a2c] p-3">
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#8f99b1]">
+                    Revision limit
+                  </p>
+                  <p className="mt-1 text-sm font-medium">2 rounds included</p>
+                </div>
+                <div className="rounded-lg border border-[#252e45] bg-[#111a2c] p-3">
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#8f99b1]">
+                    Extra round
+                  </p>
+                  <p className="mt-1 text-sm font-medium">$300, quoted first</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Problem */}
+      <section className="shell py-16 sm:py-20">
+        <SectionHead
+          eyebrow="The margin leak"
+          title="Most proposal problems start before the work does"
+          lead="Unbilled work rarely comes from a bad rate. It comes from a document that does not say what is included, how many revisions are covered, or what happens when the request changes."
+        />
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {[
+            {
+              icon: <IconScope />,
+              title: "The scope is a paragraph",
+              body: "A paragraph cannot be checked. A counted list of deliverables can. ScopePilot makes every item a line with a name.",
+            },
+            {
+              icon: <IconClock />,
+              title: "Revisions are unlimited in practice",
+              body: "If the proposal does not set a round limit and a price, each new comment is free labour. The document sets the limit in writing.",
+            },
+            {
+              icon: <IconShield />,
+              title: "Change requests feel rude",
+              body: "A change-request path in the proposal turns an awkward conversation into a normal, expected step in the process.",
+            },
+          ].map((card) => (
+            <div key={card.title} className="card p-6">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent-strong">
+                {card.icon}
+              </span>
+              <h3 className="mt-4 text-[15px] font-semibold">{card.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-text-muted">{card.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Product */}
+      <section className="border-y border-line bg-surface-sunken py-16 sm:py-20">
+        <div className="shell">
+          <SectionHead
+            eyebrow="How the workspace works"
+            title="Brief in. Protected scope out."
+            lead="The flow is short on purpose. You describe the project once, then edit the document that the client will read."
+          />
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {[
+              {
+                step: "01",
+                icon: <IconDoc />,
+                title: "Describe the project",
+                body: "Client, services, deliverables, exclusions, timeline and budget. Pick a template for your niche to prefill the structure.",
+                link: { href: "/app/proposals/new", label: "Open the builder" },
+              },
+              {
+                step: "02",
+                icon: <IconCalc />,
+                title: "Price it in the open",
+                body: "Fixed, hourly or milestone pricing. Add discounts and an estimated tax rate you control. See the effective hourly rate before you send.",
+                link: { href: "/tools/pricing-calculator", label: "Try the calculator" },
+              },
+              {
+                step: "03",
+                icon: <IconLayers />,
+                title: "Edit and export",
+                body: "Reorder sections, rewrite any line, switch theme, autosave, then export a print-ready PDF that matches the preview.",
+                link: { href: "/features", label: "See all features" },
+              },
+            ].map((s) => (
+              <div key={s.step} className="card flex flex-col p-6">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-accent">
+                    {s.icon}
+                  </span>
+                  <span className="tabular text-xs text-text-faint">{s.step}</span>
+                </div>
+                <h3 className="mt-4 text-[15px] font-semibold">{s.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-text-muted">{s.body}</p>
+                <Link
+                  href={s.link.href}
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-strong hover:underline"
+                >
+                  {s.link.label}
+                  <IconArrow />
+                </Link>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-card border border-line bg-surface">
+            <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
+              <div className="p-7 sm:p-9">
+                <Eyebrow>Scope creep protection</Eyebrow>
+                <h3 className="mt-3 text-2xl font-semibold tracking-tight">
+                  Four lists that end the “one quick change” problem
+                </h3>
+                <ul className="mt-5 space-y-3.5">
+                  {[
+                    ["Included work", "Named deliverables, counted in the proposal."],
+                    ["Excluded work", "A written list, so silence is not agreement."],
+                    ["Paid revisions", "A round limit and a price per extra round."],
+                    ["Change requests", "New work is quoted before it starts."],
+                  ].map(([title, body]) => (
+                    <li key={title} className="flex gap-3">
+                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-strong">
+                        <IconCheck className="h-3 w-3" />
+                      </span>
+                      <div>
+                        <p className="text-sm font-medium">{title}</p>
+                        <p className="text-sm leading-6 text-text-muted">{body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <ButtonLink href="/how-it-works" variant="ghost" className="mt-6">
+                  See the full flow
+                </ButtonLink>
+              </div>
+              <div className="border-t border-line bg-surface-sunken p-5 sm:p-7 lg:border-l lg:border-t-0">
+                <div className="grid gap-3">
+                  <ScopeRow
+                    tone="included"
+                    label="Included"
+                    items={["5 page designs", "Responsive build", "Basic SEO fields"]}
+                  />
+                  <ScopeRow
+                    tone="excluded"
+                    label="Not included"
+                    items={["Copywriting", "Stock licences", "Extra pages"]}
+                  />
+                  <ScopeRow
+                    tone="change"
+                    label="Change request"
+                    items={["New page +$450", "Extra revision +$300"]}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Templates */}
+      <section className="shell py-16 sm:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHead
+            eyebrow="Templates"
+            title="Structures, not colour swaps"
+            lead="Each template has its own section order and default scope list, written for one kind of work. You edit every line."
+          />
+          <ButtonLink href="/templates" variant="ghost">
+            All eight templates
+          </ButtonLink>
+        </div>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {TEMPLATES.map((t) => (
+            <li key={t.slug}>
+              <Link
+                href={`/templates/${t.slug}`}
+                className="card group flex h-full flex-col p-5 transition-colors hover:border-[var(--line-strong)] hover:bg-surface-sunken"
+              >
+                <span className="text-[11px] uppercase tracking-[0.12em] text-text-faint">
+                  {t.category}
+                </span>
+                <span className="mt-2 text-[15px] font-semibold leading-snug">{t.name}</span>
+                <span className="mt-2 flex-1 text-[13px] leading-6 text-text-muted">
+                  {t.tagline}
+                </span>
+                <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-accent-strong">
+                  Preview
+                  <IconArrow className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+
+
+      {/* Free tools */}
+      <section className="border-t border-line bg-surface-sunken py-16 sm:py-20">
+        <div className="shell">
+          <SectionHead
+            eyebrow="Free tools"
+            title="Useful before you sign up"
+            lead="Each tool does one job and gives you the output on the page. No email wall."
+          />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                href: "/tools/pricing-calculator",
+                icon: <IconCalc />,
+                title: "Freelance pricing calculator",
+                body: "Fixed or hourly price, discount, tax estimate and the effective hourly rate.",
+              },
+              {
+                href: "/tools/scope-generator",
+                icon: <IconScope />,
+                title: "Project scope generator",
+                body: "Turn a short project note into an included and excluded work list.",
+              },
+              {
+                href: "/tools/email-writer",
+                icon: <IconSpark />,
+                title: "Client email writer",
+                body: "A short email that sends the proposal and asks for a clear reply.",
+              },
+            ].map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="card flex items-start gap-4 p-5 hover:bg-white"
+              >
+                <span className="mt-0.5 text-accent">{tool.icon}</span>
+                <span>
+                  <span className="block text-sm font-semibold">{tool.title}</span>
+                  <span className="mt-1 block text-[13px] leading-6 text-text-muted">
+                    {tool.body}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing preview */}
+      <section className="shell py-16 sm:py-20">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div>
+            <SectionHead
+              eyebrow="Pricing"
+              title="A free workspace that stays useful"
+              lead="Start with the full proposal flow at no cost. Paid plans are planned for teams that need shared access and unlimited client delivery. Nothing is charged in this build."
+            />
+            <ButtonLink href="/pricing" variant="ghost" className="mt-6">
+              Read the pricing page
+            </ButtonLink>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="card p-6">
+              <p className="text-sm font-semibold">Free workspace</p>
+              <p className="mt-1 text-3xl font-semibold tracking-tight">
+                $0
+                <span className="ml-1 text-sm font-normal text-text-muted">to start</span>
+              </p>
+              <ul className="mt-4 space-y-2 text-[13px] text-text-muted">
+                <li className="flex gap-2"><IconCheck className="mt-1 h-3.5 w-3.5 text-positive" /> 3 active proposals</li>
+                <li className="flex gap-2"><IconCheck className="mt-1 h-3.5 w-3.5 text-positive" /> All eight templates</li>
+                <li className="flex gap-2"><IconCheck className="mt-1 h-3.5 w-3.5 text-positive" /> Pricing calculator</li>
+                <li className="flex gap-2"><IconCheck className="mt-1 h-3.5 w-3.5 text-positive" /> PDF export</li>
+              </ul>
+            </div>
+            <div className="card border-[#cfc7fa] bg-accent-soft/60 p-6">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-semibold">Studio</p>
+                <Badge tone="accent">Planned</Badge>
+              </div>
+              <p className="mt-1 text-3xl font-semibold tracking-tight">
+                $19
+                <span className="ml-1 text-sm font-normal text-text-muted">/ month</span>
+              </p>
+              <ul className="mt-4 space-y-2 text-[13px] text-text-muted">
+                <li>Unlimited proposals</li>
+                <li>Custom brand and logo on documents</li>
+                <li>Client history and shared templates</li>
+                <li>Priority support</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="border-t border-line bg-surface-sunken py-16 sm:py-20">
+        <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <SectionHead eyebrow="Questions" title="Read this before you rely on it" />
+          <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
+            {FAQS.map((f) => (
+              <details key={f.q} className="group px-5 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium">
+                  {f.q}
+                  <span className="text-text-faint transition-transform group-open:rotate-45">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </span>
+                </summary>
+                <p className="mt-2 pr-8 text-sm leading-6 text-text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="shell py-16">
+        <div className="rounded-card border border-[#232c42] bg-ink-900 px-6 py-12 text-center text-text-inverse sm:px-12">
+          <h2 className="display mx-auto max-w-2xl text-3xl sm:text-4xl">
+            Start with the next proposal, not a sales call
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-[#b9c1d4]">
+            The builder takes about ten minutes. Your draft is saved in this browser as you type.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link href="/app/proposals/new" className="btn btn-primary px-5">
+              Build a proposal
+              <IconArrow />
+            </Link>
+            <Link
+              href="/tools/pricing-calculator"
+              className="btn border-[#2b3348] bg-transparent text-text-inverse hover:bg-[#182034]"
+            >
+              Price a project first
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ScopeRow({
+  tone,
+  label,
+  items,
+}: {
+  tone: "included" | "excluded" | "change";
+  label: string;
+  items: string[];
+}) {
+  const style = {
+    included: "border-[#cfe9dd] bg-[#f4fbf8]",
+    excluded: "border-line bg-white",
+    change: "border-[#ded6fb] bg-[#f8f6ff]",
+  }[tone];
+  return (
+    <div className={`rounded-lg border p-4 ${style}`}>
+      <div className="flex items-center justify-between">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted">
+          {label}
+        </p>
+        <span className="tabular text-[11px] text-text-faint">{items.length}</span>
+      </div>
+      <ul className="mt-2 flex flex-wrap gap-1.5">
+        {items.map((i) => (
+          <li
+            key={i}
+            className="rounded-md border border-line bg-white px-2 py-1 text-[12px] text-text-muted"
+          >
+            {i}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
