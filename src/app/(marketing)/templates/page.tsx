@@ -4,6 +4,7 @@ import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
 import { IconArrow } from "@/components/icons";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
+import { categoryTone, TONE } from "@/lib/tones";
 
 export const metadata: Metadata = {
   title: "Proposal templates for web design, video and creative work",
@@ -44,9 +45,14 @@ export default function TemplatesPage() {
       <section className="shell py-12">
         <ul className="grid gap-4 md:grid-cols-2">
           {TEMPLATES.map((t) => (
-            <li key={t.slug} className="card flex flex-col p-6">
+            <li
+              key={t.slug}
+              className={`card flex flex-col border-l-2 p-6 ${TONE[categoryTone(t.category)].border}`}
+            >
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[11px] uppercase tracking-[0.12em] text-text-faint">
+                <span
+                  className={`rounded-pill border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] ${TONE[categoryTone(t.category)].badge}`}
+                >
                   {t.category}
                 </span>
                 <span className="text-[11px] text-text-faint">

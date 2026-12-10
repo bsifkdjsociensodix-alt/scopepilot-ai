@@ -2,6 +2,19 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.2.0] — 2026-12-10
+
+### Changed
+
+- Design refresh: added a restrained second palette (teal, amber, coral, sky, rose) used for
+  categories, stat cards and status accents. The primary violet stays for actions only.
+- Home hero: soft colour wash, gradient rule and a calmer frame around the document preview.
+- Template pages: colour-coded category chips, a coloured top rule and a compact facts strip.
+- Workspace dashboard: coloured stat cards and category dots on template shortcuts.
+- Features, tools and footer: consistent colour-coded icon tiles and a thin gradient rule.
+- Deployed the site on Cloudflare Workers and pinned Next.js 16.4.6 after 16.5.1 crashed in the
+  Worker bundle.
+
 ## [0.1.0] — 2026-12-10
 
 ### Added

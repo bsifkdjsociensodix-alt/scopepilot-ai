@@ -16,6 +16,7 @@ import {
 import { SAMPLE_PROPOSAL } from "@/lib/sample";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
+import { categoryTone, TONE } from "@/lib/tones";
 
 export const metadata: Metadata = {
   title: "Proposal software for web designers and video editors",
@@ -98,8 +99,10 @@ export default function HomePage() {
       />
 
       {/* Hero */}
-      <section className="border-b border-line bg-ink-900 text-text-inverse">
-        <div className="shell grid gap-12 py-14 lg:grid-cols-[1.02fr_1fr] lg:items-center lg:py-20">
+      <section className="relative overflow-hidden border-b border-line bg-ink-900 text-text-inverse">
+        <span className="hero-glow" aria-hidden="true" />
+        <div className="gradient-rule absolute inset-x-0 top-0" aria-hidden="true" />
+        <div className="shell relative grid gap-12 py-16 lg:grid-cols-[1.02fr_1fr] lg:items-center lg:py-24">
           <div>
             <span className="eyebrow text-[#b6aef7]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#b6aef7]" />
@@ -146,11 +149,12 @@ export default function HomePage() {
             </dl>
           </div>
 
-          <div className="relative">
+                      <div className="relative">
             <div
               className="absolute -inset-6 rounded-2xl border border-[#252e45] bg-[#111a2c]"
               aria-hidden="true"
             />
+
             <div className="relative">
               <div className="mb-3 flex items-center justify-between px-1">
                 <span className="text-[11px] uppercase tracking-[0.16em] text-[#8f99b1]">
@@ -191,24 +195,33 @@ export default function HomePage() {
           {[
             {
               icon: <IconScope />,
+              tone: "violet" as const,
+              tag: "Scope",
               title: "The scope is a paragraph",
               body: "A paragraph cannot be checked. A counted list of deliverables can. ScopePilot makes every item a line with a name.",
             },
             {
               icon: <IconClock />,
+              tone: "amber" as const,
+              tag: "Revisions",
               title: "Revisions are unlimited in practice",
               body: "If the proposal does not set a round limit and a price, each new comment is free labour. The document sets the limit in writing.",
             },
             {
               icon: <IconShield />,
+              tone: "teal" as const,
+              tag: "Changes",
               title: "Change requests feel rude",
               body: "A change-request path in the proposal turns an awkward conversation into a normal, expected step in the process.",
             },
           ].map((card) => (
-            <div key={card.title} className="card p-6">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent-strong">
-                {card.icon}
-              </span>
+            <div key={card.title} className="card-tone p-6">
+              <div className="flex items-center justify-between">
+                <span className={`icon-tile ${TONE[card.tone].tile}`}>{card.icon}</span>
+                <span className={`text-[10px] font-semibold uppercase tracking-[0.16em] ${TONE[card.tone].text}`}>
+                  {card.tag}
+                </span>
+              </div>
               <h3 className="mt-4 text-[15px] font-semibold">{card.title}</h3>
               <p className="mt-2 text-sm leading-6 text-text-muted">{card.body}</p>
             </div>
@@ -228,6 +241,7 @@ export default function HomePage() {
             {[
               {
                 step: "01",
+                tone: "violet" as const,
                 icon: <IconDoc />,
                 title: "Describe the project",
                 body: "Client, services, deliverables, exclusions, timeline and budget. Pick a template for your niche to prefill the structure.",
@@ -235,6 +249,7 @@ export default function HomePage() {
               },
               {
                 step: "02",
+                tone: "teal" as const,
                 icon: <IconCalc />,
                 title: "Price it in the open",
                 body: "Fixed, hourly or milestone pricing. Add discounts and an estimated tax rate you control. See the effective hourly rate before you send.",
@@ -242,18 +257,17 @@ export default function HomePage() {
               },
               {
                 step: "03",
+                tone: "amber" as const,
                 icon: <IconLayers />,
                 title: "Edit and export",
                 body: "Reorder sections, rewrite any line, switch theme, autosave, then export a print-ready PDF that matches the preview.",
                 link: { href: "/features", label: "See all features" },
               },
             ].map((s) => (
-              <div key={s.step} className="card flex flex-col p-6">
+              <div key={s.step} className="card-tone flex flex-col p-6">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-accent">
-                    {s.icon}
-                  </span>
-                  <span className="tabular text-xs text-text-faint">{s.step}</span>
+                  <span className={`icon-tile !h-9 !w-9 ${TONE[s.tone].tile}`}>{s.icon}</span>
+                  <span className={`tabular text-xs ${TONE[s.tone].text}`}>{s.step}</span>
                 </div>
                 <h3 className="mt-4 text-[15px] font-semibold">{s.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-6 text-text-muted">{s.body}</p>
@@ -338,9 +352,10 @@ export default function HomePage() {
             <li key={t.slug}>
               <Link
                 href={`/templates/${t.slug}`}
-                className="card group flex h-full flex-col p-5 transition-colors hover:border-[var(--line-strong)] hover:bg-surface-sunken"
+                className="card-tone group flex h-full flex-col p-5"
               >
-                <span className="text-[11px] uppercase tracking-[0.12em] text-text-faint">
+                <span className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-text-faint">
+                  <span className={`h-1.5 w-1.5 rounded-full ${TONE[categoryTone(t.category)].dot}`} />
                   {t.category}
                 </span>
                 <span className="mt-2 text-[15px] font-semibold leading-snug">{t.name}</span>
@@ -372,18 +387,21 @@ export default function HomePage() {
               {
                 href: "/tools/pricing-calculator",
                 icon: <IconCalc />,
+                tile: TONE.teal.tile,
                 title: "Freelance pricing calculator",
                 body: "Fixed or hourly price, discount, tax estimate and the effective hourly rate.",
               },
               {
                 href: "/tools/scope-generator",
                 icon: <IconScope />,
+                tile: TONE.violet.tile,
                 title: "Project scope generator",
                 body: "Turn a short project note into an included and excluded work list.",
               },
               {
                 href: "/tools/email-writer",
                 icon: <IconSpark />,
+                tile: TONE.amber.tile,
                 title: "Client email writer",
                 body: "A short email that sends the proposal and asks for a clear reply.",
               },
@@ -391,9 +409,9 @@ export default function HomePage() {
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="card flex items-start gap-4 p-5 hover:bg-white"
+                className="card-tone flex items-start gap-4 p-5"
               >
-                <span className="mt-0.5 text-accent">{tool.icon}</span>
+                <span className={`icon-tile !h-9 !w-9 shrink-0 ${tool.tile}`}>{tool.icon}</span>
                 <span>
                   <span className="block text-sm font-semibold">{tool.title}</span>
                   <span className="mt-1 block text-[13px] leading-6 text-text-muted">

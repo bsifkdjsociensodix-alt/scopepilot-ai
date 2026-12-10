@@ -7,6 +7,7 @@ import { IconArrow, IconDoc, IconPlus, IconUsers } from "@/components/icons";
 import { formatMoney } from "@/lib/pricing";
 import { useWorkspace } from "@/lib/store";
 import { TEMPLATES } from "@/lib/templates";
+import { categoryTone, TONE } from "@/lib/tones";
 
 export default function WorkspaceOverview() {
   const { proposals, clients } = useWorkspace();
@@ -36,13 +37,13 @@ export default function WorkspaceOverview() {
 
       <dl className="mt-6 grid gap-3 sm:grid-cols-3">
         {[
-          { label: "Active proposals", value: String(active.length), note: "Draft or sent" },
-          { label: "Value in play", value: formatMoney(pipeline, "USD"), note: "Sum of budgets, mixed currencies not converted" },
-          { label: "Accepted value", value: formatMoney(won, "USD"), note: `${accepted.length} accepted proposal${accepted.length === 1 ? "" : "s"}` },
+          { label: "Active proposals", value: String(active.length), note: "Draft or sent", border: "border-l-accent", tone: "text-accent-strong" },
+          { label: "Value in play", value: formatMoney(pipeline, "USD"), note: "Sum of budgets, mixed currencies not converted", border: "border-l-teal", tone: "text-teal" },
+          { label: "Accepted value", value: formatMoney(won, "USD"), note: `${accepted.length} accepted proposal${accepted.length === 1 ? "" : "s"}`, border: "border-l-amber", tone: "text-amber" },
         ].map((stat) => (
-          <div key={stat.label} className="card p-4">
+          <div key={stat.label} className={`card border-l-2 p-4 ${stat.border}`}>
             <dt className="text-[12px] font-medium text-text-faint">{stat.label}</dt>
-            <dd className="tabular mt-1.5 text-xl font-semibold">{stat.value}</dd>
+            <dd className={`tabular mt-1.5 text-xl font-semibold ${stat.tone}`}>{stat.value}</dd>
             <p className="mt-1 text-[11px] leading-4 text-text-faint">{stat.note}</p>
           </div>
         ))}
@@ -103,7 +104,10 @@ export default function WorkspaceOverview() {
                     href={`/app/proposals/new?template=${t.slug}`}
                     className="card flex items-center justify-between gap-3 p-3.5 text-[13px] hover:bg-surface-sunken"
                   >
-                    <span className="font-medium">{t.name}</span>
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${TONE[categoryTone(t.category)].dot}`} />
+                      <span className="truncate font-medium">{t.name}</span>
+                    </span>
                     <IconArrow className="h-3.5 w-3.5 shrink-0 text-text-faint" />
                   </Link>
                 </li>

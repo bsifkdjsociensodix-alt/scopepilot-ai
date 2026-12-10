@@ -7,6 +7,7 @@ import { IconArrow, IconCheck } from "@/components/icons";
 import { createProposal, emptyBrief } from "@/lib/generator";
 import { SITE } from "@/lib/site";
 import { TEMPLATES, getTemplate } from "@/lib/templates";
+import { categoryTone, TONE } from "@/lib/tones";
 
 export function generateStaticParams() {
   return TEMPLATES.map((t) => ({ slug: t.slug }));
@@ -102,7 +103,8 @@ export default async function TemplatePage({ params }: { params: Promise<{ slug:
         ]}
       />
 
-      <div className="border-b border-line bg-surface-sunken">
+      <div className="relative border-b border-line bg-surface-sunken">
+        <div className={`absolute inset-x-0 top-0 h-1 ${TONE[categoryTone(t.category)].dot}`} aria-hidden="true" />
         <div className="shell py-10 sm:py-14">
           <Breadcrumbs
             items={[
@@ -114,7 +116,11 @@ export default async function TemplatePage({ params }: { params: Promise<{ slug:
           <div className="mt-4 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="accent">{t.category}</Badge>
+                <span
+                  className={`rounded-pill border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] ${TONE[categoryTone(t.category)].badge}`}
+                >
+                  {t.category}
+                </span>
                 <Badge>{t.layout} layout</Badge>
                 <Badge>Updated {t.updated}</Badge>
               </div>
@@ -129,23 +135,20 @@ export default async function TemplatePage({ params }: { params: Promise<{ slug:
                   Jump to preview
                 </a>
               </div>
-              <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-line pt-5 text-[13px] sm:grid-cols-4">
-                <div>
-                  <dt className="text-text-faint">Sections</dt>
-                  <dd className="tabular mt-0.5 font-medium">{t.sectionPlan.length}</dd>
-                </div>
-                <div>
-                  <dt className="text-text-faint">Deliverables</dt>
-                  <dd className="tabular mt-0.5 font-medium">{t.deliverables.length}</dd>
-                </div>
-                <div>
-                  <dt className="text-text-faint">Exclusions</dt>
-                  <dd className="tabular mt-0.5 font-medium">{t.exclusions.length}</dd>
-                </div>
-                <div>
-                  <dt className="text-text-faint">Starter price</dt>
-                  <dd className="tabular mt-0.5 font-medium">${t.defaultPrice.toLocaleString("en-US")}</dd>
-                </div>
+              <dl className="mt-8 grid grid-cols-2 gap-3 border-t border-line pt-5 text-[13px] sm:grid-cols-4">
+                {(
+                  [
+                    ["Sections", String(t.sectionPlan.length), TONE.violet.text],
+                    ["Deliverables", String(t.deliverables.length), TONE.teal.text],
+                    ["Exclusions", String(t.exclusions.length), TONE.amber.text],
+                    ["Starter price", `$${t.defaultPrice.toLocaleString("en-US")}`, TONE.sky.text],
+                  ] as [string, string, string][]
+                ).map(([label, value, tone]) => (
+                  <div key={label} className="rounded-lg border border-line bg-white px-3 py-2">
+                    <dt className="text-[11px] uppercase tracking-[0.08em] text-text-faint">{label}</dt>
+                    <dd className={`tabular mt-0.5 text-[15px] font-semibold ${tone}`}>{value}</dd>
+                  </div>
+                ))}
               </dl>
             </div>
             <div className="rounded-card border border-line bg-white p-4">

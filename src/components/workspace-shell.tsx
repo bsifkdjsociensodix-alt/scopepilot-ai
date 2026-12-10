@@ -30,7 +30,8 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh bg-surface-sunken">
       <header className="sticky top-0 z-40 border-b border-line bg-ink-900 text-text-inverse">
-        <div className="flex h-14 items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="gradient-rule absolute inset-x-0 bottom-0" aria-hidden="true" />
+        <div className="relative flex h-14 items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"

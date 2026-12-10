@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd } from "@/components/ui";
 import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconSpark } from "@/components/icons";
 import { SITE } from "@/lib/site";
+import { TONE } from "@/lib/tones";
 
 export const metadata: Metadata = {
   title: "Free tools for freelance proposals and pricing",
@@ -15,6 +16,7 @@ const TOOLS = [
   {
     href: "/tools/pricing-calculator",
     icon: <IconCalc />,
+    tone: TONE.teal.tile,
     name: "Freelance pricing calculator",
     body: "Fixed or hourly price with discount, tax estimate, deposit and the effective hourly rate. Works offline.",
     note: "No AI",
@@ -22,6 +24,7 @@ const TOOLS = [
   {
     href: "/tools/quote-generator",
     icon: <IconDoc />,
+    tone: TONE.sky.tile,
     name: "Professional quote generator",
     body: "Itemised quote with client detail, currency, validity date and a printable layout.",
     note: "No AI",
@@ -29,6 +32,7 @@ const TOOLS = [
   {
     href: "/tools/scope-generator",
     icon: <IconScope />,
+    tone: TONE.violet.tile,
     name: "Project scope generator",
     body: "Turn a project title and deliverable list into a scope statement with an out-of-scope clause.",
     note: "Demo writer",
@@ -36,6 +40,7 @@ const TOOLS = [
   {
     href: "/tools/timeline-generator",
     icon: <IconClock />,
+    tone: TONE.amber.tile,
     name: "Project timeline generator",
     body: "A four-phase plan with week ranges, based on your timeline and deliverables.",
     note: "Demo writer",
@@ -43,6 +48,7 @@ const TOOLS = [
   {
     href: "/tools/service-description",
     icon: <IconSpark />,
+    tone: TONE.coral.tile,
     name: "Service description writer",
     body: "A short, plain service description for a website or proposal section.",
     note: "Demo writer",
@@ -50,6 +56,7 @@ const TOOLS = [
   {
     href: "/tools/email-writer",
     icon: <IconDoc />,
+    tone: TONE.rose.tile,
     name: "Client email and follow-up writer",
     body: "A proposal email or a polite follow-up, with a clear ask and no pressure tactics.",
     note: "Demo writer",
@@ -84,8 +91,8 @@ export default function ToolsPage() {
         <ul className="grid gap-4 sm:grid-cols-2">
           {TOOLS.map((t) => (
             <li key={t.href}>
-              <Link href={t.href} className="card flex h-full items-start gap-4 p-5 hover:bg-surface-sunken">
-                <span className="mt-0.5 text-accent">{t.icon}</span>
+              <Link href={t.href} className="card-tone flex h-full items-start gap-4 p-5">
+                <span className={`icon-tile !h-9 !w-9 shrink-0 ${t.tone}`}>{t.icon}</span>
                 <span className="flex-1">
                   <span className="flex items-center justify-between gap-2">
                     <span className="text-[14px] font-semibold">{t.name}</span>

@@ -31,6 +31,11 @@ const config: Config = {
         positive: "var(--positive)",
         warning: "var(--warning)",
         danger: "var(--danger)",
+        teal: { DEFAULT: "var(--teal)", soft: "var(--teal-soft)" },
+        amber: { DEFAULT: "var(--amber)", soft: "var(--amber-soft)" },
+        coral: { DEFAULT: "var(--coral)", soft: "var(--coral-soft)" },
+        sky: { DEFAULT: "var(--sky)", soft: "var(--sky-soft)" },
+        rose: { DEFAULT: "var(--rose)", soft: "var(--rose-soft)" },
       },
       fontFamily: {
         sans: ["var(--font-sans)"],

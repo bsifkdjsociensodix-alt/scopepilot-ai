@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
 import { IconCalc, IconCheck, IconDoc, IconLayers, IconScope, IconShield, IconSpark, IconUsers } from "@/components/icons";
 import { SITE } from "@/lib/site";
+import { TONE, type Tone } from "@/lib/tones";
 
 export const metadata: Metadata = {
   title: "Features: scope, pricing and proposal editing",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 const GROUPS = [
   {
     icon: <IconDoc />,
+    tone: "violet" as Tone,
     title: "Proposal builder",
     lead: "A short brief becomes a full document with a fixed section order.",
     points: [
@@ -27,6 +29,7 @@ const GROUPS = [
   },
   {
     icon: <IconCalc />,
+    tone: "teal" as Tone,
     title: "Pricing calculator",
     lead: "Price the work before you write a word of the cover.",
     points: [
@@ -40,6 +43,7 @@ const GROUPS = [
   },
   {
     icon: <IconShield />,
+    tone: "amber" as Tone,
     title: "Scope creep protection",
     lead: "The part most proposal tools treat as a footnote.",
     points: [
@@ -53,6 +57,7 @@ const GROUPS = [
   },
   {
     icon: <IconLayers />,
+    tone: "coral" as Tone,
     title: "Templates by niche",
     lead: "Different structures for different work, not one layout recoloured.",
     points: [
@@ -66,6 +71,7 @@ const GROUPS = [
   },
   {
     icon: <IconUsers />,
+    tone: "sky" as Tone,
     title: "Clients and history",
     lead: "One place for the contact and every proposal sent to them.",
     points: [
@@ -78,6 +84,7 @@ const GROUPS = [
   },
   {
     icon: <IconSpark />,
+    tone: "rose" as Tone,
     title: "Writing tools",
     lead: "Short text tasks next to the proposal, not a chat window.",
     points: [
@@ -126,10 +133,8 @@ export default function FeaturesPage() {
       <section className="shell py-14">
         <div className="grid gap-5 md:grid-cols-2">
           {GROUPS.map((g) => (
-            <div key={g.title} className="card p-6">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent-strong">
-                {g.icon}
-              </span>
+            <div key={g.title} className="card-tone p-6">
+              <span className={`icon-tile ${TONE[g.tone].tile}`}>{g.icon}</span>
               <h2 className="mt-4 text-[16px] font-semibold">{g.title}</h2>
               <p className="mt-1.5 text-sm leading-6 text-text-muted">{g.lead}</p>
               <ul className="mt-4 space-y-2">

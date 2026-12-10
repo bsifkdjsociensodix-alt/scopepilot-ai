@@ -28,6 +28,18 @@
   --warning: #9a6407;
   --danger: #b3293b;
 
+  /* Secondary palette. Used for categories, small accents and status, not as backgrounds. */
+  --teal: #0f766e;
+  --teal-soft: #e6f6f3;
+  --amber: #a16207;
+  --amber-soft: #fdf3e0;
+  --coral: #b23b1e;
+  --coral-soft: #fdeee7;
+  --sky: #1d4f91;
+  --sky-soft: #eaf2fb;
+  --rose: #a12b53;
+  --rose-soft: #fceef3;
+
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
@@ -113,6 +125,19 @@ body {
   .card {
     @apply rounded-card border bg-surface;
     border-color: var(--line);
+  }
+
+  .card-tone {
+    @apply rounded-card border bg-surface transition-colors;
+    border-color: var(--line);
+  }
+  .card-tone:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 10px 30px -22px rgba(8, 11, 20, 0.35);
+  }
+
+  .icon-tile {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-lg;
   }
 
   .card-raised {
@@ -253,6 +278,20 @@ body {
 }
 .skip-link:focus {
   left: 0;
+}
+
+.gradient-rule {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent) 0%, #8b7cf0 42%, var(--teal) 100%);
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46rem 26rem at 82% 18%, rgba(111, 91, 230, 0.22), transparent 62%),
+    radial-gradient(34rem 22rem at 8% 92%, rgba(15, 118, 110, 0.2), transparent 65%);
 }
 
 @media print {
