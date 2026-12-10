@@ -45,7 +45,7 @@ export default function ResourcesPage() {
       </div>
 
       <section className="shell py-12">
-        <ul className="grid gap-4">
+        <ul className="reveal grid gap-4">
           {GUIDES.map((g) => (
             <li key={g.slug} className="card p-6">
               <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-text-faint">

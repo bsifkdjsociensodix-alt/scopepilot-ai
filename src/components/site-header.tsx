@@ -22,14 +22,16 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,white_92%,transparent)] backdrop-blur">
       <div className="shell flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
+        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name} home`}>
           <span className="text-accent">
             <IconLogo className="h-7 w-7" />
           </span>
-          <span className="text-[15px] font-semibold tracking-tight">{SITE.name}</span>
+          <span className="whitespace-nowrap text-[15px] font-semibold tracking-tight">
+            {SITE.name}
+          </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -43,7 +45,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/app" className="btn btn-ghost hidden sm:inline-flex">
+          <Link href="/app" className="btn btn-ghost hidden lg:inline-flex">
             Open workspace
           </Link>
           <Link href="/app/proposals/new" className="btn btn-primary hidden sm:inline-flex">
@@ -51,7 +53,7 @@ export function SiteHeader() {
           </Link>
           <button
             type="button"
-            className="btn btn-ghost md:hidden"
+            className="btn btn-ghost lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -65,7 +67,7 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div id="mobile-nav" className="border-t border-line bg-white md:hidden">
+        <div id="mobile-nav" className="border-t border-line bg-white lg:hidden">
           <nav aria-label="Mobile" className="shell flex flex-col py-3">
             {NAV.map((item) => (
               <Link key={item.href} href={item.href} className="nav-link py-2.5">

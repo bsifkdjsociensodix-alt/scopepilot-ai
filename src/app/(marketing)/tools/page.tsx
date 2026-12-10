@@ -88,7 +88,7 @@ export default function ToolsPage() {
       </div>
 
       <section className="shell py-12">
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="reveal grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map((t) => (
             <li key={t.href}>
               <Link href={t.href} className="card-tone flex h-full items-start gap-4 p-5">

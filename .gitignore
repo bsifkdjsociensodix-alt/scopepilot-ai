@@ -18,3 +18,4 @@ npm-debug.log*
 /freebuff.wrangler.jsonc
 /freebuff.open-next.config.ts
 /shot-*.png
+/r-*.png

@@ -20,7 +20,7 @@ export function SiteFooter() {
               fewer surprises.
             </p>
             <p className="mt-4 text-[13px] text-text-faint">
-              <a href={`mailto:${SITE.email}`} className="hover:text-text">
+              <a href={`mailto:${SITE.email}`} className="link-underline hover:text-text">
                 {SITE.email}
               </a>
             </p>
@@ -33,7 +33,10 @@ export function SiteFooter() {
               <ul className="mt-3 space-y-2.5">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-text-muted hover:text-text">
+                    <Link
+                      href={link.href}
+                      className="link-underline text-sm text-text-muted hover:text-text"
+                    >
                       {link.label}
                     </Link>
                   </li>

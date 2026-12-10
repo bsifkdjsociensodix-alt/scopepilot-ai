@@ -103,13 +103,13 @@ export default function HomePage() {
         <span className="hero-glow" aria-hidden="true" />
         <div className="gradient-rule absolute inset-x-0 top-0" aria-hidden="true" />
         <div className="shell relative grid gap-12 py-16 lg:grid-cols-[1.02fr_1fr] lg:items-center lg:py-24">
-          <div>
+          <div className="hero-rise">
             <span className="eyebrow text-[#b6aef7]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#b6aef7]" />
               For web designers, video editors and studios
             </span>
-            <h1 className="display mt-5 text-[40px] sm:text-[56px] lg:text-[62px]">
-              Win better clients.
+            <h1 className="display mt-5 text-[40px] text-balance sm:text-[56px] lg:text-[62px]">
+              Win <em className="italic">better</em> clients.
               <br />
               <span className="text-[#c9c2fb]">Deliver with confidence.</span>
             </h1>
@@ -149,9 +149,12 @@ export default function HomePage() {
             </dl>
           </div>
 
-                      <div className="relative">
+                      <div className="hero-rise hero-rise-delay relative">
+            <p className="note-hand mb-3 hidden text-[15px] text-[#a9b2c7] lg:block">
+              This is the page the client actually reads.
+            </p>
             <div
-              className="absolute -inset-6 rounded-2xl border border-[#252e45] bg-[#111a2c]"
+              className="absolute -inset-4 rounded-2xl border border-[#252e45] bg-[#111a2c] sm:-inset-6"
               aria-hidden="true"
             />
 
@@ -165,7 +168,7 @@ export default function HomePage() {
               <div className="max-h-[520px] overflow-hidden rounded-xl bg-white shadow-pop">
                 <ProposalDocument proposal={SAMPLE_PROPOSAL} layout="editorial" compact />
               </div>
-              <div className="mt-3 grid grid-cols-2 gap-2">
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div className="rounded-lg border border-[#252e45] bg-[#111a2c] p-3">
                   <p className="text-[10px] uppercase tracking-[0.14em] text-[#8f99b1]">
                     Revision limit
@@ -187,11 +190,11 @@ export default function HomePage() {
       {/* Problem */}
       <section className="shell py-16 sm:py-20">
         <SectionHead
-          eyebrow="The margin leak"
+          eyebrow="01 · The margin leak"
           title="Most proposal problems start before the work does"
           lead="Unbilled work rarely comes from a bad rate. It comes from a document that does not say what is included, how many revisions are covered, or what happens when the request changes."
         />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="reveal mt-10 grid gap-5 md:grid-cols-3">
           {[
             {
               icon: <IconScope />,
@@ -233,11 +236,11 @@ export default function HomePage() {
       <section className="border-y border-line bg-surface-sunken py-16 sm:py-20">
         <div className="shell">
           <SectionHead
-            eyebrow="How the workspace works"
+            eyebrow="02 · How the workspace works"
             title="Brief in. Protected scope out."
             lead="The flow is short on purpose. You describe the project once, then edit the document that the client will read."
           />
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="reveal mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 step: "01",
@@ -282,7 +285,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-card border border-line bg-surface">
+          <div className="reveal mt-10 overflow-hidden rounded-card border border-line bg-surface shadow-raised">
             <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
               <div className="p-7 sm:p-9">
                 <Eyebrow>Scope creep protection</Eyebrow>
@@ -307,7 +310,10 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <ButtonLink href="/how-it-works" variant="ghost" className="mt-6">
+                <p className="note-hand mt-6 text-[15px] leading-6 text-text-muted">
+                  The awkward conversation, moved into the document.
+                </p>
+                <ButtonLink href="/how-it-works" variant="ghost" className="mt-4">
                   See the full flow
                 </ButtonLink>
               </div>
@@ -339,7 +345,7 @@ export default function HomePage() {
       <section className="shell py-16 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHead
-            eyebrow="Templates"
+            eyebrow="03 · Templates"
             title="Structures, not colour swaps"
             lead="Each template has its own section order and default scope list, written for one kind of work. You edit every line."
           />
@@ -347,7 +353,7 @@ export default function HomePage() {
             All eight templates
           </ButtonLink>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="reveal mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TEMPLATES.map((t) => (
             <li key={t.slug}>
               <Link
@@ -378,11 +384,11 @@ export default function HomePage() {
       <section className="border-t border-line bg-surface-sunken py-16 sm:py-20">
         <div className="shell">
           <SectionHead
-            eyebrow="Free tools"
+            eyebrow="04 · Free tools"
             title="Useful before you sign up"
             lead="Each tool does one job and gives you the output on the page. No email wall."
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="reveal mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 href: "/tools/pricing-calculator",
@@ -429,7 +435,7 @@ export default function HomePage() {
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <SectionHead
-              eyebrow="Pricing"
+              eyebrow="05 · Pricing"
               title="A free workspace that stays useful"
               lead="Start with the full proposal flow at no cost. Paid plans are planned for teams that need shared access and unlimited client delivery. Nothing is charged in this build."
             />
@@ -474,7 +480,7 @@ export default function HomePage() {
       {/* FAQ */}
       <section className="border-t border-line bg-surface-sunken py-16 sm:py-20">
         <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHead eyebrow="Questions" title="Read this before you rely on it" />
+          <SectionHead eyebrow="06 · Questions" title="Read this before you rely on it" />
           <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
             {FAQS.map((f) => (
               <details key={f.q} className="group px-5 py-4">

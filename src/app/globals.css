@@ -87,7 +87,7 @@ body {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50;
     min-height: 42px;
   }
 
@@ -180,7 +180,7 @@ body {
   }
 
   .nav-link {
-    @apply rounded-md px-3 py-2 text-sm font-medium transition-colors;
+    @apply rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors;
     color: var(--text-muted);
   }
   .nav-link:hover {
@@ -290,8 +290,101 @@ body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(46rem 26rem at 82% 18%, rgba(111, 91, 230, 0.22), transparent 62%),
-    radial-gradient(34rem 22rem at 8% 92%, rgba(15, 118, 110, 0.2), transparent 65%);
+    radial-gradient(38rem 24rem at 88% 8%, rgba(111, 91, 230, 0.16), transparent 68%),
+    linear-gradient(rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+  mask-image: radial-gradient(120% 90% at 60% 40%, #000 35%, transparent 88%);
+  -webkit-mask-image: radial-gradient(120% 90% at 60% 40%, #000 35%, transparent 88%);
+}
+
+/* Editorial details that keep the page from feeling templated. */
+.fine-rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.note-hand {
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Motion: hover lift and press. Disabled by the reduced-motion block below. */
+.card-tone,
+.card {
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease,
+    background-color 0.2s ease;
+}
+.card-tone:hover {
+  transform: translateY(-2px);
+}
+.btn {
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+    transform 0.12s ease;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll-linked reveal where supported. Elsewhere the page is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 26%;
+    }
+  }
+}
+
+.hero-rise {
+  animation: rise-in 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-rise-delay {
+  animation-delay: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-rise-delay {
+    animation: none;
+  }
+  .card-tone:hover,
+  .btn:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 @media print {

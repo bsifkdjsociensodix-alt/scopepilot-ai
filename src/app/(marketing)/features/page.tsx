@@ -131,7 +131,7 @@ export default function FeaturesPage() {
       </div>
 
       <section className="shell py-14">
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="reveal grid gap-5 md:grid-cols-2">
           {GROUPS.map((g) => (
             <div key={g.title} className="card-tone p-6">
               <span className={`icon-tile ${TONE[g.tone].tile}`}>{g.icon}</span>
