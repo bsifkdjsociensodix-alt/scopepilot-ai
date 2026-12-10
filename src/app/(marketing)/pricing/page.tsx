@@ -154,7 +154,7 @@ export default function PricingPage() {
               <tr>
                 <th
                   scope="col"
-                  className="sticky left-0 z-10 bg-surface-sunken px-4 py-3 font-medium"
+                  className="sticky left-0 z-10 border-r border-line bg-surface-sunken px-4 py-3 font-medium"
                 >
                   Capability
                 </th>
