@@ -6,9 +6,11 @@ All notable changes to this project are recorded here. Dates are ISO 8601.
 
 ### Changed
 
-- Motion is smoother: cards in a grid fade in one after another, the header gains a soft shadow as
-  you scroll, cards lift a little further with a soft shadow, arrow icons slide 2 px on button hover,
-  and answers fade open instead of snapping. Anchor links scroll smoothly.
+- Motion is smoother: cards in a grid slide up one after another as you scroll, the workspace flow
+  panel slides in from the left and the template strip from the right. The header gains a soft
+  shadow on scroll, cards lift with a soft shadow, arrow icons slide 2 px on button hover, and
+  answers fade open. Anchor links scroll smoothly. The slide uses a CSS scroll timeline, so it does
+  not depend on JavaScript.
 - All of the above still turns off when the system asks for reduced motion.
 
 ## [0.3.0] — 2026-12-10

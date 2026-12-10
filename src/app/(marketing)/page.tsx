@@ -284,7 +284,10 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="reveal mt-10 overflow-hidden rounded-card border border-line bg-surface shadow-raised">
+          <div
+            data-dir="left"
+            className="reveal mt-10 overflow-hidden rounded-card border border-line bg-surface shadow-raised"
+          >
             <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
               <div className="p-7 sm:p-9">
                 <Eyebrow>Scope creep protection</Eyebrow>
@@ -352,7 +355,10 @@ export default function HomePage() {
             All eight templates
           </ButtonLink>
         </div>
-        <ul className="reveal mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul
+          data-dir="right"
+          className="reveal mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {TEMPLATES.map((t) => (
             <li key={t.slug}>
               <Link

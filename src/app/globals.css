@@ -411,26 +411,63 @@ details[open] > p {
   }
 }
 
-/* Scroll-linked reveal where supported. Elsewhere the page is simply visible.
-   Children get a small stagger through slightly different scroll ranges. */
+/* Scroll-driven slide. Pure CSS: where view() timelines are supported the
+   children slide in as you scroll; everywhere else they are simply visible. */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slide-from-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slide-from-right {
+  from {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal > * {
-      animation: rise-in linear both;
+      animation: slide-up linear both;
       animation-timeline: view();
-      animation-range: entry 2% cover 22%;
+      animation-range: entry 0% cover 24%;
     }
     .reveal > *:nth-child(2) {
-      animation-range: entry 4% cover 24%;
+      animation-range: entry 3% cover 27%;
     }
     .reveal > *:nth-child(3) {
-      animation-range: entry 6% cover 26%;
+      animation-range: entry 6% cover 30%;
     }
     .reveal > *:nth-child(4) {
-      animation-range: entry 8% cover 28%;
+      animation-range: entry 9% cover 33%;
     }
     .reveal > *:nth-child(n + 5) {
-      animation-range: entry 10% cover 30%;
+      animation-range: entry 12% cover 36%;
+    }
+    .reveal[data-dir="left"] > * {
+      animation-name: slide-from-left;
+    }
+    .reveal[data-dir="right"] > * {
+      animation-name: slide-from-right;
     }
   }
 }
@@ -450,6 +487,11 @@ details[open] > p {
   .hero-rise-delay,
   details[open] > p {
     animation: none;
+  }
+  .reveal > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
   .card-tone:hover,
   .btn:active:not(:disabled),
