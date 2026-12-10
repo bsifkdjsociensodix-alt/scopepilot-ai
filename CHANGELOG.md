@@ -13,8 +13,8 @@ All notable changes to this project are recorded here. Dates are ISO 8601.
   on hover, buttons press down on click, and footer links get an underline sweep. All motion is off
   when the system asks for reduced motion.
 - Visual detail: the hero now uses a faint blueprint grid instead of a soft glow, one word in the
-  headline is set in serif italic, sections carry numbers (01–06), and one short handwritten-style
-  note marks the client-facing document.
+  headline is set in serif italic, and home sections carry numbers (01–06). One short
+  handwritten-style note sits under the scope list.
 
 ## [0.2.0] — 2026-12-10
 

@@ -149,16 +149,14 @@ export default function HomePage() {
             </dl>
           </div>
 
-                      <div className="hero-rise hero-rise-delay relative">
-            <p className="note-hand mb-3 hidden text-[15px] text-[#a9b2c7] lg:block">
-              This is the page the client actually reads.
-            </p>
-            <div
-              className="absolute -inset-4 rounded-2xl border border-[#252e45] bg-[#111a2c] sm:-inset-6"
-              aria-hidden="true"
-            />
-
+          <div className="hero-rise hero-rise-delay">
             <div className="relative">
+              <div
+                className="absolute -inset-4 rounded-2xl border border-[#252e45] bg-[#111a2c] sm:-inset-6"
+                aria-hidden="true"
+              />
+
+              <div className="relative">
               <div className="mb-3 flex items-center justify-between px-1">
                 <span className="text-[11px] uppercase tracking-[0.16em] text-[#8f99b1]">
                   Live document preview
@@ -181,6 +179,7 @@ export default function HomePage() {
                   </p>
                   <p className="mt-1 text-sm font-medium">$300, quoted first</p>
                 </div>
+              </div>
               </div>
             </div>
           </div>
