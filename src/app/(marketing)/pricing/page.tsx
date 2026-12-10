@@ -152,7 +152,12 @@ export default function PricingPage() {
             <caption className="sr-only">Plan comparison</caption>
             <thead className="bg-surface-sunken">
               <tr>
-                <th scope="col" className="px-4 py-3 font-medium">Capability</th>
+                <th
+                  scope="col"
+                  className="sticky left-0 z-10 bg-surface-sunken px-4 py-3 font-medium"
+                >
+                  Capability
+                </th>
                 <th scope="col" className="px-4 py-3 font-medium">Free</th>
                 <th scope="col" className="px-4 py-3 font-medium">Studio (planned)</th>
                 <th scope="col" className="px-4 py-3 font-medium">Agency (planned)</th>
@@ -171,7 +176,10 @@ export default function PricingPage() {
                 ["Support", "Help center", "Email", "Priority"],
               ].map((row) => (
                 <tr key={row[0]} className="border-t border-line">
-                  <th scope="row" className="px-4 py-2.5 text-left font-normal text-text-muted">
+                  <th
+                    scope="row"
+                    className="sticky left-0 z-10 border-r border-line bg-surface px-4 py-2.5 text-left font-normal text-text-muted"
+                  >
                     {row[0]}
                   </th>
                   {row.slice(1).map((cell, i) => (

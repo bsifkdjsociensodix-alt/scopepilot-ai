@@ -117,7 +117,7 @@ export default function HomePage() {
               <span className="h-1.5 w-1.5 rounded-full bg-[#b6aef7]" />
               For web designers, video editors and studios
             </span>
-            <h1 className="display mt-5 text-[40px] text-balance sm:text-[56px] lg:text-[62px]">
+            <h1 className="display mt-5 text-[40px] text-balance sm:text-[54px] lg:text-[48px] xl:text-[62px]">
               Win <em className="italic">better</em> clients.
               <br />
               <span className="grad-text">Deliver with confidence.</span>
