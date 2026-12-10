@@ -92,11 +92,32 @@ body {
   }
 
   .btn-primary {
-    background: var(--accent);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 52%, #9b5cf0 100%);
     color: #fff;
+    box-shadow: 0 8px 18px -12px rgba(88, 68, 209, 0.9);
   }
   .btn-primary:hover:not(:disabled) {
-    background: var(--accent-strong);
+    box-shadow: 0 14px 28px -14px rgba(88, 68, 209, 0.75);
+  }
+  /* A light sweep across the button on hover. Pure decoration. */
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.32) 45%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .btn-primary:hover:not(:disabled)::after {
+    transform: translateX(120%);
   }
 
   .btn-ghost {
@@ -298,6 +319,138 @@ body {
   -webkit-mask-image: radial-gradient(120% 90% at 60% 40%, #000 35%, transparent 88%);
 }
 
+/* ---------- Depth and colour ---------- */
+
+/* Soft colour orbs that drift behind a section. Never catch the pointer. */
+.orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(46px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.orb-violet {
+  background: radial-gradient(circle at 30% 30%, #7b62f0, transparent 70%);
+}
+.orb-teal {
+  background: radial-gradient(circle at 40% 40%, #2fb6a4, transparent 70%);
+}
+.orb-rose {
+  background: radial-gradient(circle at 40% 40%, #e0678f, transparent 70%);
+}
+
+.dot-grid {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.34) 1.4px, transparent 1.5px);
+  background-size: 14px 14px;
+  opacity: 0.7;
+  mask-image: radial-gradient(circle at center, #000 55%, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 55%, transparent 75%);
+}
+.dot-grid-dark {
+  background-image: radial-gradient(rgba(17, 26, 44, 0.22) 1.4px, transparent 1.5px);
+}
+
+.hairline-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+/* A second, animated glow layer for the hero. */
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(32rem 20rem at 8% 92%, rgba(47, 182, 164, 0.2), transparent 72%),
+    radial-gradient(30rem 22rem at 78% 6%, rgba(155, 92, 240, 0.26), transparent 70%),
+    radial-gradient(26rem 18rem at 52% 110%, rgba(224, 103, 143, 0.14), transparent 70%);
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+  from {
+    transform: translate3d(-1.2%, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(1.4%, -1.6%, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(4deg);
+  }
+}
+.float-slow {
+  animation: float-y 9s ease-in-out infinite;
+}
+.float-slower {
+  animation: float-y 14s ease-in-out infinite;
+}
+.float-delay {
+  animation-delay: -4s;
+}
+
+/* A coloured head line. Keeps violet for actions only. */
+.grad-text {
+  background: linear-gradient(96deg, #d7d2fd 0%, #b9b2fb 38%, #8fe3d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Curved edge that closes a dark band into the light page. */
+.wave-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 64px;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .wave-edge {
+    height: 96px;
+  }
+}
+
+/* Section wash: a light gradient plus two soft orbs. */
+.section-wash {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(44rem 22rem at 92% -8%, rgba(111, 91, 230, 0.1), transparent 70%),
+    radial-gradient(36rem 20rem at 0% 108%, rgba(15, 118, 110, 0.09), transparent 72%),
+    var(--surface-sunken);
+}
+
+/* Closing call to action: violet gradient band with depth. */
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 22px;
+  background:
+    radial-gradient(30rem 18rem at 12% 0%, rgba(155, 92, 240, 0.55), transparent 68%),
+    radial-gradient(28rem 16rem at 88% 108%, rgba(47, 182, 164, 0.34), transparent 70%),
+    linear-gradient(135deg, #1a1740 0%, #221a52 48%, #171a3d 100%);
+  border: 1px solid rgba(155, 140, 250, 0.28);
+  box-shadow: 0 40px 90px -60px rgba(88, 68, 209, 0.95);
+}
+
 /* Editorial details that keep the page from feeling templated. */
 .fine-rule {
   border: 0;
@@ -413,6 +566,16 @@ details[open] > p {
 
 /* Scroll-driven slide. Pure CSS: where view() timelines are supported the
    children slide in as you scroll; everywhere else they are simply visible. */
+@keyframes fade-up-self {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes slide-up {
   from {
     opacity: 0;
@@ -469,6 +632,13 @@ details[open] > p {
     .reveal[data-dir="right"] > * {
       animation-name: slide-from-right;
     }
+
+    /* Single blocks: headings, panels and bands fade up as they arrive. */
+    .reveal-self {
+      animation: fade-up-self linear both;
+      animation-timeline: view();
+      animation-range: entry 2% cover 26%;
+    }
   }
 }
 
@@ -488,9 +658,16 @@ details[open] > p {
   details[open] > p {
     animation: none;
   }
-  .reveal > * {
+  .reveal > *,
+  .reveal-self {
     animation: none;
     opacity: 1;
+    transform: none;
+  }
+  .hero-aurora,
+  .float-slow,
+  .float-slower {
+    animation: none;
     transform: none;
   }
   .card-tone:hover,

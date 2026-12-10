@@ -99,8 +99,17 @@ export default function HomePage() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line bg-ink-900 text-text-inverse">
+      <section className="relative overflow-hidden bg-ink-900 pb-10 text-text-inverse">
         <span className="hero-glow" aria-hidden="true" />
+        <span className="hero-aurora" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <span className="orb orb-violet float-slow -left-16 top-24 h-64 w-64" />
+          <span className="orb orb-teal float-slower float-delay -right-10 bottom-24 h-72 w-72" />
+          <span className="dot-grid float-slower right-8 top-24 hidden sm:block" />
+          <span className="dot-grid float-slow bottom-16 left-6 hidden sm:block" />
+          <span className="hairline-ring float-slow -right-24 top-40 h-72 w-72" />
+          <span className="hairline-ring float-slower bottom-10 left-1/3 h-40 w-40" />
+        </div>
         <div className="gradient-rule absolute inset-x-0 top-0" aria-hidden="true" />
         <div className="shell relative grid gap-12 py-16 lg:grid-cols-[1.02fr_1fr] lg:items-center lg:py-24">
           <div className="hero-rise">
@@ -111,7 +120,7 @@ export default function HomePage() {
             <h1 className="display mt-5 text-[40px] text-balance sm:text-[56px] lg:text-[62px]">
               Win <em className="italic">better</em> clients.
               <br />
-              <span className="text-[#c9c2fb]">Deliver with confidence.</span>
+              <span className="grad-text">Deliver with confidence.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[16px] leading-7 text-[#b9c1d4]">
               ScopePilot AI turns a client brief into a proposal that names the deliverables, the
@@ -184,6 +193,18 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        <svg
+          className="wave-edge"
+          viewBox="0 0 1440 96"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M0 58C180 96 330 96 480 74C650 49 780 10 960 12C1120 14 1280 48 1440 62V96H0Z"
+            fill="var(--surface)"
+          />
+        </svg>
       </section>
 
       {/* Problem */}
@@ -232,8 +253,12 @@ export default function HomePage() {
       </section>
 
       {/* Product */}
-      <section className="border-y border-line bg-surface-sunken py-16 sm:py-20">
-        <div className="shell">
+      <section className="section-wash border-y border-line py-16 sm:py-20">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <span className="orb orb-violet float-slower -right-20 top-10 h-72 w-72 opacity-30" />
+          <span className="dot-grid dot-grid-dark float-slow bottom-10 left-4 hidden lg:block" />
+        </div>
+        <div className="shell relative">
           <SectionHead
             eyebrow="02 · How the workspace works"
             title="Brief in. Protected scope out."
@@ -462,7 +487,15 @@ export default function HomePage() {
                 <li className="flex gap-2"><IconCheck className="mt-1 h-3.5 w-3.5 text-positive" /> PDF export</li>
               </ul>
             </div>
-            <div className="card border-[#cfc7fa] bg-accent-soft/60 p-6">
+            <div
+              className="card p-6"
+              style={{
+                borderColor: "color-mix(in srgb, var(--accent) 34%, white)",
+                background:
+                  "linear-gradient(160deg, #f6f3ff 0%, #ffffff 55%, #f1fbf8 100%)",
+                boxShadow: "0 24px 50px -40px rgba(88, 68, 209, 0.9)",
+              }}
+            >
               <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold">Studio</p>
                 <Badge tone="accent">Planned</Badge>
@@ -505,22 +538,28 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="shell py-16">
-        <div className="rounded-card border border-[#232c42] bg-ink-900 px-6 py-12 text-center text-text-inverse sm:px-12">
-          <h2 className="display mx-auto max-w-2xl text-3xl sm:text-4xl">
+      <section className="shell py-16 sm:py-20">
+        <div className="cta-band reveal-self px-6 py-14 text-center text-text-inverse sm:px-12 sm:py-16">
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            <span className="dot-grid float-slower -left-4 top-6 opacity-50" />
+            <span className="dot-grid float-slow bottom-4 right-2 opacity-50" />
+            <span className="hairline-ring float-slow -right-16 -top-16 h-56 w-56" />
+            <span className="orb orb-rose float-slower -bottom-24 -left-10 h-56 w-56 opacity-40" />
+          </div>
+          <h2 className="display relative mx-auto max-w-2xl text-3xl sm:text-4xl">
             Start with the next proposal, not a sales call
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-[#b9c1d4]">
+          <p className="relative mx-auto mt-4 max-w-xl text-[15px] leading-7 text-[#c8c6e4]">
             The builder takes about ten minutes. Your draft is saved in this browser as you type.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <div className="relative mt-7 flex flex-wrap justify-center gap-3">
             <Link href="/app/proposals/new" className="btn btn-primary px-5">
               Build a proposal
               <IconArrow />
             </Link>
             <Link
               href="/tools/pricing-calculator"
-              className="btn border-[#2b3348] bg-transparent text-text-inverse hover:bg-[#182034]"
+              className="btn border-white/25 bg-white/5 text-text-inverse backdrop-blur-sm hover:bg-white/10"
             >
               Price a project first
             </Link>
