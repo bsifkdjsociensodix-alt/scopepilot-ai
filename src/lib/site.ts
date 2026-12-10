@@ -3,7 +3,7 @@ export const SITE = {
   tagline: "Win Better Clients. Deliver With Confidence.",
   description:
     "ScopePilot AI helps web designers, video editors and creative studios turn client briefs into clear, priced proposals with a protected scope.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://scopepilot.ai",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://scopepilot-ai-iota.vercel.app",
   email: "hello@scopepilot.ai",
   founded: "2026",
 };
