@@ -12,3 +12,8 @@ next-env.d.ts
 .DS_Store
 npm-debug.log*
 .vercel
+/freebuff-sites-build/
+/.open-next/
+/.wrangler/
+/freebuff.wrangler.jsonc
+/freebuff.open-next.config.ts

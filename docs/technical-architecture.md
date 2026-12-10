@@ -4,7 +4,7 @@
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| Framework | Next.js 15 (App Router) | Server-rendered marketing pages, route handlers for the AI route, one deploy target |
+| Framework | Next.js 16 (App Router) | Server-rendered marketing pages, route handlers for the AI route, one deploy target |
 | Language | TypeScript strict | Type errors on money fields are cheaper than refunds |
 | Styling | Tailwind CSS 3 with CSS variables | Design tokens in one place, no runtime CSS-in-JS |
 | Fonts | `next/font` (Inter, Instrument Serif) | Self-hosted at build, no layout shift, no third-party request |
