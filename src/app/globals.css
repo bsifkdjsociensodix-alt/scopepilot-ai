@@ -49,6 +49,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Slide-in blocks start a little off to the side. Clip that, not the sticky
+     header, so the page never scrolls sideways on a phone. */
+  overflow-x: clip;
 }
 
 body {
