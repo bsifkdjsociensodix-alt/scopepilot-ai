@@ -2,6 +2,15 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.3.1] — 2026-12-10
+
+### Changed
+
+- Motion is smoother: cards in a grid fade in one after another, the header gains a soft shadow as
+  you scroll, cards lift a little further with a soft shadow, arrow icons slide 2 px on button hover,
+  and answers fade open instead of snapping. Anchor links scroll smoothly.
+- All of the above still turns off when the system asks for reduced motion.
+
 ## [0.3.0] — 2026-12-10
 
 ### Changed

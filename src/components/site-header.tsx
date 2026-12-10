@@ -20,7 +20,7 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,white_92%,transparent)] backdrop-blur">
+    <header className="site-header sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,white_92%,transparent)] backdrop-blur">
       <div className="shell flex h-16 items-center justify-between gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name} home`}>
           <span className="text-accent">
