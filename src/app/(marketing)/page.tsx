@@ -99,7 +99,7 @@ export default function HomePage() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ink-900 pb-10 text-text-inverse">
+      <section className="relative overflow-hidden bg-ink-900 text-text-inverse">
         <span className="hero-glow" aria-hidden="true" />
         <span className="hero-aurora" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -172,7 +172,7 @@ export default function HomePage() {
                 </span>
                 <Badge tone="accent">Sample data</Badge>
               </div>
-              <div className="max-h-[520px] overflow-hidden rounded-xl bg-white shadow-pop">
+              <div className="max-h-[340px] overflow-hidden rounded-xl bg-white shadow-pop sm:max-h-[420px] lg:max-h-[520px]">
                 <ProposalDocument proposal={SAMPLE_PROPOSAL} layout="editorial" compact />
               </div>
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
