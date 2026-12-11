@@ -6,6 +6,8 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://scopepilot-ai-iota.vercel.app",
   email: "hello@scopepilot.ai",
   founded: "2026",
+  /** Last content review. Keeps sitemap lastmod stable between deploys. */
+  updated: "2026-12-11",
 };
 
 export const NAV = [
@@ -25,6 +27,15 @@ export const FOOTER_GROUPS = [
       { href: "/templates", label: "Proposal templates" },
       { href: "/pricing", label: "Pricing" },
       { href: "/tools", label: "Free tools" },
+    ],
+  },
+  {
+    title: "Who it is for",
+    links: [
+      { href: "/for/web-designers", label: "Web designers" },
+      { href: "/for/video-editors", label: "Video editors" },
+      { href: "/for/creative-studios", label: "Creative studios" },
+      { href: "/faq", label: "FAQ" },
     ],
   },
   {

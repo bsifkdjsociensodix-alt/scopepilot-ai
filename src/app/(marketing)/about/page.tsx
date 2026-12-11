@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
+import { Breadcrumbs, ButtonLink, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,6 +21,12 @@ export default function AboutPage() {
           url: `${SITE.url}/about`,
           description: SITE.description,
         }}
+      />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "" },
+          { name: "About", path: "/about" },
+        ])}
       />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-12">

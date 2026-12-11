@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
+import { Breadcrumbs, ButtonLink, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { IconArrow } from "@/components/icons";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
@@ -28,6 +28,12 @@ export default function TemplatesPage() {
             url: `${SITE.url}/templates/${t.slug}`,
           })),
         }}
+      />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "" },
+          { name: "Templates", path: "/templates" },
+        ])}
       />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-12 sm:py-16">

@@ -29,6 +29,7 @@ export async function generateMetadata({
       title: `${t.name} — ScopePilot AI`,
       description: t.tagline,
       url: `${SITE.url}/templates/${t.slug}`,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: t.name }],
     },
   };
 }

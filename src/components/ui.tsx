@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SITE } from "@/lib/site";
 
 export function ButtonLink({
   href,
@@ -125,6 +126,20 @@ export function JsonLd({ data }: { data: Record<string, unknown> | Record<string
       }}
     />
   );
+}
+
+/** BreadcrumbList JSON-LD for a page path such as "/tools". */
+export function breadcrumbLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: `${SITE.url}${item.path}`,
+    })),
+  };
 }
 
 export function Divider() {

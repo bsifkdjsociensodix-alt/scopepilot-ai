@@ -238,7 +238,7 @@ export default function HomePage() {
               body: "A change-request path in the proposal turns an awkward conversation into a normal, expected step in the process.",
             },
           ].map((card) => (
-            <div key={card.title} className="card-tone p-6">
+            <div key={card.title} className={`card-tone ${TONE[card.tone].tile} p-6`}>
               <div className="flex items-center justify-between">
                 <span className={`icon-tile ${TONE[card.tone].tile}`}>{card.icon}</span>
                 <span className={`text-[10px] font-semibold uppercase tracking-[0.16em] ${TONE[card.tone].text}`}>
@@ -291,7 +291,7 @@ export default function HomePage() {
                 link: { href: "/features", label: "See all features" },
               },
             ].map((s) => (
-              <div key={s.step} className="card-tone flex flex-col p-6">
+              <div key={s.step} className={`card-tone ${TONE[s.tone].tile} flex flex-col p-6`}>
                 <div className="flex items-center justify-between">
                   <span className={`icon-tile !h-9 !w-9 ${TONE[s.tone].tile}`}>{s.icon}</span>
                   <span className={`tabular text-xs ${TONE[s.tone].text}`}>{s.step}</span>
@@ -388,7 +388,7 @@ export default function HomePage() {
             <li key={t.slug}>
               <Link
                 href={`/templates/${t.slug}`}
-                className="card-tone group flex h-full flex-col p-5"
+                className={`card-tone ${TONE[categoryTone(t.category)].tile} group flex h-full flex-col p-5`}
               >
                 <span className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-text-faint">
                   <span className={`h-1.5 w-1.5 rounded-full ${TONE[categoryTone(t.category)].dot}`} />
@@ -445,13 +445,17 @@ export default function HomePage() {
               <Link
                 key={tool.href}
                 href={tool.href}
-                className="card-tone flex items-start gap-4 p-5"
+                className={`card-tone ${tool.tile} group flex items-start gap-4 p-5`}
               >
                 <span className={`icon-tile !h-9 !w-9 shrink-0 ${tool.tile}`}>{tool.icon}</span>
                 <span>
                   <span className="block text-sm font-semibold">{tool.title}</span>
                   <span className="mt-1 block text-[13px] leading-6 text-text-muted">
                     {tool.body}
+                  </span>
+                  <span className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-accent-strong">
+                    Open tool
+                    <IconArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </span>
               </Link>

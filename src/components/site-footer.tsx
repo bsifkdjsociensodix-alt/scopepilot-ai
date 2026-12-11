@@ -7,11 +7,11 @@ export function SiteFooter() {
     <footer className="relative mt-24 border-t border-line bg-surface-sunken">
       <div className="gradient-rule absolute inset-x-0 top-0 h-0.5" aria-hidden="true" />
       <div className="shell py-14">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
           <div>
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="text-accent">
-                <IconLogo className="h-7 w-7" />
+              <span className="logo-badge">
+                <IconLogo className="h-5 w-5" />
               </span>
               <span className="text-[15px] font-semibold tracking-tight">{SITE.name}</span>
             </Link>

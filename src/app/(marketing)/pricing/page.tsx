@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge, Breadcrumbs, JsonLd, SectionHead } from "@/components/ui";
+import { Badge, Breadcrumbs, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { IconCheck } from "@/components/icons";
 import { SITE } from "@/lib/site";
 
@@ -81,6 +81,12 @@ export default function PricingPage() {
             url: `${SITE.url}/pricing`,
           },
         }}
+      />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "" },
+          { name: "Pricing", path: "/pricing" },
+        ])}
       />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-12 sm:py-16">

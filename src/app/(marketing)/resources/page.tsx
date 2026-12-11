@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AdSlot, Breadcrumbs, JsonLd, SectionHead } from "@/components/ui";
+import { AdSlot, Breadcrumbs, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { IconArrow } from "@/components/icons";
 import { GUIDES } from "@/lib/guides";
 import { SITE } from "@/lib/site";
@@ -30,6 +30,12 @@ export default function ResourcesPage() {
             author: { "@type": "Organization", name: SITE.name },
           })),
         }}
+      />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "" },
+          { name: "Resources", path: "/resources" },
+        ])}
       />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-12">

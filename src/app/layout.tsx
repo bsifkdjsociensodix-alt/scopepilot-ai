@@ -29,10 +29,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE.name,
+    locale: "en_US",
     title: `${SITE.name} — ${SITE.tagline}`,
     description: SITE.description,
     url: SITE.url,
   },
+  category: "business software",
   twitter: {
     card: "summary_large_image",
     title: `${SITE.name} — ${SITE.tagline}`,

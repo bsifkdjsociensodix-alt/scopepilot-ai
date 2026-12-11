@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { AUDIENCES } from "@/lib/audiences";
 import { GUIDES } from "@/lib/guides";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
@@ -14,6 +15,7 @@ const STATIC_PATHS = [
   "/help",
   "/resources",
   "/editorial",
+  "/faq",
   "/tools",
   "/tools/pricing-calculator",
   "/tools/quote-generator",
@@ -28,13 +30,29 @@ const STATIC_PATHS = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const updated = new Date(SITE.updated);
   const entries: MetadataRoute.Sitemap = STATIC_PATHS.map((path) => ({
     url: `${SITE.url}${path}`,
-    lastModified: now,
+    lastModified: updated,
     changeFrequency: path === "" ? "weekly" : "monthly",
-    priority: path === "" ? 1 : path.startsWith("/terms") || path.startsWith("/privacy") ? 0.3 : 0.7,
+    priority:
+      path === ""
+        ? 1
+        : path.startsWith("/terms") || path.startsWith("/privacy")
+          ? 0.3
+          : path === "/features" || path === "/templates" || path === "/tools"
+            ? 0.9
+            : 0.7,
   }));
+
+  for (const a of AUDIENCES) {
+    entries.push({
+      url: `${SITE.url}/for/${a.slug}`,
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+  }
 
   for (const t of TEMPLATES) {
     entries.push({

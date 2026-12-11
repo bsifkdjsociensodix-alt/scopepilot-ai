@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { Breadcrumbs, ButtonLink, JsonLd } from "@/components/ui";
+import { Breadcrumbs, ButtonLink, JsonLd, breadcrumbLd } from "@/components/ui";
 import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconSpark } from "@/components/icons";
 import { SITE } from "@/lib/site";
-import { TONE } from "@/lib/tones";
+import { TONE, type Tone } from "@/lib/tones";
 
 export const metadata: Metadata = {
   title: "Free tools for freelance proposals and pricing",
@@ -12,11 +13,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tools" },
 };
 
-const TOOLS = [
+const TOOLS: {
+  href: string;
+  icon: ReactNode;
+  tone: Tone;
+  name: string;
+  body: string;
+  note: string;
+}[] = [
   {
     href: "/tools/pricing-calculator",
     icon: <IconCalc />,
-    tone: TONE.teal.tile,
+    tone: "teal",
     name: "Freelance pricing calculator",
     body: "Fixed or hourly price with discount, tax estimate, deposit and the effective hourly rate. Works offline.",
     note: "No AI",
@@ -24,7 +32,7 @@ const TOOLS = [
   {
     href: "/tools/quote-generator",
     icon: <IconDoc />,
-    tone: TONE.sky.tile,
+    tone: "sky",
     name: "Professional quote generator",
     body: "Itemised quote with client detail, currency, validity date and a printable layout.",
     note: "No AI",
@@ -32,7 +40,7 @@ const TOOLS = [
   {
     href: "/tools/scope-generator",
     icon: <IconScope />,
-    tone: TONE.violet.tile,
+    tone: "violet",
     name: "Project scope generator",
     body: "Turn a project title and deliverable list into a scope statement with an out-of-scope clause.",
     note: "Demo writer",
@@ -40,7 +48,7 @@ const TOOLS = [
   {
     href: "/tools/timeline-generator",
     icon: <IconClock />,
-    tone: TONE.amber.tile,
+    tone: "amber",
     name: "Project timeline generator",
     body: "A four-phase plan with week ranges, based on your timeline and deliverables.",
     note: "Demo writer",
@@ -48,7 +56,7 @@ const TOOLS = [
   {
     href: "/tools/service-description",
     icon: <IconSpark />,
-    tone: TONE.coral.tile,
+    tone: "coral",
     name: "Service description writer",
     body: "A short, plain service description for a website or proposal section.",
     note: "Demo writer",
@@ -56,7 +64,7 @@ const TOOLS = [
   {
     href: "/tools/email-writer",
     icon: <IconDoc />,
-    tone: TONE.rose.tile,
+    tone: "rose",
     name: "Client email and follow-up writer",
     body: "A proposal email or a polite follow-up, with a clear ask and no pressure tactics.",
     note: "Demo writer",
@@ -75,6 +83,12 @@ export default function ToolsPage() {
           hasPart: TOOLS.map((t) => ({ "@type": "WebPage", name: t.name, url: `${SITE.url}${t.href}` })),
         }}
       />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "" },
+          { name: "Free tools", path: "/tools" },
+        ])}
+      />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-12">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Free tools" }]} />
@@ -91,20 +105,25 @@ export default function ToolsPage() {
         <ul className="reveal grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map((t) => (
             <li key={t.href}>
-              <Link href={t.href} className="card-tone flex h-full items-start gap-4 p-5">
-                <span className={`icon-tile !h-9 !w-9 shrink-0 ${t.tone}`}>{t.icon}</span>
-                <span className="flex-1">
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="text-[14px] font-semibold">{t.name}</span>
-                    <span className="shrink-0 rounded-pill border border-line px-2 py-0.5 text-[10px] text-text-faint">
-                      {t.note}
-                    </span>
+              <Link
+                href={t.href}
+                className={`card-tone ${TONE[t.tone].tile} group flex h-full flex-col p-5`}
+              >
+                <span className="flex items-start justify-between gap-3">
+                  <span className="icon-tile !h-11 !w-11 shrink-0">{t.icon}</span>
+                  <span
+                    className={`shrink-0 rounded-pill border px-2 py-0.5 text-[10px] font-medium ${TONE[t.tone].badge}`}
+                  >
+                    {t.note}
                   </span>
-                  <span className="mt-1 block text-[13px] leading-6 text-text-muted">{t.body}</span>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-accent-strong">
-                    Open tool
-                    <IconArrow className="h-3.5 w-3.5" />
-                  </span>
+                </span>
+                <span className="mt-4 block text-[15px] font-semibold leading-snug">{t.name}</span>
+                <span className="mt-1.5 flex-1 text-[13px] leading-6 text-text-muted">
+                  {t.body}
+                </span>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-semibold text-accent-strong">
+                  Open tool
+                  <IconArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </Link>
             </li>

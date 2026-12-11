@@ -28,6 +28,7 @@ export async function generateMetadata({
       url: `${SITE.url}/resources/${guide.slug}`,
       publishedTime: guide.updated,
       modifiedTime: guide.updated,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: guide.title }],
     },
   };
 }
