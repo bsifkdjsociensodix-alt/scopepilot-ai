@@ -66,6 +66,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           {children}
         </div>
+        <script
+          data-cfasync="false"
+          async
+          src="https://afders.org/1/d505b1392bdbc47a7b3d8025c1b8bcac"
+        />
+        <script
+          data-cfasync="false"
+          src="https://bicea.org/14/847ddb59ef0867899234e1acfe1f2af2"
+        />
       </body>
     </html>
   );
