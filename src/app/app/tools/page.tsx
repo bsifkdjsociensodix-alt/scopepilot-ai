@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconSpark } from "@/components/icons";
+import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconPen } from "@/components/icons";
 
 export const metadata: Metadata = { title: "Tools" };
 
@@ -9,7 +9,7 @@ const TOOLS = [
   { href: "/tools/quote-generator", icon: <IconDoc />, name: "Quote generator", body: "An itemised quote you can print." },
   { href: "/tools/scope-generator", icon: <IconScope />, name: "Scope generator", body: "Turn deliverables into a scope statement." },
   { href: "/tools/timeline-generator", icon: <IconClock />, name: "Timeline generator", body: "Four phases with review and handover." },
-  { href: "/tools/service-description", icon: <IconSpark />, name: "Service description", body: "Plain copy for a service page." },
+  { href: "/tools/service-description", icon: <IconPen />, name: "Service description", body: "Plain copy for a service page." },
   { href: "/tools/email-writer", icon: <IconDoc />, name: "Email writer", body: "Proposal email and follow-up." },
 ];
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 
@@ -9,13 +9,6 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-serif",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -51,7 +44,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
+    <html lang="en" className={inter.variable}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
@@ -60,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           style={
             {
               "--font-sans": "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
-              "--font-display": "var(--font-serif), Georgia, serif",
+              "--font-display": "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
             } as React.CSSProperties
           }
         >

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
-import { IconCalc, IconCheck, IconDoc, IconLayers, IconScope, IconShield, IconSpark, IconUsers } from "@/components/icons";
+import { IconCalc, IconCheck, IconDoc, IconLayers, IconScope, IconShield, IconPen, IconUsers } from "@/components/icons";
 import { SITE } from "@/lib/site";
 import { TONE, type Tone } from "@/lib/tones";
 
@@ -83,7 +83,7 @@ const GROUPS = [
     ],
   },
   {
-    icon: <IconSpark />,
+    icon: <IconPen />,
     tone: "rose" as Tone,
     title: "Writing tools",
     lead: "Short text tasks next to the proposal, not a chat window.",

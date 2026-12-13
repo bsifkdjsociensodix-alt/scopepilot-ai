@@ -24,17 +24,21 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
               width: 56,
               height: 56,
-              borderRadius: 16,
-              background: "linear-gradient(135deg, #2f5d4e 0%, #24483d 100%)",
-              fontSize: 30,
-              fontWeight: 700,
+              borderRadius: 15,
+              background: "#24483d",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
-            S
+            <div style={{ display: "flex", height: 26, width: 26, position: "relative" }}>
+              <div style={{ position: "absolute", left: 0, top: 0, height: 9, width: 9, borderLeft: "4px solid #ffffff", borderTop: "4px solid #ffffff", borderTopLeftRadius: 3 }} />
+              <div style={{ position: "absolute", right: 0, top: 0, height: 9, width: 9, borderRight: "4px solid #ffffff", borderTop: "4px solid #ffffff", borderTopRightRadius: 3 }} />
+              <div style={{ position: "absolute", left: 0, bottom: 0, height: 9, width: 9, borderLeft: "4px solid #ffffff", borderBottom: "4px solid #ffffff", borderBottomLeftRadius: 3 }} />
+              <div style={{ position: "absolute", right: 0, bottom: 0, height: 9, width: 9, borderRight: "4px solid #ffffff", borderBottom: "4px solid #ffffff", borderBottomRightRadius: 3 }} />
+              <div style={{ position: "absolute", left: 10, top: 10, height: 6, width: 6, borderRadius: 999, background: "#ffffff" }} />
+            </div>
           </div>
           <div style={{ fontSize: 30, fontWeight: 600, letterSpacing: -0.4 }}>ScopePilot AI</div>
         </div>

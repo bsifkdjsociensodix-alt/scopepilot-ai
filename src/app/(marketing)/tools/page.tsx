@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, breadcrumbLd } from "@/components/ui";
-import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconSpark } from "@/components/icons";
+import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconPen } from "@/components/icons";
 import { SITE } from "@/lib/site";
 import { TONE, type Tone } from "@/lib/tones";
 
@@ -63,7 +63,7 @@ const TOOLS: {
   },
   {
     href: "/tools/service-description",
-    icon: <IconSpark />,
+    icon: <IconPen />,
     tone: "coral",
     name: "Service description writer",
     body: "A short, plain service description for a website or proposal section.",

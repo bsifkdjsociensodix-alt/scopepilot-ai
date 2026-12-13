@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ProposalDocument } from "@/components/proposal-document";
 import { ListEditor, SelectField, TextArea, TextField } from "@/components/form";
 import { StatusBadge } from "@/components/status";
-import { IconArrow, IconCheck, IconDown, IconPlus, IconSpark, IconTrash, IconUp } from "@/components/icons";
+import { IconArrow, IconCheck, IconDown, IconPlus, IconPen, IconTrash, IconUp } from "@/components/icons";
 import { calculateTotals, CURRENCIES, formatMoney, impliedRate, round2 } from "@/lib/pricing";
 import { deleteProposal, getProposal, saveProposal } from "@/lib/store";
 import { getTemplate } from "@/lib/templates";
@@ -270,7 +270,7 @@ export default function ProposalEditorPage() {
                   onClick={regenerate}
                   disabled={aiState.busy}
                 >
-                  <IconSpark className="h-3.5 w-3.5" />
+                  <IconPen className="h-3.5 w-3.5" />
                   {aiState.busy ? "Writing…" : "Rewrite with writer"}
                 </button>
               </div>

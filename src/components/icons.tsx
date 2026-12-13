@@ -50,11 +50,12 @@ export function IconClock({ className = "h-5 w-5" }: IconProps) {
     </svg>
   );
 }
-export function IconSpark({ className = "h-5 w-5" }: IconProps) {
+export function IconPen({ className = "h-5 w-5" }: IconProps) {
   return (
     <svg {...base} className={className}>
-      <path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z" />
-      <path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z" />
+      <path d="M4 20h4l10-10a2.5 2.5 0 00-3.5-3.5L4.5 16.5z" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M4 20l1-4 3 3z" />
     </svg>
   );
 }
@@ -127,12 +128,22 @@ export function IconLayers({ className = "h-5 w-5" }: IconProps) {
     </svg>
   );
 }
+/*
+ * The brand mark: a scope frame with one fixed point. The corners say "the
+ * edges of the work"; the dot says "this is where the scope sits".
+ * The same art is in src/app/icon.svg and the social card, so the mark a
+ * visitor sees in the tab is the mark in the header.
+ */
 export function IconLogo({ className = "h-6 w-6" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none">
-      <path d="M12 2.5l8.5 4.8v9.4L12 21.5 3.5 16.7V7.3z" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M8 14.5l4-6 4 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      <circle cx="12" cy="16.4" r="1.1" fill="currentColor" />
+      <path
+        d="M4 9V5.5A1.5 1.5 0 015.5 4H9M15 4h3.5A1.5 1.5 0 0120 5.5V9M20 15v3.5a1.5 1.5 0 01-1.5 1.5H15M9 20H5.5A1.5 1.5 0 014 18.5V15"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+      <circle cx="12" cy="12" r="2.3" fill="currentColor" />
     </svg>
   );
 }

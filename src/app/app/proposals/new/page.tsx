@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { FormSection, ListEditor, SelectField, TextArea, TextField } from "@/components/form";
-import { IconArrow, IconCheck, IconSpark } from "@/components/icons";
+import { IconArrow, IconCheck, IconPen } from "@/components/icons";
 import {
   briefFromTemplate,
   createProposal,
@@ -133,7 +133,7 @@ export default function NewProposalPage() {
           <h1 className="mt-1 text-2xl font-semibold tracking-tight">Build the document</h1>
         </div>
         <button type="button" className="btn btn-ghost !min-h-9 !py-1.5 text-[13px]" onClick={loadExample}>
-          <IconSpark className="h-4 w-4" />
+          <IconPen className="h-4 w-4" />
           Fill with example data
         </button>
       </div>

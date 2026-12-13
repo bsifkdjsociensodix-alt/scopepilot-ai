@@ -9,7 +9,7 @@ import {
   IconGrid,
   IconLayers,
   IconLogo,
-  IconSpark,
+  IconPen,
   IconUsers,
 } from "./icons";
 
@@ -18,7 +18,7 @@ const LINKS = [
   { href: "/app/proposals", label: "Proposals", icon: <IconDoc /> },
   { href: "/app/clients", label: "Clients", icon: <IconUsers /> },
   { href: "/app/templates", label: "Templates", icon: <IconLayers /> },
-  { href: "/app/tools", label: "Tools", icon: <IconSpark /> },
+  { href: "/app/tools", label: "Tools", icon: <IconPen /> },
 ];
 
 export function WorkspaceShell({ children }: { children: React.ReactNode }) {

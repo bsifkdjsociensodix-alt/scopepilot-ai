@@ -11,7 +11,7 @@ import {
   IconLayers,
   IconScope,
   IconShield,
-  IconSpark,
+  IconPen,
 } from "@/components/icons";
 import { SAMPLE_PROPOSAL } from "@/lib/sample";
 import { SITE } from "@/lib/site";
@@ -118,7 +118,7 @@ export default function HomePage() {
               For web designers, video editors and studios
             </span>
             <h1 className="display mt-5 text-[40px] text-balance sm:text-[54px] lg:text-[48px] xl:text-[62px]">
-              Win <em className="italic">better</em> clients.
+              Win better clients.
               <br />
               <span className="grad-text">Deliver with confidence.</span>
             </h1>
@@ -436,7 +436,7 @@ export default function HomePage() {
               },
               {
                 href: "/tools/email-writer",
-                icon: <IconSpark />,
+                icon: <IconPen />,
                 tile: TONE.amber.tile,
                 title: "Client email writer",
                 body: "A short email that sends the proposal and asks for a clear reply.",

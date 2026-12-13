@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ListEditor, SelectField, TextArea, TextField } from "./form";
-import { IconSpark } from "./icons";
+import { IconPen } from "./icons";
 import type { AiTask } from "@/lib/ai/types";
 
 type ResultText = { kind: "text"; title: string; body: string[]; bullets?: string[] };
@@ -183,7 +183,7 @@ export function AiTool({ task }: { task: AiTask }) {
         ) : null}
 
         <button type="submit" className="btn btn-primary mt-4 w-full" disabled={busy}>
-          <IconSpark />
+          <IconPen />
           {busy ? "Working…" : "Generate"}
         </button>
         <p className="mt-2 text-[11px] leading-5 text-text-faint">
