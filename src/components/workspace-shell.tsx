@@ -46,17 +46,17 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               </svg>
             </button>
             <Link href="/app" className="flex items-center gap-2">
-              <span className="text-[#b6aef7]">
+              <span className="text-[#9fb8ac]">
                 <IconLogo className="h-6 w-6" />
               </span>
               <span className="text-sm font-semibold">ScopePilot</span>
             </Link>
-            <span className="hidden rounded-pill border border-[#2b3348] px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[#9aa4bb] sm:inline">
+            <span className="hidden rounded-pill border border-[#2b3348] px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[#9aa39e] sm:inline">
               Workspace
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Link href="/" className="hidden text-[13px] text-[#9aa4bb] hover:text-white sm:inline">
+            <Link href="/" className="hidden text-[13px] text-[#9aa39e] hover:text-white sm:inline">
               Main site
             </Link>
             <Link href="/app/proposals/new" className="btn btn-primary !min-h-9 !py-1.5 text-[13px]">

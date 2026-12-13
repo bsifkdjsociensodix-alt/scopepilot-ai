@@ -281,7 +281,7 @@ export default function ProposalEditorPage() {
                   className={`rounded-lg border px-3 py-2 text-[12px] leading-5 ${
                     aiState.tone === "error"
                       ? "border-[#f3d3d7] bg-[#fdf1f2] text-danger"
-                      : "border-[#ded6fb] bg-accent-soft/60 text-accent-strong"
+                      : "border-[#d5e0d9] bg-accent-soft/60 text-accent-strong"
                   }`}
                 >
                   {aiState.message}

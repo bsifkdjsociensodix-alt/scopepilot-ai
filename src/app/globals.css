@@ -3,25 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --ink-950: #05080f;
-  --ink-900: #0a1020;
-  --ink-800: #121a2e;
-  --ink-700: #1e2740;
+  --ink-950: #101312;
+  --ink-900: #171b1a;
+  --ink-800: #232826;
+  --ink-700: #333a37;
 
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-sunken: #f4f5f9;
+  --surface-sunken: #f6f5f1;
 
-  --line: #e2e5ee;
-  --line-strong: #cfd4e2;
+  --line: #e4e2db;
+  --line-strong: #cecbc2;
 
-  --accent: #6f5be6;
-  --accent-strong: #5844d1;
-  --accent-soft: #efecfe;
+  --accent: #2f5d4e;
+  --accent-strong: #24483d;
+  --accent-soft: #eef3ef;
 
-  --text: #0d1424;
-  --text-muted: #55607a;
-  --text-faint: #7c869e;
+  --text: #17201d;
+  --text-muted: #55605b;
+  --text-faint: #7d8580;
   --text-inverse: #f6f7fb;
 
   --positive: #157a5b;
@@ -29,16 +29,16 @@
   --danger: #b3293b;
 
   /* Secondary palette. Used for categories, small accents and status, not as backgrounds. */
-  --teal: #0f766e;
-  --teal-soft: #e6f6f3;
-  --amber: #a16207;
-  --amber-soft: #fdf3e0;
-  --coral: #b23b1e;
-  --coral-soft: #fdeee7;
-  --sky: #1d4f91;
-  --sky-soft: #eaf2fb;
-  --rose: #a12b53;
-  --rose-soft: #fceef3;
+  --teal: #2f6b5f;
+  --teal-soft: #eef4f1;
+  --amber: #8a5a12;
+  --amber-soft: #f8f0e1;
+  --coral: #a8442a;
+  --coral-soft: #f8ece6;
+  --sky: #33545f;
+  --sky-soft: #eef2f3;
+  --rose: #8a3d52;
+  --rose-soft: #f7eaee;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -97,12 +97,13 @@ body {
   .btn-primary {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 52%, #9b5cf0 100%);
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
     color: #fff;
-    box-shadow: 0 8px 18px -12px rgba(88, 68, 209, 0.9);
   }
   .btn-primary:hover:not(:disabled) {
-    box-shadow: 0 14px 28px -14px rgba(88, 68, 209, 0.75);
+    background: var(--accent);
+    border-color: var(--accent);
   }
   /* A light sweep across the button on hover. Pure decoration. */
   .btn-primary::after {
@@ -112,7 +113,7 @@ body {
     background: linear-gradient(
       100deg,
       transparent 20%,
-      rgba(255, 255, 255, 0.32) 45%,
+      rgba(255, 255, 255, 0.3) 45%,
       transparent 70%
     );
     transform: translateX(-120%);
@@ -155,19 +156,19 @@ body {
   .card-tone {
     @apply relative isolate overflow-hidden rounded-card border bg-surface;
     border-color: var(--line);
-    background-image: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
-    box-shadow: 0 1px 2px rgba(13, 20, 36, 0.04), 0 14px 30px -34px rgba(13, 20, 36, 0.5);
   }
+  /* A tone line on the top edge, revealed on hover. */
   .card-tone::before {
     content: "";
     position: absolute;
     inset: 0 0 auto 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--tone-a, var(--accent)), var(--tone-b, #9b5cf0));
+    background: linear-gradient(90deg, var(--tone-a, var(--accent)), var(--tone-b, var(--accent)));
     opacity: 0;
     transition: opacity 0.3s ease;
     pointer-events: none;
   }
+  /* A soft corner light, same trigger. */
   .card-tone::after {
     content: "";
     position: absolute;
@@ -179,7 +180,7 @@ body {
     border-radius: 999px;
     background: radial-gradient(
       circle,
-      color-mix(in srgb, var(--tone-a, var(--accent)) 20%, transparent),
+      color-mix(in srgb, var(--tone-a, var(--accent)) 16%, transparent),
       transparent 70%
     );
     opacity: 0;
@@ -199,13 +200,11 @@ body {
 
   /* Rounded, soft-gradient icon holder. Colour comes from a tone class. */
   .icon-tile {
-    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl;
-    background-image: linear-gradient(155deg, #ffffff 0%, var(--tile-soft, var(--accent-soft)) 100%);
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-md;
+    background-color: var(--surface-sunken);
     color: var(--tile-ink, var(--accent-strong));
-    border: 1px solid color-mix(in srgb, var(--tile-ink, var(--accent)) 14%, transparent);
-    box-shadow: inset 0 1px 0 #fff, 0 3px 8px -5px rgba(13, 20, 36, 0.45);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-image 0.3s ease,
-      color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+    border: 1px solid var(--line);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
 
   .card-raised {
@@ -283,7 +282,7 @@ body {
 
 /* Prose document: shared by editor preview and templates */
 .proposal-doc {
-  color: #1b2233;
+  color: #1c201e;
   font-size: 14.5px;
   line-height: 1.65;
 }
@@ -349,8 +348,8 @@ body {
 }
 
 .gradient-rule {
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent) 0%, #8b7cf0 42%, var(--teal) 100%);
+  height: 1px;
+  background: var(--line-strong);
 }
 
 .hero-glow {
@@ -358,9 +357,8 @@ body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(38rem 24rem at 88% 8%, rgba(111, 91, 230, 0.16), transparent 68%),
-    linear-gradient(rgba(255, 255, 255, 0.038) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: auto, 40px 40px, 40px 40px;
   mask-image: radial-gradient(120% 90% at 60% 40%, #000 35%, transparent 88%);
   -webkit-mask-image: radial-gradient(120% 90% at 60% 40%, #000 35%, transparent 88%);
@@ -372,18 +370,18 @@ body {
 .orb {
   position: absolute;
   border-radius: 999px;
-  filter: blur(46px);
-  opacity: 0.5;
+  filter: blur(56px);
+  opacity: 0.28;
   pointer-events: none;
 }
 .orb-violet {
-  background: radial-gradient(circle at 30% 30%, #7b62f0, transparent 70%);
+  background: radial-gradient(circle at 30% 30%, #b8c6bf, transparent 70%);
 }
 .orb-teal {
-  background: radial-gradient(circle at 40% 40%, #2fb6a4, transparent 70%);
+  background: radial-gradient(circle at 40% 40%, #a9c4ba, transparent 70%);
 }
 .orb-rose {
-  background: radial-gradient(circle at 40% 40%, #e0678f, transparent 70%);
+  background: radial-gradient(circle at 40% 40%, #d8c4b6, transparent 70%);
 }
 
 .dot-grid {
@@ -408,15 +406,15 @@ body {
   pointer-events: none;
 }
 
-/* A second, animated glow layer for the hero. */
+/* A second, animated wash for the hero. Muted tones only. */
 .hero-aurora {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(32rem 20rem at 8% 92%, rgba(47, 182, 164, 0.2), transparent 72%),
-    radial-gradient(30rem 22rem at 78% 6%, rgba(155, 92, 240, 0.26), transparent 70%),
-    radial-gradient(26rem 18rem at 52% 110%, rgba(224, 103, 143, 0.14), transparent 70%);
+    radial-gradient(32rem 20rem at 8% 92%, rgba(120, 150, 135, 0.16), transparent 72%),
+    radial-gradient(30rem 22rem at 78% 6%, rgba(150, 165, 155, 0.18), transparent 70%),
+    radial-gradient(26rem 18rem at 52% 110%, rgba(190, 170, 150, 0.12), transparent 70%);
   animation: aurora 18s ease-in-out infinite alternate;
 }
 
@@ -450,12 +448,10 @@ body {
   animation-delay: -4s;
 }
 
-/* A coloured head line. Keeps violet for actions only. */
+/* Kept as a class name so old markup still works. It no longer paints a gradient. */
 .grad-text {
-  background: linear-gradient(96deg, #d7d2fd 0%, #b9b2fb 38%, #8fe3d6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
 }
 
 /* Curved edge that closes a dark band into the light page. It sits in the flow
@@ -473,28 +469,20 @@ body {
   }
 }
 
-/* Section wash: a light gradient plus two soft orbs. */
+/* Section wash: a plain tinted band. */
 .section-wash {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(44rem 22rem at 92% -8%, rgba(111, 91, 230, 0.1), transparent 70%),
-    radial-gradient(36rem 20rem at 0% 108%, rgba(15, 118, 110, 0.09), transparent 72%),
-    var(--surface-sunken);
+  background: var(--surface-sunken);
 }
 
-/* Closing call to action: violet gradient band with depth. */
+/* Closing call to action: one flat dark band. */
 .cta-band {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
-  border-radius: 22px;
-  background:
-    radial-gradient(30rem 18rem at 12% 0%, rgba(155, 92, 240, 0.55), transparent 68%),
-    radial-gradient(28rem 16rem at 88% 108%, rgba(47, 182, 164, 0.34), transparent 70%),
-    linear-gradient(135deg, #1a1740 0%, #221a52 48%, #171a3d 100%);
-  border: 1px solid rgba(155, 140, 250, 0.28);
-  box-shadow: 0 40px 90px -60px rgba(88, 68, 209, 0.95);
+  border-radius: 16px;
+  background: #171d1b;
+  border: 1px solid #2b342f;
 }
 
 /* Editorial details that keep the page from feeling templated. */
@@ -531,50 +519,49 @@ body {
 
 /* ---------- Tone variables for tiles and card accents ---------- */
 .tile-violet {
-  --tile-soft: #ece8fe;
-  --tile-ink: #4d38c9;
-  --tone-a: #6f5be6;
-  --tone-b: #9b5cf0;
+  --tile-soft: #eef3ef;
+  --tile-ink: #24483d;
+  --tone-a: #2f5d4e;
+  --tone-b: #4c7a6a;
 }
 .tile-teal {
-  --tile-soft: #ddf4f0;
-  --tile-ink: #0a615a;
-  --tone-a: #0f766e;
-  --tone-b: #2fb6a4;
+  --tile-soft: #eef4f1;
+  --tile-ink: #2f6b5f;
+  --tone-a: #2f6b5f;
+  --tone-b: #5c9184;
 }
 .tile-amber {
-  --tile-soft: #fdf0d9;
-  --tile-ink: #8a5306;
-  --tone-a: #a16207;
-  --tone-b: #e0a53c;
+  --tile-soft: #f8f0e1;
+  --tile-ink: #8a5a12;
+  --tone-a: #8a5a12;
+  --tone-b: #b98a45;
 }
 .tile-coral {
-  --tile-soft: #fde8df;
-  --tile-ink: #9c3218;
-  --tone-a: #b23b1e;
-  --tone-b: #e0784f;
+  --tile-soft: #f8ece6;
+  --tile-ink: #a8442a;
+  --tone-a: #a8442a;
+  --tone-b: #c47a5f;
 }
 .tile-sky {
-  --tile-soft: #e2eefb;
-  --tile-ink: #174279;
-  --tone-a: #1d4f91;
-  --tone-b: #4b8bd6;
+  --tile-soft: #eef2f3;
+  --tile-ink: #33545f;
+  --tone-a: #33545f;
+  --tone-b: #61808a;
 }
 .tile-rose {
-  --tile-soft: #fce4ec;
-  --tile-ink: #8c2348;
-  --tone-a: #a12b53;
-  --tone-b: #dd6f97;
+  --tile-soft: #f7eaee;
+  --tile-ink: #8a3d52;
+  --tone-a: #8a3d52;
+  --tone-b: #b06d80;
 }
 
 /* On hover the tile fills with its tone, so the icon reads in white. */
 .card-tone:hover .icon-tile,
 .card-tone:focus-within .icon-tile,
 a:hover > .icon-tile {
-  background-image: linear-gradient(150deg, var(--tone-a, var(--accent)), var(--tone-b, #9b5cf0));
+  background-color: var(--tone-a, var(--accent));
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--tone-a, var(--accent)) 80%, transparent);
 }
 
 /* Brand mark: a small gradient badge, used in the header and footer. */
@@ -585,13 +572,12 @@ a:hover > .icon-tile {
   width: 32px;
   border-radius: 10px;
   color: #ffffff;
-  background-image: linear-gradient(150deg, #8b7cf0 0%, #6f5be6 48%, #4c38c6 100%);
-  box-shadow: 0 6px 14px -10px rgba(88, 68, 209, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  background-color: var(--accent-strong);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
 }
 a:hover .logo-badge {
   transform: translateY(-1px) scale(1.04);
-  box-shadow: 0 10px 18px -10px rgba(88, 68, 209, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background-color: var(--accent);
 }
 
 /* Motion: hover lift and press. Disabled by the reduced-motion block below. */
@@ -607,8 +593,9 @@ html {
 }
 .card-tone:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 34px -26px rgba(17, 26, 44, 0.42);
+  box-shadow: 0 18px 34px -26px rgba(20, 25, 22, 0.42);
 }
+
 .icon-tile {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -14,7 +14,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #0a1020 0%, #161a3a 55%, #241a4d 100%)",
+          background: "linear-gradient(135deg, #101312 0%, #191d1b 55%, #1d211f 100%)",
           padding: "72px 76px",
           fontFamily: "sans-serif",
           color: "#f6f7fb",
@@ -29,7 +29,7 @@ export default function OpengraphImage() {
               width: 56,
               height: 56,
               borderRadius: 16,
-              background: "linear-gradient(135deg, #6f5be6 0%, #9b5cf0 100%)",
+              background: "linear-gradient(135deg, #2f5d4e 0%, #24483d 100%)",
               fontSize: 30,
               fontWeight: 700,
             }}
@@ -54,18 +54,18 @@ export default function OpengraphImage() {
             <div style={{ display: "flex" }}>Win better clients.</div>
             <div style={{ display: "flex" }}>Deliver with confidence.</div>
           </div>
-          <div style={{ fontSize: 30, lineHeight: 1.35, color: "#b9c1d4", maxWidth: 900 }}>
+          <div style={{ fontSize: 30, lineHeight: 1.35, color: "#b7bdb9", maxWidth: 900 }}>
             Proposals with a counted scope, a priced table and paid revisions.
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 14, fontSize: 22, color: "#c8c6e4" }}>
+        <div style={{ display: "flex", gap: 14, fontSize: 22, color: "#c9d3cc" }}>
           <div
             style={{
               padding: "10px 18px",
               borderRadius: 999,
-              border: "1px solid #2f3a58",
-              background: "#111a2c",
+              border: "1px solid #2a2f2c",
+              background: "#141917",
             }}
           >
             For web designers
@@ -74,8 +74,8 @@ export default function OpengraphImage() {
             style={{
               padding: "10px 18px",
               borderRadius: 999,
-              border: "1px solid #2f3a58",
-              background: "#111a2c",
+              border: "1px solid #2a2f2c",
+              background: "#141917",
             }}
           >
             Video editors
@@ -84,8 +84,8 @@ export default function OpengraphImage() {
             style={{
               padding: "10px 18px",
               borderRadius: 999,
-              border: "1px solid #2f3a58",
-              background: "#111a2c",
+              border: "1px solid #2a2f2c",
+              background: "#141917",
             }}
           >
             Creative studios

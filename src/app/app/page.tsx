@@ -143,7 +143,7 @@ export default function WorkspaceOverview() {
             </ul>
           </div>
 
-          <div className="rounded-card border border-[#ded6fb] bg-accent-soft/60 p-4">
+          <div className="rounded-card border border-[#d5e0d9] bg-accent-soft/60 p-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-accent-strong">
               Demo mode
             </p>

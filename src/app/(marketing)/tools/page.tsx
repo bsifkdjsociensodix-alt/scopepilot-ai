@@ -9,7 +9,7 @@ import { TONE, type Tone } from "@/lib/tones";
 export const metadata: Metadata = {
   title: "Free tools for freelance proposals and pricing",
   description:
-    "Six free tools for freelancers: pricing calculator, quote generator, scope generator, timeline generator, service description writer and client email writer. No email wall.",
+    "Seven free tools for freelancers: scope creep calculator, pricing calculator, quote generator, scope generator, timeline generator, service description writer and client email writer. No email wall.",
   alternates: { canonical: "/tools" },
 };
 
@@ -27,6 +27,14 @@ const TOOLS: {
     tone: "teal",
     name: "Freelance pricing calculator",
     body: "Fixed or hourly price with discount, tax estimate, deposit and the effective hourly rate. Works offline.",
+    note: "No AI",
+  },
+  {
+    href: "/tools/scope-creep-calculator",
+    icon: <IconCalc />,
+    tone: "coral",
+    name: "Scope creep cost calculator",
+    body: "Add the extra hours and revision rounds you worked for free, and see the amount per project.",
     note: "No AI",
   },
   {
@@ -92,11 +100,11 @@ export default function ToolsPage() {
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-12">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Free tools" }]} />
-          <h1 className="display mt-4 max-w-3xl text-4xl">Six tools, no email wall</h1>
+          <h1 className="display mt-4 max-w-3xl text-4xl">Seven tools, no email wall</h1>
           <p className="mt-3 max-w-2xl text-[16px] leading-7 text-text-muted">
-            Each tool does one job and shows the result on the page. The two calculators run fully in
-            your browser. The four writing tools use a rules-based demo writer, or a live provider if
-            the site owner adds a server key.
+            Each tool does one job and shows the result on the page. The three calculators run fully
+            in your browser. The four writing tools use a rules-based demo writer, or a live provider
+            if the site owner adds a server key.
           </p>
         </div>
       </div>

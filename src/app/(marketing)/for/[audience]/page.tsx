@@ -173,7 +173,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
               </p>
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {a.scopeSample.changes.map((i) => (
-                  <li key={i} className="rounded-md border border-[#ded6fb] bg-accent-soft px-2 py-1 text-[12px] text-accent-strong">
+                  <li key={i} className="rounded-md border border-[#d5e0d9] bg-accent-soft px-2 py-1 text-[12px] text-accent-strong">
                     {i}
                   </li>
                 ))}
@@ -282,7 +282,7 @@ export default async function AudiencePage({ params }: { params: Promise<{ audie
           <h2 className="display relative mx-auto max-w-2xl text-3xl sm:text-4xl">
             Start with the next proposal
           </h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-[15px] leading-7 text-[#c8c6e4]">
+          <p className="relative mx-auto mt-4 max-w-xl text-[15px] leading-7 text-[#c9d3cc]">
             Pick a template, set the scope and price it. No account is needed in this build.
           </p>
           <div className="relative mt-7 flex flex-wrap justify-center gap-3">

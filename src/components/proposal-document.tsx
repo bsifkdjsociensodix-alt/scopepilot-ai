@@ -4,13 +4,13 @@ import type { LineItem, Proposal } from "@/lib/types";
 
 const THEME = {
   navy: {
-    cover: "bg-[#0e1526] text-white",
-    ink: "text-[#0e1526]",
-    rule: "border-[#dde1ea]",
-    accent: "text-[#5844d1]",
-    chip: "bg-[#0e1526] text-white",
-    tableHead: "bg-[#f2f3f8]",
-    muted: "text-[#5c667d]",
+    cover: "bg-[#101312] text-white",
+    ink: "text-[#101312]",
+    rule: "border-[#dfe1dc]",
+    accent: "text-[#24483d]",
+    chip: "bg-[#101312] text-white",
+    tableHead: "bg-[#f2f2ee]",
+    muted: "text-[#5f6863]",
   },
   ivory: {
     cover: "bg-[#f7f2e8] text-[#20180f]",
@@ -25,10 +25,10 @@ const THEME = {
     cover: "bg-[#1b1d21] text-white",
     ink: "text-[#1b1d21]",
     rule: "border-[#dcdee3]",
-    accent: "text-[#334155]",
+    accent: "text-[#333a37]",
     chip: "bg-[#1b1d21] text-white",
     tableHead: "bg-[#f2f3f5]",
-    muted: "text-[#5b6270]",
+    muted: "text-[#5f6863]",
   },
 } as const;
 

@@ -18,6 +18,7 @@ const STATIC_PATHS = [
   "/faq",
   "/tools",
   "/tools/pricing-calculator",
+  "/tools/scope-creep-calculator",
   "/tools/quote-generator",
   "/tools/scope-generator",
   "/tools/timeline-generator",

@@ -113,7 +113,7 @@ export default function AboutPage() {
               ))}
             </dl>
           </div>
-          <div className="rounded-card border border-[#ded6fb] bg-accent-soft/60 p-5">
+          <div className="rounded-card border border-[#d5e0d9] bg-accent-soft/60 p-5">
             <p className="text-[13px] font-semibold text-accent-strong">Read the research</p>
             <p className="mt-1 text-[12px] leading-5 text-text-muted">
               The competitor analysis, product strategy and technical architecture are in the

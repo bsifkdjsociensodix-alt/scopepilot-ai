@@ -109,7 +109,7 @@ export default function PricingPage() {
               key={plan.name}
               className={`flex flex-col rounded-card border p-6 ${
                 plan.tone === "featured"
-                  ? "border-[#cfc7fa] bg-accent-soft/50 shadow-raised"
+                  ? "border-[#c6d4cc] bg-accent-soft/50 shadow-raised"
                   : "border-line bg-white"
               }`}
             >

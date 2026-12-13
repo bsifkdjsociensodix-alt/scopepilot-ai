@@ -113,8 +113,8 @@ export default function HomePage() {
         <div className="gradient-rule absolute inset-x-0 top-0" aria-hidden="true" />
         <div className="shell relative grid gap-12 py-16 lg:grid-cols-[1.02fr_1fr] lg:items-center lg:py-24">
           <div className="hero-rise">
-            <span className="eyebrow text-[#b6aef7]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#b6aef7]" />
+            <span className="eyebrow text-[#9fb8ac]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#9fb8ac]" />
               For web designers, video editors and studios
             </span>
             <h1 className="display mt-5 text-[40px] text-balance sm:text-[54px] lg:text-[48px] xl:text-[62px]">
@@ -122,7 +122,7 @@ export default function HomePage() {
               <br />
               <span className="grad-text">Deliver with confidence.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-[16px] leading-7 text-[#b9c1d4]">
+            <p className="mt-6 max-w-xl text-[16px] leading-7 text-[#b7bdb9]">
               ScopePilot AI turns a client brief into a proposal that names the deliverables, the
               price, the milestones and the point where new work becomes paid work. One document.
               No ambiguity.
@@ -134,25 +134,25 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/templates"
-                className="btn border-[#2b3348] bg-transparent text-text-inverse hover:bg-[#182034]"
+                className="btn border-[#2b342f] bg-transparent text-text-inverse hover:bg-[#1e2622]"
               >
                 See templates
               </Link>
             </div>
-            <p className="mt-5 text-[13px] text-[#8f99b1]">
+            <p className="mt-5 text-[13px] text-[#9aa39e]">
               No account needed. Demo mode uses a rules-based writer and says so.
             </p>
-            <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t border-[#232c42] pt-6 text-[13px] sm:grid-cols-3">
+            <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t border-[#1f2422] pt-6 text-[13px] sm:grid-cols-3">
               <div>
-                <dt className="text-[#8f99b1]">Scope guard</dt>
+                <dt className="text-[#9aa39e]">Scope guard</dt>
                 <dd className="mt-1 font-medium">Includes and excludes</dd>
               </div>
               <div>
-                <dt className="text-[#8f99b1]">Pricing</dt>
+                <dt className="text-[#9aa39e]">Pricing</dt>
                 <dd className="mt-1 font-medium">Fixed, hourly, milestone</dd>
               </div>
               <div>
-                <dt className="text-[#8f99b1]">Output</dt>
+                <dt className="text-[#9aa39e]">Output</dt>
                 <dd className="mt-1 font-medium">Print-ready PDF</dd>
               </div>
             </dl>
@@ -161,13 +161,13 @@ export default function HomePage() {
           <div className="hero-rise hero-rise-delay">
             <div className="relative">
               <div
-                className="absolute -inset-4 rounded-2xl border border-[#252e45] bg-[#111a2c] sm:-inset-6"
+                className="absolute -inset-4 rounded-2xl border border-[#232826] bg-[#141917] sm:-inset-6"
                 aria-hidden="true"
               />
 
               <div className="relative">
               <div className="mb-3 flex items-center justify-between px-1">
-                <span className="text-[11px] uppercase tracking-[0.16em] text-[#8f99b1]">
+                <span className="text-[11px] uppercase tracking-[0.16em] text-[#9aa39e]">
                   Live document preview
                 </span>
                 <Badge tone="accent">Sample data</Badge>
@@ -176,14 +176,14 @@ export default function HomePage() {
                 <ProposalDocument proposal={SAMPLE_PROPOSAL} layout="editorial" compact />
               </div>
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className="rounded-lg border border-[#252e45] bg-[#111a2c] p-3">
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#8f99b1]">
+                <div className="rounded-lg border border-[#232826] bg-[#141917] p-3">
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#9aa39e]">
                     Revision limit
                   </p>
                   <p className="mt-1 text-sm font-medium">2 rounds included</p>
                 </div>
-                <div className="rounded-lg border border-[#252e45] bg-[#111a2c] p-3">
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#8f99b1]">
+                <div className="rounded-lg border border-[#232826] bg-[#141917] p-3">
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#9aa39e]">
                     Extra round
                   </p>
                   <p className="mt-1 text-sm font-medium">$300, quoted first</p>
@@ -496,7 +496,7 @@ export default function HomePage() {
               style={{
                 borderColor: "color-mix(in srgb, var(--accent) 34%, white)",
                 background:
-                  "linear-gradient(160deg, #f6f3ff 0%, #ffffff 55%, #f1fbf8 100%)",
+                  "linear-gradient(160deg, #f6f5f1 0%, #ffffff 55%, #f1fbf8 100%)",
                 boxShadow: "0 24px 50px -40px rgba(88, 68, 209, 0.9)",
               }}
             >
@@ -553,7 +553,7 @@ export default function HomePage() {
           <h2 className="display relative mx-auto max-w-2xl text-3xl sm:text-4xl">
             Start with the next proposal, not a sales call
           </h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-[15px] leading-7 text-[#c8c6e4]">
+          <p className="relative mx-auto mt-4 max-w-xl text-[15px] leading-7 text-[#c9d3cc]">
             The builder takes about ten minutes. Your draft is saved in this browser as you type.
           </p>
           <div className="relative mt-7 flex flex-wrap justify-center gap-3">
@@ -586,7 +586,7 @@ function ScopeRow({
   const style = {
     included: "border-[#cfe9dd] bg-[#f4fbf8]",
     excluded: "border-line bg-white",
-    change: "border-[#ded6fb] bg-[#f8f6ff]",
+    change: "border-[#d5e0d9] bg-[#f7f8f4]",
   }[tone];
   return (
     <div className={`rounded-lg border p-4 ${style}`}>

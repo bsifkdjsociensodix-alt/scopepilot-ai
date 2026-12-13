@@ -62,7 +62,7 @@ export function Badge({
     neutral: "",
     positive: "text-[var(--positive)] bg-[#edf7f2] border-[#cfe9dd]",
     warning: "text-[var(--warning)] bg-[#fdf6e7] border-[#f2e2bf]",
-    accent: "text-accent-strong bg-accent-soft border-[#dcd5fb]",
+    accent: "text-accent-strong bg-accent-soft border-[#d5e0d9]",
   } as const;
   return <span className={`badge ${tones[tone]}`}>{children}</span>;
 }

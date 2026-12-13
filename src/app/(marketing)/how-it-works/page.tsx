@@ -159,9 +159,9 @@ export default function HowItWorksPage() {
       </section>
 
       <section className="shell py-14">
-        <div className="rounded-card border border-[#232c42] bg-ink-900 px-6 py-10 text-center text-text-inverse sm:px-10">
+        <div className="rounded-card border border-[#1f2422] bg-ink-900 px-6 py-10 text-center text-text-inverse sm:px-10">
           <h2 className="display text-3xl">Try it with example data</h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#b9c1d4]">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#b7bdb9]">
             The builder has a “fill with example data” button. You can walk the whole flow and delete
             the draft in one click.
           </p>
@@ -171,12 +171,12 @@ export default function HowItWorksPage() {
             </Link>
             <Link
               href="/tools/pricing-calculator"
-              className="btn border-[#2b3348] bg-transparent text-text-inverse hover:bg-[#182034]"
+              className="btn border-[#2b3348] bg-transparent text-text-inverse hover:bg-[#1e2622]"
             >
               Price a project
             </Link>
           </div>
-          <p className="mt-4 text-[11px] text-[#8f99b1]">
+          <p className="mt-4 text-[11px] text-[#9aa39e]">
             {SITE.name} stores drafts in your browser for this build.
           </p>
         </div>

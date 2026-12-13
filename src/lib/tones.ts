@@ -8,7 +8,7 @@ export const TONE: Record<
   violet: {
     tile: "tile-violet",
     dot: "bg-accent",
-    badge: "border-[#dcd5fb] bg-accent-soft text-accent-strong",
+    badge: "border-[#d5e0d9] bg-accent-soft text-accent-strong",
     border: "border-l-accent",
     text: "text-accent-strong",
   },
@@ -36,7 +36,7 @@ export const TONE: Record<
   sky: {
     tile: "tile-sky",
     dot: "bg-sky",
-    badge: "border-[#cfe0f5] bg-sky-soft text-sky",
+    badge: "border-[#d6e2dd] bg-sky-soft text-sky",
     border: "border-l-sky",
     text: "text-sky",
   },

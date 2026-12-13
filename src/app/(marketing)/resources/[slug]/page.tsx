@@ -122,7 +122,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 );
               case "callout":
                 return (
-                  <div key={i} className="my-5 rounded-card border border-[#ded6fb] bg-accent-soft/50 p-4 not-prose">
+                  <div key={i} className="my-5 rounded-card border border-[#d5e0d9] bg-accent-soft/50 p-4 not-prose">
                     <p className="text-[13px] font-semibold text-accent-strong">{block.title}</p>
                     <p className="mt-1 text-[13px] leading-6 text-text-muted">{block.text}</p>
                     <ButtonLink href="/app/proposals/new" className="mt-3 !min-h-9 !py-1.5 text-[12px]">
