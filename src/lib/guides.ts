@@ -1,3 +1,5 @@
+import { MORE_GUIDES } from "./guides-more";
+
 export type GuideBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
@@ -19,7 +21,7 @@ export type Guide = {
   related: string[];
 };
 
-export const GUIDES: Guide[] = [
+const BASE_GUIDES: Guide[] = [
   {
     slug: "proposal-checklist",
     title: "The freelance proposal checklist",
@@ -318,6 +320,8 @@ export const GUIDES: Guide[] = [
     related: ["proposal-checklist", "scope-creep"],
   },
 ];
+
+export const GUIDES: Guide[] = [...BASE_GUIDES, ...MORE_GUIDES];
 
 export function getGuide(slug: string) {
   return GUIDES.find((g) => g.slug === slug);

@@ -19,9 +19,9 @@ import { TEMPLATES } from "@/lib/templates";
 import { categoryTone, TONE } from "@/lib/tones";
 
 export const metadata: Metadata = {
-  title: "Proposal software for web designers and video editors",
+  title: "Proposal software for web designers, agencies and studios",
   description:
-    "ScopePilot AI turns a client brief into a clear, priced proposal with deliverables, milestones, revision limits and change-request rules. Built for web designers, video editors and creative studios.",
+    "ScopePilot AI turns a client brief into a clear, priced proposal with deliverables, milestones, revision limits and change-request rules. Built for freelancers, agencies and creative studios in the US, UK, Canada, Australia and beyond.",
   alternates: { canonical: "/" },
 };
 
@@ -460,6 +460,71 @@ export default function HomePage() {
                 </span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* New: proposal health check */}
+      <section className="shell pb-2 pt-14 sm:pb-4 sm:pt-16">
+        <div className="reveal-self overflow-hidden rounded-card border border-line bg-surface shadow-raised">
+          <div className="grid lg:grid-cols-[1.08fr_0.92fr]">
+            <div className="p-7 sm:p-9">
+              <Eyebrow>New · Proposal health check</Eyebrow>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-[30px] sm:leading-tight">
+                Check your proposal before your client does.
+              </h2>
+              <p className="mt-3 max-w-xl text-[15px] leading-7 text-text-muted">
+                Buyers compare more options, faster, and often with an AI assistant in the loop. Our
+                new health check scores your draft on 12 scope, price and process signals, then lists
+                what to fix first. It runs in your browser and sends nothing.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <ButtonLink href="/tools/proposal-health-check">
+                  Run the free check
+                  <IconArrow />
+                </ButtonLink>
+                <ButtonLink href="/countries" variant="ghost">
+                  Local guides for 8 markets
+                </ButtonLink>
+              </div>
+              <p className="mt-4 text-[12px] text-text-faint">
+                No account. No email. No data leaves your browser.
+              </p>
+            </div>
+            <div className="border-t border-line bg-surface-sunken p-6 sm:p-8 lg:border-l lg:border-t-0">
+              <div className="rounded-card border border-line bg-white p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-text-faint">
+                    12 checks
+                  </span>
+                  <Badge tone="accent">Free tool</Badge>
+                </div>
+                <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                  {[
+                    "Scope record",
+                    "Counted deliverables",
+                    "Exclusions",
+                    "Price in a currency",
+                    "Deposit or milestones",
+                    "Timeline",
+                    "Revision limit",
+                    "Extra-round price",
+                    "Change request path",
+                    "Validity date",
+                    "Client responsibilities",
+                    "One next step",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-[12px] leading-5 text-text-muted">
+                      <IconCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-positive" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 border-t border-line pt-3 text-[11px] leading-5 text-text-faint">
+                  Rule-based, not a model guess. Runs in the page after it loads.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

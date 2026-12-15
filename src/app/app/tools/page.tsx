@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconPen } from "@/components/icons";
+import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconPen, IconShield } from "@/components/icons";
 
 export const metadata: Metadata = { title: "Tools" };
 
 const TOOLS = [
+  { href: "/tools/proposal-health-check", icon: <IconShield />, name: "Proposal health check", body: "Score a draft on 12 scope, price and process signals." },
+  { href: "/tools/scope-creep-calculator", icon: <IconCalc />, name: "Scope creep calculator", body: "Measure the extra hours you worked for free." },
   { href: "/tools/pricing-calculator", icon: <IconCalc />, name: "Pricing calculator", body: "Check a price and the effective hourly rate." },
   { href: "/tools/quote-generator", icon: <IconDoc />, name: "Quote generator", body: "An itemised quote you can print." },
   { href: "/tools/scope-generator", icon: <IconScope />, name: "Scope generator", body: "Turn deliverables into a scope statement." },

@@ -12,9 +12,11 @@ design, social media, SEO and branding.
 ## What works in this build
 
 - Public site: home, features, how it works, 8 template pages, pricing, about, contact, help,
-  editorial policy, 3 guides, privacy, terms, cookies, refund policy, 404.
-- Free tools: pricing calculator, quote generator, scope generator, timeline generator, service
-  description writer, client email and follow-up writer.
+  editorial policy, 11 guides, 8 country guides, 8 use-case pages, privacy, terms, cookies,
+  refund policy, 404.
+- Free tools: proposal health check, scope creep calculator, pricing calculator, quote generator,
+  scope generator, timeline generator, service description writer, client email and follow-up
+  writer.
 - Workspace at `/app`: overview, proposals list, clients, templates, tools.
 - Builder at `/app/proposals/new`: five steps, validation, template prefill, example data.
 - Editor at `/app/proposals/[id]`: section editing and reordering, line items, discounts, estimated

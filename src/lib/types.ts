@@ -1,4 +1,15 @@
-export type CurrencyCode = "USD" | "EUR" | "GBP" | "CAD" | "AUD" | "INR" | "BRL" | "ZAR";
+export type CurrencyCode =
+  | "USD"
+  | "EUR"
+  | "GBP"
+  | "CAD"
+  | "AUD"
+  | "NZD"
+  | "SGD"
+  | "AED"
+  | "INR"
+  | "BRL"
+  | "ZAR";
 
 export type PricingMode = "fixed" | "hourly" | "milestone";
 

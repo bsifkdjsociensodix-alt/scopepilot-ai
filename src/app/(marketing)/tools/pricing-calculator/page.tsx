@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Freelance pricing calculator (fixed, hourly, milestones)",
   description:
-    "Calculate a freelance project price with discount, an estimated tax rate you set, a 50% deposit and the effective hourly rate. Eight currencies. No sign-up.",
+    "Calculate a freelance project price with discount, an estimated tax rate you set, a 50% deposit and the effective hourly rate. Eleven currencies. No sign-up.",
   alternates: { canonical: "/tools/pricing-calculator" },
 };
 

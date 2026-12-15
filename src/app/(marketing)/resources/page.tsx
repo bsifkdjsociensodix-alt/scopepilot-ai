@@ -6,9 +6,9 @@ import { GUIDES } from "@/lib/guides";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Resources: proposal writing, scope and pricing guides",
+  title: "Resources: proposal, pricing and AI-era client guides",
   description:
-    "Original guides for freelancers on proposal writing, stopping scope creep and pricing projects you have not done before. Written for web designers, video editors and studios.",
+    "Practical guides for freelancers and studios: proposal writing, scope creep, pricing websites and video, AI proposal writing, cross-border proposals, change requests and follow-ups.",
   alternates: { canonical: "/resources" },
 };
 
@@ -44,8 +44,9 @@ export default function ResourcesPage() {
             Working notes for freelance business
           </h1>
           <p className="mt-3 max-w-2xl text-[16px] leading-7 text-text-muted">
-            Three long guides, written from the mechanics of proposals and pricing. No listicles and
-            no invented statistics. Each guide states what it does not cover.
+            {GUIDES.length} long guides, written from the mechanics of proposals, pricing, AI use and
+            cross-border client work. No listicles and no invented statistics. Each guide states what
+            it does not cover.
           </p>
         </div>
       </div>

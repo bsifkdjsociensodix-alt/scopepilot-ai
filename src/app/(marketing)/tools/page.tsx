@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, breadcrumbLd } from "@/components/ui";
-import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconPen } from "@/components/icons";
+import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconPen, IconShield } from "@/components/icons";
 import { SITE } from "@/lib/site";
 import { TONE, type Tone } from "@/lib/tones";
 
 export const metadata: Metadata = {
   title: "Free tools for freelance proposals and pricing",
   description:
-    "Seven free tools for freelancers: scope creep calculator, pricing calculator, quote generator, scope generator, timeline generator, service description writer and client email writer. No email wall.",
+    "Eight free tools for freelancers: proposal health check, scope creep calculator, pricing calculator, quote generator, scope generator, timeline generator, service description writer and client email writer. No email wall.",
   alternates: { canonical: "/tools" },
 };
 
@@ -21,6 +21,14 @@ const TOOLS: {
   body: string;
   note: string;
 }[] = [
+  {
+    href: "/tools/proposal-health-check",
+    icon: <IconShield />,
+    tone: "teal",
+    name: "Proposal health check",
+    body: "Paste a proposal and score 12 scope, price, process and next-step signals. See what to fix first.",
+    note: "No AI",
+  },
   {
     href: "/tools/pricing-calculator",
     icon: <IconCalc />,
@@ -100,17 +108,17 @@ export default function ToolsPage() {
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-12">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Free tools" }]} />
-          <h1 className="display mt-4 max-w-3xl text-4xl">Seven tools, no email wall</h1>
+          <h1 className="display mt-4 max-w-3xl text-4xl">Eight tools, no email wall</h1>
           <p className="mt-3 max-w-2xl text-[16px] leading-7 text-text-muted">
-            Each tool does one job and shows the result on the page. The three calculators run fully
-            in your browser. The four writing tools use a rules-based demo writer, or a live provider
-            if the site owner adds a server key.
+            Each tool does one job and shows the result on the page. The three calculators and the
+            proposal health check run fully in your browser. The four writing tools use a rules-based
+            demo writer, or a live provider if the site owner adds a server key.
           </p>
         </div>
       </div>
 
       <section className="shell py-12">
-        <ul className="reveal grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="reveal grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TOOLS.map((t) => (
             <li key={t.href}>
               <Link

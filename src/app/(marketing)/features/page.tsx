@@ -37,7 +37,7 @@ const GROUPS = [
       "Item prices, quantities and optional discounts",
       "A tax rate that you set, shown as an estimate",
       "Effective hourly rate check against your hours",
-      "Eight currencies with clear formatting",
+      "Eleven currencies with clear formatting",
       "Milestone amounts rebalanced in one click",
     ],
   },

@@ -2,12 +2,12 @@ export const SITE = {
   name: "ScopePilot AI",
   tagline: "Win Better Clients. Deliver With Confidence.",
   description:
-    "ScopePilot AI helps web designers, video editors and creative studios turn client briefs into clear, priced proposals with a protected scope.",
+    "ScopePilot AI helps web designers, video editors, agencies and creative studios turn client briefs into clear, priced proposals with a protected scope.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://scopepilot-ai-iota.vercel.app",
   email: "hello@scopepilot.ai",
   founded: "2026",
   /** Last content review. Keeps sitemap lastmod stable between deploys. */
-  updated: "2026-12-11",
+  updated: "2026-12-15",
 };
 
 export const NAV = [
@@ -27,11 +27,14 @@ export const FOOTER_GROUPS = [
       { href: "/templates", label: "Proposal templates" },
       { href: "/pricing", label: "Pricing" },
       { href: "/tools", label: "Free tools" },
+      { href: "/tools/proposal-health-check", label: "Proposal health check" },
     ],
   },
   {
     title: "Who it is for",
     links: [
+      { href: "/use-cases", label: "Use cases" },
+      { href: "/countries", label: "Countries we serve" },
       { href: "/for/web-designers", label: "Web designers" },
       { href: "/for/video-editors", label: "Video editors" },
       { href: "/for/creative-studios", label: "Creative studios" },
@@ -45,6 +48,7 @@ export const FOOTER_GROUPS = [
       { href: "/help", label: "Help center" },
       { href: "/resources/proposal-checklist", label: "Proposal checklist" },
       { href: "/resources/scope-creep", label: "Scope creep guide" },
+      { href: "/resources/international-proposals", label: "International proposals" },
     ],
   },
   {

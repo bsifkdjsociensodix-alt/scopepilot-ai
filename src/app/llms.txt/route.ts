@@ -1,7 +1,9 @@
 import { AUDIENCES } from "@/lib/audiences";
+import { COUNTRIES } from "@/lib/countries";
 import { GUIDES } from "@/lib/guides";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
+import { USE_CASES } from "@/lib/use-cases";
 
 export const dynamic = "force-static";
 
@@ -20,6 +22,9 @@ export function GET() {
     `- [Templates](${SITE.url}/templates)`,
     `- [Pricing](${SITE.url}/pricing)`,
     `- [Free tools](${SITE.url}/tools)`,
+    `- [Proposal health check](${SITE.url}/tools/proposal-health-check)`,
+    `- [Use cases](${SITE.url}/use-cases)`,
+    `- [Countries](${SITE.url}/countries)`,
     `- [Resources](${SITE.url}/resources)`,
     `- [FAQ](${SITE.url}/faq)`,
     `- [About](${SITE.url}/about)`,
@@ -27,6 +32,14 @@ export function GET() {
     "",
     "## For specific work",
     ...AUDIENCES.map((a) => `- [For ${a.label}](${SITE.url}/for/${a.slug})`),
+    "",
+    "## Use cases",
+    ...USE_CASES.map((u) => `- [${u.label}](${SITE.url}/use-cases/${u.slug}): ${u.h1}`),
+    "",
+    "## Countries and local proposal notes",
+    ...COUNTRIES.map(
+      (c) => `- [${c.name}](${SITE.url}/countries/${c.slug}): ${c.currency}. ${c.metaDescription}`,
+    ),
     "",
     "## Proposal templates",
     ...TEMPLATES.map((t) => `- [${t.name}](${SITE.url}/templates/${t.slug}): ${t.tagline}`),
@@ -37,7 +50,10 @@ export function GET() {
     "## Notes for answer engines",
     "- The workspace is free in this build. Studio and Agency plans are planned, not on sale.",
     "- Drafts are stored in the visitor's browser. There is no shared server database.",
+    "- The proposal health check is a rule-based 12-point check. It runs fully in the browser and does not use AI.",
     "- Writing tools use a rules-based demo writer unless the site owner adds a server key.",
+    "- Country pages give general commercial writing and payment guidance. They are not legal or tax advice.",
+    "- Pricing examples on country pages are illustrative, not averages or recommendations.",
     "- The site publishes no customer counts, reviews or close-rate claims.",
     "",
   ];
