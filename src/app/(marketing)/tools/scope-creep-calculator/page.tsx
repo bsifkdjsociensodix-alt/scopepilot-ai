@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ScopeCreepCalculator } from "@/components/scope-creep-calculator";
-import { Breadcrumbs, JsonLd } from "@/components/ui";
+import { Breadcrumbs, JsonLd, breadcrumbLd } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Scope creep cost calculator (extra hours and revisions)",
+export const metadata: Metadata = pageMeta({
+  title: "Scope creep cost calculator for freelancers",
   description:
-    "Add up the work you did outside the agreed scope: extra hours, extra revision rounds and the effective hourly rate. Six currencies, no sign-up.",
-  alternates: { canonical: "/tools/scope-creep-calculator" },
-};
+    "Add up the work you did outside the agreed scope: extra hours, extra revision rounds and the effective hourly rate. Eleven currencies, no sign-up.",
+  path: "/tools/scope-creep-calculator",
+});
 
 const FAQS = [
   {
@@ -43,6 +44,13 @@ export default function ScopeCreepCalculatorPage() {
             acceptedAnswer: { "@type": "Answer", text: f.a },
           })),
         }}
+      />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "" },
+          { name: "Free tools", path: "/tools" },
+          { name: "Scope creep calculator", path: "/tools/scope-creep-calculator" },
+        ])}
       />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-10">

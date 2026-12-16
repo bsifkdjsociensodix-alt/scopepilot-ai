@@ -5,6 +5,7 @@ import { ProposalDocument } from "@/components/proposal-document";
 import { AdSlot, Badge, Breadcrumbs, ButtonLink, JsonLd } from "@/components/ui";
 import { IconArrow, IconCheck } from "@/components/icons";
 import { createProposal, emptyBrief } from "@/lib/generator";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { TEMPLATES, getTemplate } from "@/lib/templates";
 import { categoryTone, TONE } from "@/lib/tones";
@@ -21,17 +22,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const t = getTemplate(slug);
   if (!t) return { title: "Template not found" };
-  return {
-    title: `${t.name} — free template and preview`,
-    description: `${t.summary} Includes a section outline, ${t.deliverables.length} deliverables, ${t.exclusions.length} exclusions and ${t.revisionRounds} revision rounds.`,
-    alternates: { canonical: `/templates/${t.slug}` },
-    openGraph: {
-      title: `${t.name} — ScopePilot AI`,
-      description: t.tagline,
-      url: `${SITE.url}/templates/${t.slug}`,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: t.name }],
-    },
-  };
+  return pageMeta({
+    title: `${t.name} template`,
+    description: `${t.tagline} Free template with ${t.deliverables.length} deliverables, ${t.exclusions.length} exclusions and ${t.revisionRounds} revision rounds.`,
+    path: `/templates/${t.slug}`,
+    ogTitle: `${t.name} — ${SITE.name}`,
+    ogDescription: t.tagline,
+  });
 }
 
 const FAQ = (name: string, rounds: number, deliverables: number) => [

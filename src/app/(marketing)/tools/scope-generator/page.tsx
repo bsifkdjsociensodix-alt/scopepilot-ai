@@ -1,17 +1,39 @@
 import type { Metadata } from "next";
 import { AiTool } from "@/components/ai-tool";
-import { AdSlot, Breadcrumbs } from "@/components/ui";
+import { AdSlot, Breadcrumbs, JsonLd, breadcrumbLd } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Project scope generator",
   description:
     "Turn a project title and a list of deliverables into a written scope statement with an out-of-scope clause. Runs in demo mode by default and labels its output.",
-  alternates: { canonical: "/tools/scope-generator" },
-};
+  path: "/tools/scope-generator",
+});
 
 export default function ScopeGeneratorPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: "Project scope generator",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            description:
+              "Turn a project title and a list of deliverables into a scope statement with an out-of-scope clause.",
+            url: `${SITE.url}/tools/scope-generator`,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          breadcrumbLd([
+            { name: "Home", path: "" },
+            { name: "Free tools", path: "/tools" },
+            { name: "Scope generator", path: "/tools/scope-generator" },
+          ]),
+        ]}
+      />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-10">
           <Breadcrumbs

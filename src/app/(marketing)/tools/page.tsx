@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, breadcrumbLd } from "@/components/ui";
@@ -6,12 +7,12 @@ import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconPen, IconShield
 import { SITE } from "@/lib/site";
 import { TONE, type Tone } from "@/lib/tones";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Free tools for freelance proposals and pricing",
   description:
-    "Eight free tools for freelancers: proposal health check, scope creep calculator, pricing calculator, quote generator, scope generator, timeline generator, service description writer and client email writer. No email wall.",
-  alternates: { canonical: "/tools" },
-};
+    "Eight free tools for freelancers: proposal health check, scope creep and pricing calculators, quote generator, scope, timeline, service description and email writer.",
+  path: "/tools",
+});
 
 const TOOLS: {
   href: string;

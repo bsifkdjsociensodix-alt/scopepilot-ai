@@ -34,7 +34,7 @@ export const COUNTRIES: Country[] = [
     currencyCode: "USD",
     metaTitle: "Proposal software for US clients and studios",
     metaDescription:
-      "Write proposals for US clients: quote in USD, state tax treatment, set deposit milestones, limit revisions and send a clear next step. Free templates, health check and local FAQ.",
+      "Write proposals for US clients: quote in USD, state tax treatment, set deposits, limit revisions and end with a clear next step. Free templates, health check and FAQ.",
     h1: "Proposals for US clients that answer the money questions first",
     lead:
       "US buyers often move fast and compare options in writing. A clear USD price, a named deposit, a short timeline and a written scope limit make your proposal easier to approve and harder to stretch.",
@@ -133,7 +133,7 @@ export const COUNTRIES: Country[] = [
     currencyCode: "GBP",
     metaTitle: "Proposal software for UK clients and studios",
     metaDescription:
-      "Write proposals for UK clients: quote in GBP, show VAT clearly, split deposits and milestones, and put revision limits in writing. Free templates, health check and local FAQ.",
+      "Write proposals for UK clients: quote in GBP, show VAT clearly, split deposits and milestones, and put revision limits in writing. Free templates and local FAQ.",
     h1: "Proposals for UK clients with the fee and VAT made plain",
     lead:
       "UK buyers are used to a clear fee, a proper invoice and terms that say what happens next. A proposal in GBP with a clean price table, VAT status and a milestone schedule removes most of the back-and-forth before work starts.",
@@ -215,9 +215,9 @@ export const COUNTRIES: Country[] = [
     region: "North America",
     currency: "Canadian Dollar (CAD)",
     currencyCode: "CAD",
-    metaTitle: "Proposal software for Canadian clients and studios",
+    metaTitle: "Proposal software for Canadian studios",
     metaDescription:
-      "Write proposals for Canadian clients: quote in CAD, show GST/HST treatment by province, add French-language scope for Quebec and protect revisions. Free templates and local FAQ.",
+      "Write proposals for Canadian clients: quote in CAD, show GST/HST by province, add French scope for Quebec and limit revisions. Free templates and FAQ.",
     h1: "Proposals for Canadian clients, province by province",
     lead:
       "Canada is one market with several tax and language rules. A clear CAD price, a short tax note for the right province and a plain scope list do more for your proposal than a long company story.",
@@ -299,9 +299,9 @@ export const COUNTRIES: Country[] = [
     region: "Asia-Pacific",
     currency: "Australian Dollar (AUD)",
     currencyCode: "AUD",
-    metaTitle: "Proposal software for Australian clients and studios",
+    metaTitle: "Proposal software for Australian studios",
     metaDescription:
-      "Write proposals for Australian clients: quote in AUD, show GST, add ABN details where relevant and set clear scope and revision limits. Free templates, health check and local FAQ.",
+      "Write proposals for Australian clients: quote in AUD, show GST, add ABN details where relevant and set clear scope and revision limits. Free templates and FAQ.",
     h1: "Proposals for Australian clients with GST and scope in clear view",
     lead:
       "Australian buyers often need a clean tax invoice and a plain description of what the fee covers. Quote in AUD, show GST properly, count the deliverables and keep the revision limit easy to find.",
@@ -385,7 +385,7 @@ export const COUNTRIES: Country[] = [
     currencyCode: "EUR",
     metaTitle: "Proposal software for Irish and EU clients",
     metaDescription:
-      "Write proposals for clients in Ireland and the EU: quote in EUR, show VAT clearly, use SEPA payment details and set data and revision terms. Free templates and local FAQ.",
+      "Write proposals for clients in Ireland and the EU: quote in EUR, show VAT clearly, use SEPA details and set data and revision terms. Free templates and FAQ.",
     h1: "Proposals for Irish clients that stand up in the EU",
     lead:
       "Ireland is an English-speaking gateway to EU clients. A EUR fee, a clear VAT line and a short data note make your proposal easier to approve for an Irish buyer who has to follow EU rules.",
@@ -467,9 +467,9 @@ export const COUNTRIES: Country[] = [
     region: "Asia-Pacific",
     currency: "Singapore Dollar (SGD)",
     currencyCode: "SGD",
-    metaTitle: "Proposal software for Singapore clients and studios",
+    metaTitle: "Proposal software for Singapore studios",
     metaDescription:
-      "Write proposals for Singapore clients: quote in SGD, state GST status, list deliverables and keep written approvals clear. Free templates, health check and local FAQ.",
+      "Write proposals for Singapore clients: quote in SGD, state GST status, list deliverables and keep approvals in writing. Free templates, health check and FAQ.",
     h1: "Proposals for Singapore clients that are quick to approve",
     lead:
       "Singapore buyers often compare several quotes in the same week. A clear SGD fee, a short scope list and a written approval step help your proposal move through a busy team without losing its boundaries.",
@@ -553,7 +553,7 @@ export const COUNTRIES: Country[] = [
     currencyCode: "NZD",
     metaTitle: "Proposal software for New Zealand clients",
     metaDescription:
-      "Write proposals for New Zealand clients: quote in NZD, show GST, list counted deliverables and set a clear change process. Free templates, health check and local FAQ.",
+      "Write proposals for New Zealand clients: quote in NZD, show GST, list counted deliverables and set a clear change process. Free templates, health check and FAQ.",
     h1: "Proposals for New Zealand clients that keep the scope plain",
     lead:
       "New Zealand buyers often work in small, close teams where one person signs off and many people have an opinion. A short, clear proposal in NZD with a counted scope keeps the project friendly and the margin intact.",
@@ -637,7 +637,7 @@ export const COUNTRIES: Country[] = [
     currencyCode: "AED",
     metaTitle: "Proposal software for UAE clients and studios",
     metaDescription:
-      "Write proposals for clients in the UAE and wider Gulf: quote in AED, show VAT and TRN details, confirm working days and keep scope and revision limits clear. Free templates and FAQ.",
+      "Write proposals for clients in the UAE and Gulf: quote in AED, show VAT and TRN details, confirm working days and keep revision limits clear. Free templates and FAQ.",
     h1: "Proposals for UAE clients with VAT, timing and scope in writing",
     lead:
       "UAE buyers often work across several markets and many are used to reviewing a short commercial summary before a full document. Quote in AED, show your tax details and confirm the working week before you promise a delivery date.",

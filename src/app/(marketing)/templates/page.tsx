@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { IconArrow } from "@/components/icons";
@@ -6,12 +7,12 @@ import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 import { categoryTone, TONE } from "@/lib/tones";
 
-export const metadata: Metadata = {
-  title: "Proposal templates for web design, video and creative work",
+export const metadata: Metadata = pageMeta({
+  title: "Proposal templates for web design and video",
   description:
-    "Eight proposal templates with original scope lists, section order and pricing structure: website design, WordPress, video editing, graphic design, logo, social media, SEO and branding.",
-  alternates: { canonical: "/templates" },
-};
+    "Eight free proposal templates with scope lists and pricing: web design, WordPress, video editing, graphic design, logo, SEO, social media and branding.",
+  path: "/templates",
+});
 
 export default function TemplatesPage() {
   return (

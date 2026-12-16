@@ -14,16 +14,18 @@ import {
   IconPen,
 } from "@/components/icons";
 import { SAMPLE_PROPOSAL } from "@/lib/sample";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 import { categoryTone, TONE } from "@/lib/tones";
 
-export const metadata: Metadata = {
-  title: "Proposal software for web designers, agencies and studios",
+export const metadata: Metadata = pageMeta({
+  title: "Proposal software for freelancers and studios",
   description:
-    "ScopePilot AI turns a client brief into a clear, priced proposal with deliverables, milestones, revision limits and change-request rules. Built for freelancers, agencies and creative studios in the US, UK, Canada, Australia and beyond.",
-  alternates: { canonical: "/" },
-};
+    "ScopePilot AI turns a client brief into a priced proposal with counted deliverables, milestones, revision limits and change-request rules. Free to start.",
+  path: "/",
+  ogTitle: `${SITE.name} — ${SITE.tagline}`,
+});
 
 const FAQS = [
   {
@@ -61,13 +63,20 @@ export default function HomePage() {
             email: SITE.email,
             foundingDate: SITE.founded,
             description: SITE.description,
-            sameAs: [],
+            logo: {
+              "@type": "ImageObject",
+              url: `${SITE.url}/icon.svg`,
+              width: 64,
+              height: 64,
+            },
           },
           {
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: SITE.name,
             url: SITE.url,
+            description: SITE.description,
+            inLanguage: "en",
           },
           {
             "@context": "https://schema.org",

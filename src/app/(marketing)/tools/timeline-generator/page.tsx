@@ -1,17 +1,39 @@
 import type { Metadata } from "next";
 import { AiTool } from "@/components/ai-tool";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs, JsonLd, breadcrumbLd } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Project timeline generator",
   description:
     "Build a four-phase project timeline from your deliverables and week count, with a clear review point and handover step.",
-  alternates: { canonical: "/tools/timeline-generator" },
-};
+  path: "/tools/timeline-generator",
+});
 
 export default function TimelineGeneratorPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: "Project timeline generator",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            description:
+              "Build a four-phase project timeline from deliverables and week count, with a review point and handover step.",
+            url: `${SITE.url}/tools/timeline-generator`,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          breadcrumbLd([
+            { name: "Home", path: "" },
+            { name: "Free tools", path: "/tools" },
+            { name: "Timeline generator", path: "/tools/timeline-generator" },
+          ]),
+        ]}
+      />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-10">
           <Breadcrumbs

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { AdSlot, Breadcrumbs, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { IconArrow } from "@/components/icons";
 import { GUIDES } from "@/lib/guides";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Resources: proposal, pricing and AI-era client guides",
+export const metadata: Metadata = pageMeta({
+  title: "Resources: proposal, pricing and client guides",
   description:
-    "Practical guides for freelancers and studios: proposal writing, scope creep, pricing websites and video, AI proposal writing, cross-border proposals, change requests and follow-ups.",
-  alternates: { canonical: "/resources" },
-};
+    "Practical guides on proposals, scope creep, pricing websites and video, AI proposal writing, cross-border work, change requests and follow-ups.",
+  path: "/resources",
+});
 
 export default function ResourcesPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { IconArrow } from "@/components/icons";
@@ -6,12 +7,12 @@ import { SITE } from "@/lib/site";
 import { TONE, type Tone } from "@/lib/tones";
 import { USE_CASES } from "@/lib/use-cases";
 
-export const metadata: Metadata = {
-  title: "Use cases: proposals for freelancers, agencies and studios",
+export const metadata: Metadata = pageMeta({
+  title: "Use cases: proposals for freelancers and studios",
   description:
-    "See how ScopePilot fits the work you sell: freelancers, small agencies, marketing agencies, SEO consultants, branding studios, social media managers, WordPress agencies and video production companies.",
-  alternates: { canonical: "/use-cases" },
-};
+    "See how ScopePilot fits your work: freelancers, small and marketing agencies, SEO consultants, branding studios, social media managers, WordPress and video teams.",
+  path: "/use-cases",
+});
 
 const TONES: Tone[] = ["violet", "teal", "amber", "coral", "sky", "rose"];
 

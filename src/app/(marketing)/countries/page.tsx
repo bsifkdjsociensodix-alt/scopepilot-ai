@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { IconArrow, IconCheck, IconDoc, IconScope } from "@/components/icons";
@@ -6,12 +7,12 @@ import { COUNTRIES } from "@/lib/countries";
 import { SITE } from "@/lib/site";
 import { TONE, type Tone } from "@/lib/tones";
 
-export const metadata: Metadata = {
-  title: "Proposal software by country: US, UK, Canada, Australia and more",
+export const metadata: Metadata = pageMeta({
+  title: "Proposal software by country: 8 local guides",
   description:
-    "Local proposal guides for the United States, United Kingdom, Canada, Australia, Ireland, Singapore, New Zealand and the UAE. Currency, tax notes, payment habits and free templates.",
-  alternates: { canonical: "/countries" },
-};
+    "Local proposal guides for the US, UK, Canada, Australia, Ireland, Singapore, New Zealand and the UAE: currency, tax notes, payment habits and templates.",
+  path: "/countries",
+});
 
 const REGION_TONE: Record<string, Tone> = {
   "North America": "teal",

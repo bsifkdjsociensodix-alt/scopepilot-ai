@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact",
   description:
     "Contact the ScopePilot AI team by email. Product questions, bug reports, privacy requests and press.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const TOPICS = [
   {

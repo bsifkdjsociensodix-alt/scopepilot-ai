@@ -3,14 +3,15 @@ import Link from "next/link";
 import { ProposalHealthCheck } from "@/components/proposal-health-check";
 import { AdSlot, Breadcrumbs, JsonLd, breadcrumbLd } from "@/components/ui";
 import { HEALTH_CHECKS } from "@/lib/proposal-health";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Free proposal health check: score your proposal in 12 checks",
+export const metadata: Metadata = pageMeta({
+  title: "Proposal health check: free 12-point score",
   description:
-    "Paste a proposal and get an instant score out of 100. The check looks for counted scope, exclusions, price, deposit, timeline, revisions, change requests and a clear next step. Private, in-browser and free.",
-  alternates: { canonical: "/tools/proposal-health-check" },
-};
+    "Paste a proposal and get a free score out of 100. The check looks for counted scope, exclusions, price, deposit, timeline, revisions, change requests and a clear next step.",
+  path: "/tools/proposal-health-check",
+});
 
 const FAQS = [
   {

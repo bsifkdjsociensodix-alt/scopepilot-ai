@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Editorial policy",
   description:
     "How ScopePilot AI writes and reviews its guides: authorship, review dates, sourcing, corrections and the use of AI.",
-  alternates: { canonical: "/editorial" },
-};
+  path: "/editorial",
+});
 
 export default function EditorialPage() {
   return (

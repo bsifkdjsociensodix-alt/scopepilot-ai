@@ -24,7 +24,7 @@ export const USE_CASES: UseCase[] = [
     label: "Freelancers",
     metaTitle: "Proposal software for freelancers",
     metaDescription:
-      "A free proposal workspace for freelancers: counted deliverables, clear price, revision limits and a deposit. Use templates, a pricing calculator and a proposal health check.",
+      "A free proposal workspace for freelancers: counted deliverables, clear price, revision limits and a deposit. Templates, pricing calculator and health check.",
     h1: "Freelance proposals that protect your time",
     lead:
       "You sell your time and skill. A fixed fee with an open scope turns both into a donation. Write one clear document that says what the client gets, what it costs and where the next request becomes paid work.",
@@ -81,7 +81,7 @@ export const USE_CASES: UseCase[] = [
     label: "Small agencies",
     metaTitle: "Proposal software for small agencies",
     metaDescription:
-      "Give your small agency one proposal standard: counted scope, role-based pricing, milestone payments and a written change path. Free templates, health check and workspace.",
+      "Give your small agency one proposal standard: counted scope, role-based pricing, milestone payments and a written change path. Free templates and health check.",
     h1: "One proposal standard for a small agency",
     lead:
       "When two or three people write proposals, the client should still read one company. A shared order for scope, price and revisions keeps the deal consistent and makes handover to the delivery team much easier.",
@@ -138,7 +138,7 @@ export const USE_CASES: UseCase[] = [
     label: "Marketing agencies",
     metaTitle: "Proposal software for marketing agencies",
     metaDescription:
-      "Write retainer and campaign proposals for marketing agencies: monthly deliverable counts, approval windows, reporting dates and excluded ad spend. Free templates and tools.",
+      "Write retainer and campaign proposals for marketing agencies: monthly deliverable counts, approval windows, reporting dates and excluded ad spend.",
     h1: "Marketing proposals with a monthly finish line",
     lead:
       "Retainer work drifts when “ongoing content” has no count and every new channel feels like a small favour. Give the client a monthly scope, an approval window and a clear rule for extra work.",
@@ -195,7 +195,7 @@ export const USE_CASES: UseCase[] = [
     label: "SEO consultants",
     metaTitle: "Proposal software for SEO consultants",
     metaDescription:
-      "Write SEO proposals that sell deliverables, not ranking promises: audits, fix lists, content briefs, reporting dates and a clear limit on developer work. Free template and tools.",
+      "Write SEO proposals that sell deliverables, not ranking promises: audits, fix lists, content briefs, reporting dates and a clear limit on developer work.",
     h1: "SEO proposals that promise work, not rankings",
     lead:
       "Search results move for reasons outside your control. A strong SEO proposal sells audits, fix lists, content briefs and reporting dates. Then the client can see the value without a ranking guarantee.",
@@ -309,7 +309,7 @@ export const USE_CASES: UseCase[] = [
     label: "Social media managers",
     metaTitle: "Proposal software for social media managers",
     metaDescription:
-      "Write social media retainer proposals with monthly post counts, formats, approval cutoffs, reply hours and excluded ad spend. Free social media template and tools.",
+      "Write social media retainer proposals with monthly post counts, formats, approval cutoffs, reply hours and excluded ad spend. Free template and tools.",
     h1: "Social media proposals with a monthly count, not a vague promise",
     lead:
       "A social retainer needs the same discipline as any other production job: a set number of posts, named formats, an approval cutoff and a reply window. Then a busy month does not quietly become unlimited work.",
@@ -366,7 +366,7 @@ export const USE_CASES: UseCase[] = [
     label: "WordPress agencies",
     metaTitle: "Proposal software for WordPress agencies",
     metaDescription:
-      "Write WordPress proposals with template counts, migration limits, plugin and licence responsibility and a clear support window. Free WordPress template and tools.",
+      "Write WordPress proposals with page counts, migration limits, plugin and licence responsibility and a clear support window. Free template and tools.",
     h1: "WordPress proposals that name the templates, pages and plugins",
     lead:
       "A WordPress project can look small on the first call and grow through templates, plugins, content migration and “one small fix” after launch. Put those four areas in the document before you quote.",
@@ -421,9 +421,9 @@ export const USE_CASES: UseCase[] = [
   {
     slug: "video-production-companies",
     label: "Video production companies",
-    metaTitle: "Proposal software for video production companies",
+    metaTitle: "Proposal software for video studios",
     metaDescription:
-      "Write video production proposals with runtime, cut count, footage limits, revision rounds, export formats and licence terms. Free video editing template and pricing tools.",
+      "Write video production proposals with runtime, cut count, footage limits, revision rounds, export formats and licence terms. Free template and pricing tools.",
     h1: "Video proposals that count the runtime, cuts and revisions",
     lead:
       "A video budget can disappear into extra cutdowns, longer runtimes and notes from five people. Set the runtime and cut count, name one approver, and put extra versions or usage rights in writing.",

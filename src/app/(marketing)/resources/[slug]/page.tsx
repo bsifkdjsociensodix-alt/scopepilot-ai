@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot, Badge, Breadcrumbs, ButtonLink, JsonLd } from "@/components/ui";
 import { GUIDES, getGuide } from "@/lib/guides";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -17,20 +18,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) return { title: "Guide not found" };
-  return {
-    title: guide.title,
+  const title = guide.seoTitle ?? guide.title;
+  return pageMeta({
+    title,
     description: guide.description,
-    alternates: { canonical: `/resources/${guide.slug}` },
-    openGraph: {
-      type: "article",
-      title: guide.title,
-      description: guide.description,
-      url: `${SITE.url}/resources/${guide.slug}`,
-      publishedTime: guide.updated,
-      modifiedTime: guide.updated,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: guide.title }],
-    },
-  };
+    path: `/resources/${guide.slug}`,
+    ogTitle: `${title} — ${SITE.name}`,
+    type: "article",
+    publishedTime: guide.updated,
+    modifiedTime: guide.updated,
+  });
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -51,9 +48,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             datePublished: guide.updated,
             dateModified: guide.updated,
             author: { "@type": "Organization", name: SITE.name, url: SITE.url },
-            publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+            publisher: {
+              "@type": "Organization",
+              name: SITE.name,
+              url: SITE.url,
+              logo: { "@type": "ImageObject", url: `${SITE.url}/icon.svg` },
+            },
             mainEntityOfPage: `${SITE.url}/resources/${guide.slug}`,
             articleSection: guide.category,
+            image: [`${SITE.url}/opengraph-image`],
+            inLanguage: "en",
           },
           {
             "@context": "https://schema.org",

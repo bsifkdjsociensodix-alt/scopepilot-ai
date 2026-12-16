@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PricingCalculator } from "@/components/pricing-calculator";
-import { Breadcrumbs, JsonLd } from "@/components/ui";
+import { Breadcrumbs, JsonLd, breadcrumbLd } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Freelance pricing calculator (fixed, hourly, milestones)",
+export const metadata: Metadata = pageMeta({
+  title: "Freelance pricing calculator (fixed or hourly)",
   description:
     "Calculate a freelance project price with discount, an estimated tax rate you set, a 50% deposit and the effective hourly rate. Eleven currencies. No sign-up.",
-  alternates: { canonical: "/tools/pricing-calculator" },
-};
+  path: "/tools/pricing-calculator",
+});
 
 const FAQS = [
   {
@@ -43,6 +44,13 @@ export default function PricingCalculatorPage() {
             acceptedAnswer: { "@type": "Answer", text: f.a },
           })),
         }}
+      />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "" },
+          { name: "Free tools", path: "/tools" },
+          { name: "Pricing calculator", path: "/tools/pricing-calculator" },
+        ])}
       />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-10">

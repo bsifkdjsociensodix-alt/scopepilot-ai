@@ -1,17 +1,39 @@
 import type { Metadata } from "next";
 import { AiTool } from "@/components/ai-tool";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs, JsonLd, breadcrumbLd } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Service description writer for freelancers",
   description:
     "Write a short, plain service description for your website or proposal. It states what the service covers, what it needs from the client and how it is priced.",
-  alternates: { canonical: "/tools/service-description" },
-};
+  path: "/tools/service-description",
+});
 
 export default function ServiceDescriptionPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: "Service description writer",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            description:
+              "Write a short, plain service description covering what the service includes, what the client provides and how it is priced.",
+            url: `${SITE.url}/tools/service-description`,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          breadcrumbLd([
+            { name: "Home", path: "" },
+            { name: "Free tools", path: "/tools" },
+            { name: "Service description", path: "/tools/service-description" },
+          ]),
+        ]}
+      />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-10">
           <Breadcrumbs

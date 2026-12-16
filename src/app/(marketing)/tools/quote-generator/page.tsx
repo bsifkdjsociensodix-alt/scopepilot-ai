@@ -1,17 +1,39 @@
 import type { Metadata } from "next";
 import { QuoteBuilder } from "@/components/quote-builder";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs, JsonLd, breadcrumbLd } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Free quote generator for freelancers",
   description:
     "Create an itemised client quote with quantity, unit price, discount, estimated tax and a validity date. Print or save as PDF. No account needed.",
-  alternates: { canonical: "/tools/quote-generator" },
-};
+  path: "/tools/quote-generator",
+});
 
 export default function QuoteGeneratorPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: "Quote generator",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            description:
+              "Create an itemised client quote with quantity, unit price, discount, tax estimate and a validity date, then print or save as PDF.",
+            url: `${SITE.url}/tools/quote-generator`,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          breadcrumbLd([
+            { name: "Home", path: "" },
+            { name: "Free tools", path: "/tools" },
+            { name: "Quote generator", path: "/tools/quote-generator" },
+          ]),
+        ]}
+      />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-10">
           <Breadcrumbs

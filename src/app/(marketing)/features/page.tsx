@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
 import { IconCalc, IconCheck, IconDoc, IconLayers, IconScope, IconShield, IconPen, IconUsers } from "@/components/icons";
 import { SITE } from "@/lib/site";
 import { TONE, type Tone } from "@/lib/tones";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Features: scope, pricing and proposal editing",
   description:
-    "See how ScopePilot AI builds a scoped, priced proposal: a counted deliverables list, exclusions, revision limits, a pricing calculator, milestones and a print-ready document.",
-  alternates: { canonical: "/features" },
-};
+    "How ScopePilot AI builds a priced proposal: counted deliverables, exclusions, revision limits, pricing calculator, milestones and a print-ready PDF.",
+  path: "/features",
+});
 
 const GROUPS = [
   {

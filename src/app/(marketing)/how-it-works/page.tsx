@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
 import { IconArrow, IconCalc, IconCheck, IconDoc, IconScope, IconShield } from "@/components/icons";
 import { SITE } from "@/lib/site";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "How ScopePilot works: brief to signed scope",
   description:
     "The five-step ScopePilot flow: choose a template, describe the project, set the scope and exclusions, price the work, then edit and export a print-ready proposal.",
-  alternates: { canonical: "/how-it-works" },
-};
+  path: "/how-it-works",
+});
 
 const STEPS = [
   {

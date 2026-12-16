@@ -11,6 +11,8 @@ export type GuideBlock =
 export type Guide = {
   slug: string;
   title: string;
+  /** Shorter browser and search title when the headline is long. */
+  seoTitle?: string;
   description: string;
   category: string;
   readingTime: string;
@@ -26,7 +28,7 @@ const BASE_GUIDES: Guide[] = [
     slug: "proposal-checklist",
     title: "The freelance proposal checklist",
     description:
-      "A practical checklist for a client-ready proposal: scope, price, timeline, revisions, exclusions and the next step. Includes the exact sections to include and the ones to cut.",
+      "A practical checklist for a client-ready proposal: scope, price, timeline, revisions, exclusions and the next step, plus the sections to cut.",
     category: "Proposal writing",
     readingTime: "8 min",
     updated: "2026-12-04",
@@ -147,7 +149,7 @@ const BASE_GUIDES: Guide[] = [
     slug: "scope-creep",
     title: "How to stop scope creep before it starts",
     description:
-      "Scope creep is a document problem more than a client problem. Learn the four lists, the revision clause and the change-request wording that keep unpaid work out of a project.",
+      "Scope creep is a document problem more than a client problem. Learn the four lists, the revision clause and the change-request wording that stop unpaid work.",
     category: "Client management",
     readingTime: "9 min",
     updated: "2026-12-04",

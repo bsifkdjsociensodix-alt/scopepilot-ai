@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Help center",
   description:
     "Answers about the proposal builder, pricing, templates, PDF export, AI demo mode and local data storage.",
-  alternates: { canonical: "/help" },
-};
+  path: "/help",
+});
 
 const SECTIONS = [
   {

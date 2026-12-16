@@ -1,17 +1,39 @@
 import type { Metadata } from "next";
 import { AiTool } from "@/components/ai-tool";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs, JsonLd, breadcrumbLd } from "@/components/ui";
+import { pageMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Client email and follow-up writer",
   description:
     "Write a short proposal email or a polite follow-up. Each draft asks for one clear reply and avoids pressure tactics or invented urgency.",
-  alternates: { canonical: "/tools/email-writer" },
-};
+  path: "/tools/email-writer",
+});
 
 export default function EmailWriterPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: "Client email and follow-up writer",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            description:
+              "Write a short proposal email or a polite follow-up that asks for one clear reply.",
+            url: `${SITE.url}/tools/email-writer`,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          },
+          breadcrumbLd([
+            { name: "Home", path: "" },
+            { name: "Free tools", path: "/tools" },
+            { name: "Email writer", path: "/tools/email-writer" },
+          ]),
+        ]}
+      />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-10">
           <Breadcrumbs

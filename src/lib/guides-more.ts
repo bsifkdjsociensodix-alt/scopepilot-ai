@@ -9,7 +9,7 @@ export const MORE_GUIDES: Guide[] = [
     slug: "proposal-software-guide",
     title: "How to choose proposal software in 2027",
     description:
-      "A buyer's guide to proposal software for freelancers and studios: the eight checks that matter, demo questions, red flags and where ScopePilot fits. No invented comparisons or scores.",
+      "A buyer's guide to proposal software for freelancers and studios: eight checks that matter, demo questions, red flags and where ScopePilot fits. No invented scores.",
     category: "Software selection",
     readingTime: "10 min",
     updated: "2026-12-15",
@@ -132,8 +132,9 @@ export const MORE_GUIDES: Guide[] = [
   {
     slug: "ai-proposal-writing",
     title: "How to use AI to write proposals without losing your scope",
+    seoTitle: "How to use AI to write proposals safely",
     description:
-      "Use AI for the slow parts of proposal writing, and keep scope, price and promises under your control. Includes a prompt, a review checklist and a plain note on client data.",
+      "Use AI for the slow parts of proposal writing and keep scope, price and promises under your control. Includes a prompt, a review checklist and a note on client data.",
     category: "AI and proposals",
     readingTime: "9 min",
     updated: "2026-12-15",
@@ -230,8 +231,9 @@ export const MORE_GUIDES: Guide[] = [
   {
     slug: "international-proposals",
     title: "How to write proposals for clients in other countries",
+    seoTitle: "Writing proposals for international clients",
     description:
-      "A practical guide to cross-border proposals: which currency to quote, how to show tax, who pays transfer fees, how to handle time zones and what to leave to local advice.",
+      "A guide to cross-border proposals: which currency to quote, how to show tax, who pays transfer fees, time zones and what to leave to local advice.",
     category: "International work",
     readingTime: "10 min",
     updated: "2026-12-15",
@@ -364,8 +366,9 @@ export const MORE_GUIDES: Guide[] = [
   {
     slug: "change-request-process",
     title: "How to write a change request (template and email script)",
+    seoTitle: "How to write a change request",
     description:
-      "Turn an out-of-scope request into a clear paid decision. Includes a six-field change request, a short email script, a clause you can reuse and a simple way to track requests.",
+      "Turn an out-of-scope request into a paid decision. Includes a six-field change request, an email script, a reusable clause and a simple tracking method.",
     category: "Client management",
     readingTime: "8 min",
     updated: "2026-12-15",
@@ -457,8 +460,9 @@ export const MORE_GUIDES: Guide[] = [
   {
     slug: "fixed-vs-hourly-pricing",
     title: "Fixed price vs hourly: how to choose for client work",
+    seoTitle: "Fixed price vs hourly: how to choose",
     description:
-      "Compare fixed, hourly, milestone and value-based pricing for freelance projects. See when each model works, how to check the effective rate and how to present the choice to a client.",
+      "Compare fixed, hourly, milestone and value pricing for freelance projects. See when each works, how to check the effective rate and how to present the choice.",
     category: "Freelance pricing",
     readingTime: "9 min",
     updated: "2026-12-15",
@@ -569,8 +573,9 @@ export const MORE_GUIDES: Guide[] = [
   {
     slug: "proposal-follow-up",
     title: "Proposal follow-up: five emails that do not sound pushy",
+    seoTitle: "Proposal follow-up emails that work",
     description:
-      "A simple follow-up schedule and five short email scripts for after a proposal is sent. Includes what to do before you send, how to handle yes and no, and what to track.",
+      "A simple follow-up schedule and five short email scripts to send after a proposal. Includes what to do before you send, and how to handle a yes or a no.",
     category: "Sales follow-up",
     readingTime: "7 min",
     updated: "2026-12-15",
@@ -671,8 +676,9 @@ export const MORE_GUIDES: Guide[] = [
   {
     slug: "web-design-pricing-guide",
     title: "How to price a website project: a scope-first guide",
+    seoTitle: "How to price a website project",
     description:
-      "Price a website from scope and hours, not from a guessed page rate. Covers the real cost drivers, a worked example, how to price extras and how to sell a care plan separately.",
+      "Price a website from scope and hours, not a guessed page rate. Covers the real cost drivers, a worked example, pricing extras and selling a care plan separately.",
     category: "Web design",
     readingTime: "10 min",
     updated: "2026-12-15",
@@ -773,8 +779,9 @@ export const MORE_GUIDES: Guide[] = [
   {
     slug: "video-editing-pricing-guide",
     title: "How to price video editing: runtime, cuts and revisions",
+    seoTitle: "How to price video editing",
     description:
-      "Choose a pricing unit for video editing, list the real cost drivers and use a worked example to build a quote that covers footage, revisions, exports and licences.",
+      "Choose a pricing unit for video editing, list the real cost drivers and use a worked example to build a quote covering footage, revisions, exports and licences.",
     category: "Video",
     readingTime: "9 min",
     updated: "2026-12-15",

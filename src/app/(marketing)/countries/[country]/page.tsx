@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
 import { IconArrow, IconCheck } from "@/components/icons";
 import { COUNTRIES, getCountry } from "@/lib/countries";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { getTemplate } from "@/lib/templates";
 import { TONE } from "@/lib/tones";
@@ -20,18 +21,12 @@ export async function generateMetadata({
   const { country } = await params;
   const c = getCountry(country);
   if (!c) return { title: "Page not found" };
-  return {
+  return pageMeta({
     title: c.metaTitle,
     description: c.metaDescription,
-    alternates: { canonical: `/countries/${c.slug}` },
-    openGraph: {
-      title: `${c.metaTitle} — ${SITE.name}`,
-      description: c.metaDescription,
-      url: `${SITE.url}/countries/${c.slug}`,
-      type: "website",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${c.metaTitle} — ${SITE.name}` }],
-    },
-  };
+    path: `/countries/${c.slug}`,
+    ogTitle: `${c.metaTitle} — ${SITE.name}`,
+  });
 }
 
 export default async function CountryPage({ params }: { params: Promise<{ country: string }> }) {

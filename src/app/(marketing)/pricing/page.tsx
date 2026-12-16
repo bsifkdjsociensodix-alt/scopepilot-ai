@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Badge, Breadcrumbs, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { IconCheck } from "@/components/icons";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Pricing",
+export const metadata: Metadata = pageMeta({
+  title: "Pricing: free proposal workspace",
   description:
     "ScopePilot AI pricing. The workspace is free to use in this build. Studio and Agency plans are planned for shared access, branding and client delivery.",
-  alternates: { canonical: "/pricing" },
-};
+  path: "/pricing",
+});
 
 const PLANS = [
   {

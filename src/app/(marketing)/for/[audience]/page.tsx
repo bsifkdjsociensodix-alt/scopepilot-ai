@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
 import { IconArrow, IconCheck } from "@/components/icons";
 import { AUDIENCES, getAudience } from "@/lib/audiences";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { getTemplate } from "@/lib/templates";
 import { TONE } from "@/lib/tones";
@@ -20,18 +21,12 @@ export async function generateMetadata({
   const { audience } = await params;
   const a = getAudience(audience);
   if (!a) return { title: "Page not found" };
-  return {
+  return pageMeta({
     title: a.metaTitle,
     description: a.metaDescription,
-    alternates: { canonical: `/for/${a.slug}` },
-    openGraph: {
-      title: `${a.metaTitle} — ${SITE.name}`,
-      description: a.metaDescription,
-      url: `${SITE.url}/for/${a.slug}`,
-      type: "website",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${a.metaTitle} — ${SITE.name}` }],
-    },
-  };
+    path: `/for/${a.slug}`,
+    ogTitle: `${a.metaTitle} — ${SITE.name}`,
+  });
 }
 
 export default async function AudiencePage({ params }: { params: Promise<{ audience: string }> }) {

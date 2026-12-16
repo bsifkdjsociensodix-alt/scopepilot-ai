@@ -26,7 +26,7 @@ export const AUDIENCES: Audience[] = [
     label: "web designers",
     metaTitle: "Proposal software for web designers",
     metaDescription:
-      "Write a website proposal with a counted page list, revision rounds, excluded work and a priced build. Free proposal templates for web design and WordPress, plus a pricing calculator.",
+      "Write a website proposal with a counted page list, revision rounds, excluded work and a priced build. Free web design templates and pricing calculator.",
     h1: "Website proposals that survive the page-count question",
     lead:
       "A website project rarely fails on design. It fails when the page list grows, the revisions loop, or the client asks for a small section that was never in the scope. ScopePilot puts those three things in writing before the build starts.",
@@ -129,7 +129,7 @@ export const AUDIENCES: Audience[] = [
     label: "video editors",
     metaTitle: "Proposal software for video editors",
     metaDescription:
-      "Write a video editing proposal priced by runtime, cut count and exports. Set revision rounds, name client assets and quote extra cuts. Free video editing template and tools.",
+      "Write a video editing proposal priced by runtime, cut count and exports. Set revision rounds, name client assets and price extra cuts. Free template and tools.",
     h1: "Video proposals priced by output, not by hope",
     lead:
       "Editing work is countable. Minutes, cuts, exports, captions and rounds are all numbers. A proposal that names them protects the edit and makes an extra cut a normal, priced request.",
@@ -232,7 +232,7 @@ export const AUDIENCES: Audience[] = [
     label: "creative studios",
     metaTitle: "Proposal software for creative studios",
     metaDescription:
-      "A shared proposal structure for small studios: one scope list, one price, one revision policy across design, branding and retainer work. Free workspace, no account.",
+      "A shared proposal structure for small studios: one scope list, one price and one revision policy across design, branding and retainer work. Free workspace.",
     h1: "One proposal standard for the whole studio",
     lead:
       "When three people write proposals, the client reads three different companies. A shared structure keeps the scope list, the price table and the revision policy the same across every project the studio sends.",

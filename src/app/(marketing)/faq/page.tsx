@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd } from "@/components/ui";
 import { IconArrow } from "@/components/icons";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Frequently asked questions",
   description:
     "Answers about ScopePilot AI: what the product does, demo mode, local storage, pricing, PDF export, templates, scope creep and what the build does not do.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 const GROUPS = [
   {

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
 import { IconArrow, IconCheck } from "@/components/icons";
 import { getGuide } from "@/lib/guides";
+import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { getTemplate } from "@/lib/templates";
 import { TONE } from "@/lib/tones";
@@ -21,18 +22,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const u = getUseCase(slug);
   if (!u) return { title: "Page not found" };
-  return {
+  return pageMeta({
     title: u.metaTitle,
     description: u.metaDescription,
-    alternates: { canonical: `/use-cases/${u.slug}` },
-    openGraph: {
-      title: `${u.metaTitle} — ${SITE.name}`,
-      description: u.metaDescription,
-      url: `${SITE.url}/use-cases/${u.slug}`,
-      type: "website",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${u.metaTitle} — ${SITE.name}` }],
-    },
-  };
+    path: `/use-cases/${u.slug}`,
+    ogTitle: `${u.metaTitle} — ${SITE.name}`,
+  });
 }
 
 export default async function UseCasePage({ params }: { params: Promise<{ slug: string }> }) {
