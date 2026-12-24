@@ -7,7 +7,7 @@ export const SITE = {
   email: "hello@scopepilot.ai",
   founded: "2026",
   /** Last content review. Keeps sitemap lastmod stable between deploys. */
-  updated: "2026-12-16",
+  updated: "2026-12-24",
 };
 
 export const NAV = [

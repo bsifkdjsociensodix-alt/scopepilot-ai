@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs, JsonLd, breadcrumbLd } from "@/components/ui";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
@@ -13,6 +13,7 @@ export const metadata: Metadata = pageMeta({
 export default function EditorialPage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "" }, { name: "Editorial policy", path: "/editorial" }])} />
       <div className="border-b border-line bg-surface-sunken">
         <div className="shell py-10">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Editorial policy" }]} />

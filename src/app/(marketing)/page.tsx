@@ -182,7 +182,7 @@ export default function HomePage() {
                 <Badge tone="accent">Sample data</Badge>
               </div>
               <div className="max-h-[340px] overflow-hidden rounded-xl bg-white shadow-pop sm:max-h-[420px] lg:max-h-[520px]">
-                <ProposalDocument proposal={SAMPLE_PROPOSAL} layout="editorial" compact />
+                <ProposalDocument proposal={SAMPLE_PROPOSAL} layout="editorial" compact embedded />
               </div>
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div className="rounded-lg border border-[#232826] bg-[#141917] p-3">

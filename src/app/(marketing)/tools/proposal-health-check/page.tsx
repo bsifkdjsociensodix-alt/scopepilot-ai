@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "Proposal health check: free 12-point score",
   description:
-    "Paste a proposal and get a free score out of 100. The check looks for counted scope, exclusions, price, deposit, timeline, revisions, change requests and a clear next step.",
+    "Paste a proposal for a free score out of 100. Checks scope, exclusions, price, deposit, timeline, revisions and next step.",
   path: "/tools/proposal-health-check",
 });
 

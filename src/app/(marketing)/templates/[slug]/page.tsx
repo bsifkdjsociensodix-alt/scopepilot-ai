@@ -205,7 +205,7 @@ export default async function TemplatePage({ params }: { params: Promise<{ slug:
               <span className="text-[11px] text-text-faint">Sample data · USD</span>
             </div>
             <div className="rounded-card border border-line bg-surface-sunken p-2 sm:p-3">
-              <ProposalDocument proposal={preview} layout={t.layout} />
+              <ProposalDocument proposal={preview} layout={t.layout} embedded />
             </div>
           </div>
         </div>

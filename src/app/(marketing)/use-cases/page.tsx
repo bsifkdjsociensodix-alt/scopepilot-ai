@@ -8,9 +8,9 @@ import { TONE, type Tone } from "@/lib/tones";
 import { USE_CASES } from "@/lib/use-cases";
 
 export const metadata: Metadata = pageMeta({
-  title: "Use cases: proposals for freelancers and studios",
+  title: "Proposal use cases for freelancers",
   description:
-    "See how ScopePilot fits your work: freelancers, small and marketing agencies, SEO consultants, branding studios, social media managers, WordPress and video teams.",
+    "See how ScopePilot AI fits freelancers, agencies, SEO consultants, branding studios, social media managers, WordPress and video teams.",
   path: "/use-cases",
 });
 

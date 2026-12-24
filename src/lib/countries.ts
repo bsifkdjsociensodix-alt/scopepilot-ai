@@ -635,9 +635,9 @@ export const COUNTRIES: Country[] = [
     region: "Middle East",
     currency: "UAE Dirham (AED)",
     currencyCode: "AED",
-    metaTitle: "Proposal software for UAE clients and studios",
+    metaTitle: "Proposal software for UAE studios",
     metaDescription:
-      "Write proposals for clients in the UAE and Gulf: quote in AED, show VAT and TRN details, confirm working days and keep revision limits clear. Free templates and FAQ.",
+      "Write proposals for UAE and Gulf clients: quote in AED, show VAT and TRN, confirm working days and keep revisions clear.",
     h1: "Proposals for UAE clients with VAT, timing and scope in writing",
     lead:
       "UAE buyers often work across several markets and many are used to reviewing a short commercial summary before a full document. Quote in AED, show your tax details and confirm the working week before you promise a delivery date.",

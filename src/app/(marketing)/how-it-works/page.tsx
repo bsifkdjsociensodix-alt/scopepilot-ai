@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata: Metadata = pageMeta({
   title: "How ScopePilot works: brief to signed scope",
   description:
-    "The five-step ScopePilot flow: choose a template, describe the project, set the scope and exclusions, price the work, then edit and export a print-ready proposal.",
+    "Five steps from brief to proposal: pick a template, describe the project, set scope and exclusions, price it, then export a PDF.",
   path: "/how-it-works",
 });
 

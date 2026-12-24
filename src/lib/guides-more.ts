@@ -9,7 +9,7 @@ export const MORE_GUIDES: Guide[] = [
     slug: "proposal-software-guide",
     title: "How to choose proposal software in 2027",
     description:
-      "A buyer's guide to proposal software for freelancers and studios: eight checks that matter, demo questions, red flags and where ScopePilot fits. No invented scores.",
+      "A freelancer's guide to choosing proposal software: eight checks, demo questions, red flags and where ScopePilot fits.",
     category: "Software selection",
     readingTime: "10 min",
     updated: "2026-12-15",
@@ -134,7 +134,7 @@ export const MORE_GUIDES: Guide[] = [
     title: "How to use AI to write proposals without losing your scope",
     seoTitle: "How to use AI to write proposals safely",
     description:
-      "Use AI for the slow parts of proposal writing and keep scope, price and promises under your control. Includes a prompt, a review checklist and a note on client data.",
+      "Use AI for the slow parts of proposal writing while you control scope and price. Includes a prompt and a review checklist.",
     category: "AI and proposals",
     readingTime: "9 min",
     updated: "2026-12-15",
@@ -678,7 +678,7 @@ export const MORE_GUIDES: Guide[] = [
     title: "How to price a website project: a scope-first guide",
     seoTitle: "How to price a website project",
     description:
-      "Price a website from scope and hours, not a guessed page rate. Covers the real cost drivers, a worked example, pricing extras and selling a care plan separately.",
+      "Price a website from scope and hours, not page rates: cost drivers, a worked example, extras and selling a care plan.",
     category: "Web design",
     readingTime: "10 min",
     updated: "2026-12-15",

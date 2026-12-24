@@ -40,11 +40,15 @@ export function ProposalDocument({
   proposal,
   layout = "classic",
   compact = false,
+  embedded = false,
 }: {
   proposal: Proposal;
   layout?: "classic" | "editorial" | "sidebar" | "checklist";
   compact?: boolean;
+  /** True when shown inside a page that already has its own h1. */
+  embedded?: boolean;
 }) {
+  const Title = embedded ? "h2" : "h1";
   const t = THEME[proposal.theme] ?? THEME.navy;
   const { brief, sections, lineItems, milestones } = proposal;
   const totals = calculateTotals({
@@ -87,9 +91,9 @@ export function ProposalDocument({
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">
               Proposal
             </p>
-            <h1 className={`mt-2 max-w-[34ch] font-semibold ${compact ? "text-lg" : "text-2xl"}`}>
+            <Title data-doc-title className={`mt-2 max-w-[34ch] font-semibold ${compact ? "text-lg" : "text-2xl"}`}>
               {brief.projectTitle || "Untitled project"}
-            </h1>
+            </Title>
             <p className="mt-3 text-xs opacity-80">
               Prepared for {client}
               {brief.clientName && brief.clientCompany ? ` · ${brief.clientName}` : ""}

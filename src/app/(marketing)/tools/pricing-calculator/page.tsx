@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Freelance pricing calculator (fixed or hourly)",
+  title: "Freelance pricing calculator",
   description:
     "Calculate a freelance project price with discount, an estimated tax rate you set, a 50% deposit and the effective hourly rate. Eleven currencies. No sign-up.",
   path: "/tools/pricing-calculator",

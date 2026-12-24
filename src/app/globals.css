@@ -294,10 +294,6 @@ body {
   letter-spacing: -0.015em;
   color: #0d1424;
 }
-.proposal-doc h1 {
-  font-size: 1.85rem;
-  line-height: 1.15;
-}
 .proposal-doc .doc-cover h1,
 .proposal-doc .doc-cover h2 {
   color: inherit;
@@ -305,6 +301,11 @@ body {
 .proposal-doc h2 {
   font-size: 1.05rem;
   line-height: 1.35;
+}
+.proposal-doc h1,
+.proposal-doc [data-doc-title] {
+  font-size: 1.85rem;
+  line-height: 1.15;
 }
 .proposal-doc p {
   margin: 0.55rem 0;

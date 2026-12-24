@@ -7,7 +7,7 @@ import { GUIDES } from "@/lib/guides";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Resources: proposal, pricing and client guides",
+  title: "Proposal, pricing and client guides",
   description:
     "Practical guides on proposals, scope creep, pricing websites and video, AI proposal writing, cross-border work, change requests and follow-ups.",
   path: "/resources",

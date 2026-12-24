@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 import { TONE, type Tone } from "@/lib/tones";
 
 export const metadata: Metadata = pageMeta({
-  title: "Features: scope, pricing and proposal editing",
+  title: "Proposal software features",
   description:
     "How ScopePilot AI builds a priced proposal: counted deliverables, exclusions, revision limits, pricing calculator, milestones and a print-ready PDF.",
   path: "/features",
