@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, breadcrumbLd } from "@/components/ui";
 import { IconArrow, IconCalc, IconClock, IconDoc, IconScope, IconPen, IconShield } from "@/components/icons";
@@ -155,10 +156,25 @@ export default function ToolsPage() {
             Build a full proposal
           </ButtonLink>
         </div>
-        <p className="note-hand mx-auto mt-8 max-w-xl text-center text-[15px] leading-7 text-text-muted">
-          Built by hand, tested by hand. If a tool gives you a silly answer, tell us — a person
-          will look at it and fix the rule behind it.
-        </p>
+        <div className="mx-auto mt-10 grid max-w-4xl items-center gap-6 sm:grid-cols-2">
+          <figure>
+            <Image
+              src="/images/human-sticky-notes.jpg"
+              alt="Hands writing on green sticky notes placed on a laptop"
+              width={500}
+              height={333}
+              sizes="(max-width: 640px) 100vw, 440px"
+              className="h-auto w-full rounded-card border border-line"
+            />
+            <figcaption className="mt-2 text-[12px] leading-5 text-text-faint">
+              Where tool ideas start: sticky notes. Photo via Pexels.
+            </figcaption>
+          </figure>
+          <p className="note-hand text-[16px] leading-7 text-text-muted">
+            Built by hand, tested by hand. If a tool gives you a silly answer, tell us — a person
+            will look at it and fix the rule behind it.
+          </p>
+        </div>
       </section>
     </>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { SITE } from "@/lib/site";
@@ -104,6 +105,19 @@ export default function AboutPage() {
             Spot a mistake anywhere on this site? Tell us — a human will read it, fix it, and update
             the date. That is the whole quality system.
           </p>
+          <figure className="my-6">
+            <Image
+              src="/images/humans-desk.jpg"
+              alt="A person working at a laptop, seen through a glass wall covered in sticky notes"
+              width={1200}
+              height={675}
+              sizes="(max-width: 1024px) 100vw, 640px"
+              className="h-auto w-full rounded-card border border-line"
+            />
+            <figcaption className="mt-2 text-[12px] leading-5 text-text-faint">
+              Scope lists usually start as sticky notes. Photo via Unsplash.
+            </figcaption>
+          </figure>
 
           <h2>Contact</h2>
           <p>

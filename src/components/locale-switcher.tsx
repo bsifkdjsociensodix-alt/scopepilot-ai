@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Globe } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -57,7 +58,7 @@ export function LocaleSwitcher() {
         aria-haspopup="true"
         onClick={() => setOpen((v) => !v)}
       >
-        <span aria-hidden="true">🌐</span>
+        <Globe className="h-4 w-4" aria-hidden />
         <span>{label}</span>
         <span aria-hidden="true" className="text-[10px]">▾</span>
         <span className="sr-only">Choose country and language</span>
@@ -93,7 +94,7 @@ export function LocaleSwitcher() {
                   setOpen(false);
                 }}
               >
-                <span className="font-medium text-text">🌐 Global</span>{" "}
+                <span className="inline-flex items-center gap-1.5 font-medium text-text"><Globe className="h-3.5 w-3.5" aria-hidden /> Global</span>{" "}
                 <span className="text-text-faint">en</span>
               </Link>
             </li>

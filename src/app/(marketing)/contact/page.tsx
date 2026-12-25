@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { SITE } from "@/lib/site";
@@ -94,6 +95,19 @@ export default function ContactPage() {
             This build has no contact form database. A form would need a backend and a spam control
             before it could work, so we use email instead.
           </p>
+          <figure className="mt-5">
+            <Image
+              src="/images/human-note.jpg"
+              alt="A hand writing on a pink sticky note next to a laptop"
+              width={1200}
+              height={1013}
+              sizes="(max-width: 1024px) 100vw, 420px"
+              className="h-auto w-full rounded-lg border border-line"
+            />
+            <figcaption className="mt-2 text-[12px] leading-5 text-text-faint">
+              Every email starts as a note like this. Photo via Unsplash.
+            </figcaption>
+          </figure>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
