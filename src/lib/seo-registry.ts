@@ -2,7 +2,7 @@
  * Central SEO page registry — the single source of truth for every public
  * page's metadata, keyword target, indexability and structured data.
  *
- * Everything downstream reads from here: the sitemap index, the localized
+ * Everything downstream reads from here: the sitemap, the localized
  * pages' hreflang cluster, the SEO admin dashboard and the validation tests.
  * A future page only needs a data entry (template / guide / country / use
  * case / static path) to inherit canonicals, sitemap inclusion, breadcrumbs

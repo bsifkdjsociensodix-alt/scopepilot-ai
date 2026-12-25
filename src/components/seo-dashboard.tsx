@@ -122,7 +122,7 @@ export function SeoDashboard({ report, brokenLinks, nonIndexable, integrations, 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {stat("Health score", `${report.score} / 100`, "Validation pass rate minus duplicate penalties")}
         {stat("Total pages", report.totalPages)}
-        {stat("Indexable", report.indexablePages, "Included in sitemap index")}
+        {stat("Indexable", report.indexablePages, "Included in /sitemap.xml")}
         {stat("Non-indexable", report.nonIndexablePages, "Workspace, noindex")}
         {stat("Broken internal links", brokenLinks.length, brokenLinks.length ? "See list below" : "Registry-wide check passed")}
       </div>

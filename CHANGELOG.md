@@ -2,6 +2,15 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.1] — 2026-12-25
+
+### Changed
+
+- Simplified the sitemap: the index + `/sitemap/0.xml|1.xml|2.xml` files are
+  replaced by one plain `/sitemap.xml` listing all 94 indexable pages directly
+  (hreflang alternates kept on home and country-locale entries). Google Search
+  Console reads the same `/sitemap.xml` URL as before.
+
 ## [0.4.0] — 2026-12-25
 
 ### Added
