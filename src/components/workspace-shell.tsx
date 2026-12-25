@@ -51,7 +51,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
               <span className="text-[#9fb8ac]">
                 <IconLogo className="h-6 w-6" />
               </span>
-              <span className="text-sm font-semibold">ScopePilot</span>
+              <span className="hidden text-sm font-semibold min-[420px]:inline">ScopePilot</span>
             </Link>
             <span className="hidden rounded-pill border border-[#2b3348] px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[#9aa39e] sm:inline">
               Workspace
