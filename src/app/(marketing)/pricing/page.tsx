@@ -154,6 +154,7 @@ export default function PricingPage() {
 
       <section className="shell py-12">
         <SectionHead eyebrow="Comparison" title="What changes between plans" />
+        <p className="mt-3 text-[12px] text-text-faint sm:hidden">Swipe sideways to compare all plans.</p>
         <div className="mt-6 overflow-x-auto rounded-card border border-line">
           <table className="w-full min-w-[620px] border-collapse text-left text-[13px]">
             <caption className="sr-only">Plan comparison</caption>

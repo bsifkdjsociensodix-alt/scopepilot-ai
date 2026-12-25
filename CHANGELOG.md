@@ -2,6 +2,18 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.2] — 2026-12-25
+
+### Changed
+
+- Mobile responsiveness pass: country & language chips in the mobile menu;
+  form fields use 16px text on phones (stops iOS focus zoom); buttons meet
+  44px touch height on coarse pointers and long labels wrap under 640px;
+  footer links get larger tap targets on phones; table cells wrap long words;
+  pricing comparison table gets a swipe hint on mobile; the SEO dashboard's
+  search/editor inputs now use the shared `.field` styles (previously
+  unstyled); workspace wordmark hides below 420px to prevent header squeeze.
+
 ## [0.4.1] — 2026-12-25
 
 ### Changed

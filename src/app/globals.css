@@ -230,6 +230,7 @@ body {
     color: var(--text-faint);
   }
 
+  .field,
   .input {
     @apply w-full rounded-lg border bg-white px-3 py-2.5 text-sm transition-colors;
     border-color: var(--line-strong);
@@ -776,6 +777,44 @@ details[open] > p {
   .card-tone:hover .icon-tile,
   a:hover .logo-badge {
     transform: none;
+  }
+}
+
+
+/* Mobile ergonomics (desktop unchanged): comfortable tap targets, no iOS
+   input zoom, and long labels/words wrap instead of overflowing. */
+@media (max-width: 639px) {
+  /* iOS Safari zooms into inputs under 16px on focus — keep text at 16px. */
+  .input,
+  .field {
+    font-size: 1rem;
+  }
+  /* Long localized button labels wrap on narrow screens. */
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+  /* Footer links get comfortable tap height on phones only. */
+  footer nav a {
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
+  /* Long words and URLs in tables break instead of forcing overflow. */
+  td,
+  th {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 1023px) {
+  .nav-link {
+    padding-block: 0.7rem;
   }
 }
 

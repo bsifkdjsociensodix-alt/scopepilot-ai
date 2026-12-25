@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { COUNTRY_LOCALES } from "@/lib/international";
 import { NAV, SITE } from "@/lib/site";
 import { IconLogo } from "./icons";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -79,6 +80,24 @@ export function SiteHeader() {
             <Link href="/countries" className="nav-link py-2.5">
               🌐 Countries &amp; languages
             </Link>
+            <div className="border-t border-line py-3">
+              <p className="px-1 pb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-text-faint">
+                🌐 Country &amp; language
+              </p>
+              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+                {COUNTRY_LOCALES.map((c) => (
+                  <Link
+                    key={c.code}
+                    href={`/${c.code}`}
+                    lang={c.locale}
+                    dir={c.dir}
+                    className="shrink-0 rounded-pill border border-line px-3 py-1.5 text-sm text-text-muted"
+                  >
+                    {c.localName}
+                  </Link>
+                ))}
+              </div>
+            </div>
             <div className="mt-2 grid grid-cols-2 gap-2 border-t border-line pt-3">
               <Link href="/app" className="btn btn-ghost">
                 Workspace
