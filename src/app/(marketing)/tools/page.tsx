@@ -155,6 +155,10 @@ export default function ToolsPage() {
             Build a full proposal
           </ButtonLink>
         </div>
+        <p className="note-hand mx-auto mt-8 max-w-xl text-center text-[15px] leading-7 text-text-muted">
+          Built by hand, tested by hand. If a tool gives you a silly answer, tell us — a person
+          will look at it and fix the rule behind it.
+        </p>
       </section>
     </>
   );

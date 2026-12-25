@@ -90,9 +90,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <h1 className="display mt-4 text-4xl sm:text-5xl">{guide.title}</h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-7 text-text-muted">{guide.intro}</p>
           <div className="mt-5 flex flex-wrap items-center gap-3 border-y border-line py-3 text-[12px] text-text-faint">
-            <span>By {guide.author}</span>
-            <span aria-hidden="true">·</span>
-            <span>Last updated {guide.updated}</span>
+            <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[11px] font-bold tracking-wide text-accent-strong">
+              SP
+            </span>
+            <span className="leading-5">
+              <span className="block text-[13px] font-medium text-text">By {guide.author}</span>
+              <span className="block">Written and reviewed by humans · Last updated {guide.updated}</span>
+            </span>
             <span aria-hidden="true">·</span>
             <Link href="/editorial" className="underline hover:text-text">
               Editorial policy

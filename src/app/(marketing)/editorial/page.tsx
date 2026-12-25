@@ -70,6 +70,10 @@ export default function EditorialPage() {
           not review or approve guides. We do not place advertising inside the proposal editor or next
           to critical action buttons.
         </p>
+        <p className="note-hand">
+          — The ScopePilot editorial team. A person wrote this policy, and a person will answer
+          your correction email.
+        </p>
       </article>
     </>
   );

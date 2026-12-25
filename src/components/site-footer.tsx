@@ -20,6 +20,9 @@ export function SiteFooter() {
               A proposal workspace for freelancers and creative studios. Clear scope, fair price,
               fewer surprises.
             </p>
+            <p className="note-hand mt-3 text-[13px] leading-6 text-text-muted">
+              Written, built and argued over by humans.
+            </p>
             <p className="mt-4 text-[13px] text-text-faint">
               <a href={`mailto:${SITE.email}`} className="link-underline hover:text-text">
                 {SITE.email}
