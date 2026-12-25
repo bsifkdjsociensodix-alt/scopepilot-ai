@@ -3,15 +3,11 @@ import { indexablePages, type SeoPage } from "@/lib/seo-registry";
 import { absoluteUrl } from "@/lib/seo";
 
 /**
- * Sitemap partitions. Explicit route handlers serve:
- *   /sitemap/0.xml — core pages, audiences, use cases
- *   /sitemap/1.xml — templates, guides, country guides
- *   /sitemap/2.xml — country locale pages (with hreflang alternates)
- * /sitemap.xml (src/app/sitemap.xml/route.ts) is the index pointing here.
- * Generated from the SEO registry, so new pages enter automatically.
+ * The single XML sitemap served at /sitemap.xml: every indexable page in
+ * one file (94 URLs — far below the 50,000-URL protocol limit). Home and
+ * country-locale entries carry hreflang alternates. Generated from the SEO
+ * registry, so new pages enter the sitemap automatically.
  */
-export const SITEMAP_IDS = [0, 1, 2] as const;
-
 export type SitemapEntry = {
   url: string;
   lastModified: string;
@@ -20,12 +16,13 @@ export type SitemapEntry = {
   languages?: Record<string, string>;
 };
 
-function entry(page: SeoPage, withLanguages = false): SitemapEntry {
+function entry(page: SeoPage): SitemapEntry {
   const priority =
     page.path === "" ? 1
     : page.type === "legal" ? 0.3
     : page.type === "template" || page.type === "country-locale" ? 0.8
     : 0.7;
+  const withLanguages = page.path === "" || page.type === "country-locale";
   return {
     url: absoluteUrl(page.path || "/"),
     lastModified: new Date(page.updated).toISOString().slice(0, 10),
@@ -41,21 +38,8 @@ function entry(page: SeoPage, withLanguages = false): SitemapEntry {
   };
 }
 
-export function sitemapEntries(id: number): SitemapEntry[] {
-  const pages = indexablePages();
-  if (id === 0) {
-    return pages
-      .filter((p) => ["home", "static", "legal", "audience", "use-case", "tool"].includes(p.type))
-      .map((p) => entry(p, p.path === ""));
-  }
-  if (id === 1) {
-    return pages
-      .filter((p) => ["template", "guide", "country-guide"].includes(p.type))
-      .map((p) => entry(p));
-  }
-  return pages
-    .filter((p) => p.type === "country-locale")
-    .map((p) => entry(p, true));
+export function sitemapEntries(): SitemapEntry[] {
+  return indexablePages().map(entry);
 }
 
 function esc(v: string): string {
@@ -66,12 +50,12 @@ function esc(v: string): string {
     .replaceAll('"', "&quot;");
 }
 
-export function sitemapXml(id: number): string {
+export function sitemapXml(): string {
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
   ];
-  for (const e of sitemapEntries(id)) {
+  for (const e of sitemapEntries()) {
     lines.push("  <url>");
     lines.push(`    <loc>${esc(e.url)}</loc>`);
     if (e.languages) {
@@ -90,8 +74,8 @@ export function sitemapXml(id: number): string {
   return lines.join("\n");
 }
 
-export function sitemapResponse(id: number): Response {
-  return new Response(sitemapXml(id), {
+export function sitemapResponse(): Response {
+  return new Response(sitemapXml(), {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
       "Cache-Control": "public, max-age=3600",

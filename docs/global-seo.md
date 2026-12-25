@@ -7,7 +7,7 @@ URL, API or behaviour was removed; the English site stays canonical at the root.
 
 Everything SEO reads from one registry (`src/lib/seo-registry.ts`), fed by the
 existing content data (templates, guides, countries, audiences, use cases) plus
-the international registry (`src/lib/international.ts`). The sitemap index, the
+the international registry (`src/lib/international.ts`). The sitemap, the
 hreflang cluster, the validation tests and the admin dashboard at `/app/seo`
 all derive from it. New content gets canonicals, sitemap inclusion, breadcrumbs
 and publish-time validation by adding a data entry — nothing else to wire up.
@@ -52,8 +52,8 @@ cluster is embedded in the sitemap alternates for `/` and locale pages.
 
 ## Technical SEO
 
-- Sitemap index at `/sitemap.xml` → `/sitemap/0.xml` (core), `/1.xml`
-  (templates/guides/country guides), `/2.xml` (locales, with alternates).
+- One simple `/sitemap.xml` listing every indexable page directly (94 URLs).
+  Home and country-locale entries carry hreflang alternates inside it.
 - `robots.txt`: public crawl allowed; `/app/` and `/api/` closed. AI *search*
   crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot,
   Bingbot) allowed; training-only crawlers (GPTBot, CCBot, Google-Extended,

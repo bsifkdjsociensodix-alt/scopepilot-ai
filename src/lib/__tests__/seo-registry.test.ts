@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SITEMAP_IDS, sitemapEntries } from "@/lib/sitemaps";
+import { sitemapEntries, sitemapXml } from "@/lib/sitemaps";
 import { parseConsent, trackingConfigured } from "@/lib/consent";
 import {
   SEO_PAGES,
@@ -97,29 +97,32 @@ describe("SEO registry", () => {
   });
 });
 
-describe("sitemap index", () => {
-  it("publishes three child sitemaps covering every indexable page once", async () => {
-    expect([...SITEMAP_IDS]).toEqual([0, 1, 2]);
-    const all: string[] = [];
-    for (const id of SITEMAP_IDS) {
-      for (const e of sitemapEntries(id)) all.push(e.url);
-    }
-    expect(new Set(all).size).toBe(all.length);
-    expect(all.length).toBe(indexablePages().length);
+describe("sitemap", () => {
+  it("lists every indexable page exactly once in the single sitemap", () => {
+    const entries = sitemapEntries();
+    const urls = entries.map((e) => e.url);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(urls).toHaveLength(indexablePages().length);
+    expect(urls.some((u) => u.endsWith("/de"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/templates/website-design-proposal"))).toBe(true);
+    // Serialized XML: one <loc> per entry inside a single <urlset>.
+    const xml = sitemapXml();
+    expect(xml).toContain("<urlset");
+    expect(xml.match(/<loc>/g)).toHaveLength(urls.length);
   });
 
-  it("puts hreflang alternates on locale entries only", () => {
-    const locales = sitemapEntries(2);
-    expect(locales.length).toBeGreaterThanOrEqual(29);
+  it("puts hreflang alternates on locale and home entries only", () => {
+    const entries = sitemapEntries();
+    const locales = entries.filter((e) => e.languages);
+    expect(locales.length).toBeGreaterThanOrEqual(30);
     for (const e of locales) {
       const langs = e.languages ?? {};
       const self = Object.values(langs).filter((v) => v === e.url);
       expect(self.length).toBe(1);
       expect(langs["x-default"]).toBeTruthy();
     }
-    const core = sitemapEntries(0);
-    const home = core.find((e) => e.languages);
-    expect(home?.url).toBe(SITE.url);
+    const plain = entries.find((e) => e.url.endsWith("/features"));
+    expect(plain?.languages).toBeUndefined();
   });
 });
 
