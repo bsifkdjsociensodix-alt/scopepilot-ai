@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { COUNTRY_LOCALES } from "@/lib/international";
 import { FOOTER_GROUPS, SITE } from "@/lib/site";
 import { IconLogo } from "./icons";
 
@@ -45,7 +46,26 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-text-faint sm:flex-row sm:items-center sm:justify-between">
+        <nav aria-label="Countries and languages" className="mt-12 border-t border-line pt-6">
+          <h2 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-text-faint">
+            Countries &amp; languages
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[13px]">
+            {COUNTRY_LOCALES.map((c) => (
+              <li key={c.code}>
+                <Link
+                  href={`/${c.code}`}
+                  lang={c.locale}
+                  dir={c.dir}
+                  className="link-underline text-text-muted hover:text-text"
+                >
+                  {c.localName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="mt-8 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.name}. Built and maintained in the open.
           </p>

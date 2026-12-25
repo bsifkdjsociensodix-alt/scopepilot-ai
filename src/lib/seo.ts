@@ -8,10 +8,22 @@ const OG_IMAGE = {
   alt: `${SITE.name} — ${SITE.tagline}`,
 };
 
+/** Absolute URL for a site-relative path. */
+export function absoluteUrl(path: string): string {
+  if (!path || path === "/") return SITE.url;
+  return `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 /**
  * Builds page metadata with its own canonical, Open Graph and Twitter tags.
  * Next.js does not merge nested metadata, so a page without this would
  * inherit the home page's share URL and title.
+ *
+ * International options (all optional, existing calls unchanged):
+ * - `languages`: hreflang map (BCP 47 -> path). Should include the page's own
+ *   locale (self-referencing) and `x-default` where a true equivalent exists.
+ * - `locale`: og:locale for this page, e.g. "de_DE".
+ * - `robots`: pass { index: false } for pages that must stay out of indexes.
  */
 export function pageMeta(input: {
   title: string;
@@ -22,22 +34,31 @@ export function pageMeta(input: {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  languages?: Record<string, string>;
+  locale?: string;
+  robots?: { index: boolean; follow?: boolean };
 }): Metadata {
   const ogTitle = input.ogTitle ?? `${input.title} — ${SITE.name}`;
   const ogDescription = input.ogDescription ?? input.description;
-  const url = input.path && input.path !== "/" ? `${SITE.url}${input.path}` : SITE.url;
+  const url = absoluteUrl(input.path || "/");
   const isArticle = input.type === "article";
   return {
     title: input.title,
     description: input.description,
-    alternates: { canonical: input.path || "/" },
+    alternates: {
+      canonical: input.path || "/",
+      ...(input.languages ? { languages: input.languages } : {}),
+    },
+    ...(input.robots
+      ? { robots: { index: input.robots.index, follow: input.robots.follow ?? input.robots.index } }
+      : {}),
     openGraph: {
       type: input.type ?? "website",
       title: ogTitle,
       description: ogDescription,
       url,
       siteName: SITE.name,
-      locale: "en_US",
+      locale: input.locale ?? "en_US",
       images: [OG_IMAGE],
       ...(isArticle
         ? { publishedTime: input.publishedTime, modifiedTime: input.modifiedTime }

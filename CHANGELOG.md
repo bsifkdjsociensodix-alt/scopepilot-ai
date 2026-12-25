@@ -2,6 +2,36 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.0] — 2026-12-25
+
+### Added
+
+- International SEO system: 30 country & language entry pages (`/us/`, `/uk/`,
+  `/de/`, `/fr/`, `/ae/`, `/pk/`, ...) in 13 languages with localized titles,
+  descriptions, checklists and FAQs, local currency/tax wording, RTL for Arabic
+  and Urdu, a country & language selector (crawlable links, cookie preference,
+  no IP redirects), and a reciprocal hreflang cluster with `x-default`.
+- Central SEO registry (`src/lib/seo-registry.ts`) driving the sitemap index,
+  validation, duplicate/cannibalization guards and the admin dashboard.
+- Sitemap index: `/sitemap.xml` → core, templates/guides, and international
+  sitemaps (locale entries carry hreflang alternates).
+- SEO admin dashboard at `/app/seo` (workspace, noindex): health score, page and
+  language/country counts, metadata validation, duplicate and broken-link
+  checks, structured-data inventory, integration status, local metadata drafts
+  and JSON/CSV export.
+- Search & ads plumbing: explicit AI-search crawler policy in robots.txt
+  (training-only crawlers disallowed by default), `/ads.txt` driven by
+  `NEXT_PUBLIC_ADSENSE_CLIENT`, env-gated Google/Bing verification meta,
+  consent-gated GA4 (`NEXT_PUBLIC_GA_ID`), consent banner, IndexNow key file
+  (`/indexnow.txt`) and submission endpoint (`POST /api/indexnow`).
+- `/en/*` redirects to canonical roots; AVIF/WebP image config; stronger 404
+  with recovery links. `docs/global-seo.md` documents the architecture.
+
+### Changed
+
+- Removed the two site-wide third-party popunder scripts from the root layout
+  (performance and trust). The iframe-isolated ad components are unchanged.
+
 ## [0.3.1] — 2026-12-10
 
 ### Changed

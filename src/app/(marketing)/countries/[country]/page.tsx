@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead } from "@/components/ui";
 import { IconArrow, IconCheck } from "@/components/icons";
 import { COUNTRIES, getCountry } from "@/lib/countries";
+import { COUNTRY_LOCALES } from "@/lib/international";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { getTemplate } from "@/lib/templates";
@@ -93,6 +94,17 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
               Check a draft
             </ButtonLink>
           </div>
+          {(() => {
+            const loc = COUNTRY_LOCALES.find((x) => x.guideSlug === c.slug);
+            return loc ? (
+              <p className="mt-5 text-[13px] text-text-muted">
+                <Link href={`/${loc.code}`} lang={loc.locale} dir={loc.dir} className="link-underline font-medium">
+                  Localized entry page for {loc.localName} ({loc.locale})
+                </Link>{" "}
+                — currency, tax wording and FAQs in the local language.
+              </p>
+            ) : null;
+          })()}
           <dl className="mt-9 grid gap-3 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
             {c.quickFacts.map((fact) => (
               <div key={fact.label} className="rounded-card border border-line bg-white px-4 py-3">
