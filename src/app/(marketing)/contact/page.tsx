@@ -54,6 +54,10 @@ export default function ContactPage() {
             Email is the only support channel in this build. There is no ticket system and no live
             chat. We answer in the order messages arrive.
           </p>
+          <p className="note-hand mt-3 max-w-2xl text-[15px] leading-7 text-text-muted">
+            A real person reads this inbox — no ticket bot and no auto-reply script. When things
+            are busy it may take a few days, but every message gets a human answer.
+          </p>
         </div>
       </div>
 

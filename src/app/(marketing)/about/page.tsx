@@ -89,6 +89,22 @@ export default function AboutPage() {
             <Link href="/editorial">editorial policy</Link> for how content is written.
           </p>
 
+          <h2>The humans behind it</h2>
+          <p>
+            ScopePilot is made by a small team, not a content farm. Every guide is written and
+            reviewed by a person, then dated. If a page cannot say something useful, we do not
+            publish it — that is why there are eleven guides and not eleven hundred.
+          </p>
+          <p>
+            The same care goes into the product. Prices, tax notes and country details are checked
+            by hand against sources, with the date shown on the page. No page exists just to chase
+            a search query.
+          </p>
+          <p className="note-hand">
+            Spot a mistake anywhere on this site? Tell us — a human will read it, fix it, and update
+            the date. That is the whole quality system.
+          </p>
+
           <h2>Contact</h2>
           <p>
             Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. For product questions, start with

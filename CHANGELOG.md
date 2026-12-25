@@ -2,6 +2,22 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.4] — 2026-12-25
+
+### Removed
+
+- Popunder ads: the two Adsterra iframe banners (320x50 and native) are removed
+  from every marketing page, along with their components. No third-party ad
+  script loads site-wide any more. (The optional, env-gated Google AdSense
+  `AdSlot` is unchanged and loads nothing unless configured.)
+
+### Added
+
+- Human touches: a "humans behind it" section on About, human-written bylines
+  with team mark on every guide ("Written and reviewed by humans"), a personal
+  note on Contact, a sign-off on the editorial policy, and a handwritten-style
+  line in the footer. No fake people, photos, reviews or proof were added.
+
 ## [0.4.3] — 2026-12-25
 
 ### Removed
