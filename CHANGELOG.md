@@ -2,6 +2,14 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.6] — 2026-12-25
+
+### Changed
+
+- Contact email updated site-wide to bilalbuledi778@gmail.com (footer,
+  contact page, About, editorial corrections, privacy/terms/cookies/refund
+  pages, and Organization structured data).
+
 ## [0.4.5] — 2026-12-25
 
 ### Changed

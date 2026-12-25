@@ -21,7 +21,7 @@ export default function RefundPage() {
           heading: "Current status",
           paras: [
             "The workspace is free to use. There is no checkout, no card field and no billing integration in this repository.",
-            "If you see a page that asks for payment in the name of ScopePilot AI, do not pay. Report it to hello@scopepilot.ai.",
+            "If you see a page that asks for payment in the name of ScopePilot AI, do not pay. Report it to bilalbuledi778@gmail.com.",
           ],
         },
         {
@@ -44,7 +44,7 @@ export default function RefundPage() {
         {
           heading: "How to request a refund",
           paras: [
-            "Email hello@scopepilot.ai from the address on the account, with the invoice number and the reason. We aim to answer within three working days.",
+            "Email bilalbuledi778@gmail.com from the address on the account, with the invoice number and the reason. We aim to answer within three working days.",
             "Approved refunds return to the original payment method. Bank processing time is outside our control.",
           ],
         },

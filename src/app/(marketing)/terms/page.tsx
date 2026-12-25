@@ -73,7 +73,7 @@ export default function TermsPage() {
           heading: "Governing law and contact",
           paras: [
             "These terms are governed by the laws of the operator's place of business. The operator will publish its legal entity details before it sells paid plans.",
-            "Questions: hello@scopepilot.ai.",
+            "Questions: bilalbuledi778@gmail.com.",
           ],
         },
       ]}
