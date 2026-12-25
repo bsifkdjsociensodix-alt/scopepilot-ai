@@ -154,7 +154,6 @@ export const NON_INDEXABLE_PATHS: { path: string; reason: string }[] = [
   { path: "/app/clients", reason: "Workspace (noindex)" },
   { path: "/app/templates", reason: "Workspace (noindex)" },
   { path: "/app/tools", reason: "Workspace (noindex)" },
-  { path: "/app/seo", reason: "SEO admin dashboard (noindex)" },
 ];
 
 export const SEO_PAGES: SeoPage[] = [

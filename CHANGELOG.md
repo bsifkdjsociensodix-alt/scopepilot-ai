@@ -2,6 +2,14 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.3] — 2026-12-25
+
+### Removed
+
+- The SEO dashboard page (`/app/seo`) and its workspace menu link, per owner
+  request. The SEO registry, sitemap, validation tests and country pages are
+  unchanged.
+
 ## [0.4.2] — 2026-12-25
 
 ### Changed

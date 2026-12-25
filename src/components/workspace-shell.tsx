@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import {
   IconCalc,
   IconDoc,
-  IconCheck,
   IconGrid,
   IconLayers,
   IconLogo,
@@ -20,7 +19,6 @@ const LINKS = [
   { href: "/app/clients", label: "Clients", icon: <IconUsers /> },
   { href: "/app/templates", label: "Templates", icon: <IconLayers /> },
   { href: "/app/tools", label: "Tools", icon: <IconPen /> },
-  { href: "/app/seo", label: "SEO", icon: <IconCheck /> },
 ];
 
 export function WorkspaceShell({ children }: { children: React.ReactNode }) {
