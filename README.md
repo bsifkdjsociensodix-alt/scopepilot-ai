@@ -17,7 +17,7 @@ design, social media, SEO and branding.
 - Free tools: proposal health check, scope creep calculator, pricing calculator, quote generator,
   scope generator, timeline generator, service description writer, client email and follow-up
   writer.
-- Workspace at `/app`: overview, proposals list, clients, templates, tools, SEO dashboard.
+- Workspace at `/app`: overview, proposals list, clients, templates, tools.
 - International: 30 country & language entry pages (`/us/`, `/uk/`, `/de/`, ...) in 13 languages
   with hreflang cluster, one sitemap.xml and localized currency/tax wording. See `docs/global-seo.md`.
 - Builder at `/app/proposals/new`: five steps, validation, template prefill, example data.

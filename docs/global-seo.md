@@ -8,7 +8,7 @@ URL, API or behaviour was removed; the English site stays canonical at the root.
 Everything SEO reads from one registry (`src/lib/seo-registry.ts`), fed by the
 existing content data (templates, guides, countries, audiences, use cases) plus
 the international registry (`src/lib/international.ts`). The sitemap, the
-hreflang cluster, the validation tests and the admin dashboard at `/app/seo`
+hreflang cluster, the validation tests and the redirect rules
 all derive from it. New content gets canonicals, sitemap inclusion, breadcrumbs
 and publish-time validation by adding a data entry — nothing else to wire up.
 
@@ -95,17 +95,6 @@ consent components (workspace already ships its own bundle). Removing the
 site-wide popunder scripts protects LCP/INP on slow connections. Budgets are
 targets (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1), not measurements — run
 PageSpeed Insights against the deployed URL; no lab scores are claimed here.
-
-## Admin dashboard (`/app/seo`, noindex workspace)
-
-Health score, page/type/language/country counts, validation issues, duplicate
-title/description/keyword lists, broken-internal-link check over all
-data-driven links, structured-data inventory, integration status (labelled
-"not connected" until env is set), JSON/CSV export, and a metadata editor whose
-drafts persist in localStorage only — this build has no accounts or server
-database, so publishing overrides requires one. Access control arrives with
-real accounts; until then the dashboard inherits the workspace's (none) model
-and is kept out of the sitemap and indexes.
 
 ## Integrations (env-gated, .env.example)
 
