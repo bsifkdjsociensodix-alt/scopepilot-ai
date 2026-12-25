@@ -1,132 +1,75 @@
+/**
+ * Icon set: Lucide (open-source, ISC/MIT-style license — lucide.dev),
+ * drawn by human designers, mapped to this project's existing names so
+ * call sites stay unchanged. The brand mark (IconLogo) remains the custom
+ * ScopePilot art shared with src/app/icon.svg and the social card.
+ */
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUp,
+  Calculator,
+  Check,
+  Clock,
+  FileText,
+  Layers,
+  LayoutGrid,
+  ListChecks,
+  PenLine,
+  Plus,
+  ShieldCheck,
+  Trash2,
+  Users,
+} from "lucide-react";
+
 type IconProps = { className?: string };
 
-const base = {
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.6,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  viewBox: "0 0 24 24",
-  "aria-hidden": true,
-};
+const sw = 1.6;
 
 export function IconScope({ className = "h-5 w-5" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M4 7h16M4 12h10M4 17h7" />
-      <circle cx="18" cy="16" r="3" />
-    </svg>
-  );
+  return <ListChecks className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconDoc({ className = "h-5 w-5" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M7 3h7l4 4v14H7z" />
-      <path d="M14 3v4h4M10 12h5M10 16h5" />
-    </svg>
-  );
+  return <FileText className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconCalc({ className = "h-5 w-5" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <rect x="5" y="3" width="14" height="18" rx="2" />
-      <path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 18h6" />
-    </svg>
-  );
+  return <Calculator className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconShield({ className = "h-5 w-5" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" />
-      <path d="M9 12l2 2 4-4" />
-    </svg>
-  );
+  return <ShieldCheck className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconClock({ className = "h-5 w-5" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 2" />
-    </svg>
-  );
+  return <Clock className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconPen({ className = "h-5 w-5" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M4 20h4l10-10a2.5 2.5 0 00-3.5-3.5L4.5 16.5z" />
-      <path d="M13.5 6.5l4 4" />
-      <path d="M4 20l1-4 3 3z" />
-    </svg>
-  );
+  return <PenLine className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconArrow({ className = "h-4 w-4" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
+  return <ArrowRight className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconCheck({ className = "h-4 w-4" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M20 6L9 17l-5-5" />
-    </svg>
-  );
+  return <Check className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconPlus({ className = "h-4 w-4" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
+  return <Plus className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconTrash({ className = "h-4 w-4" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" />
-    </svg>
-  );
+  return <Trash2 className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconUp({ className = "h-4 w-4" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 19V5M6 11l6-6 6 6" />
-    </svg>
-  );
+  return <ArrowUp className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconDown({ className = "h-4 w-4" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 5v14M6 13l6 6 6-6" />
-    </svg>
-  );
+  return <ArrowDown className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconUsers({ className = "h-5 w-5" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <circle cx="9" cy="8" r="3.2" />
-      <path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5" />
-      <path d="M16 5.2A3.2 3.2 0 0116 11M17 15c2.2.5 3.6 2.4 3.6 5" />
-    </svg>
-  );
+  return <Users className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconGrid({ className = "h-5 w-5" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-      <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-      <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
-    </svg>
-  );
+  return <LayoutGrid className={className} strokeWidth={sw} aria-hidden />;
 }
 export function IconLayers({ className = "h-5 w-5" }: IconProps) {
-  return (
-    <svg {...base} className={className}>
-      <path d="M12 3l9 5-9 5-9-5z" />
-      <path d="M3 13l9 5 9-5M3 17l9 5 9-5" />
-    </svg>
-  );
+  return <Layers className={className} strokeWidth={sw} aria-hidden />;
 }
 /*
  * The brand mark: a scope frame with one fixed point. The corners say "the

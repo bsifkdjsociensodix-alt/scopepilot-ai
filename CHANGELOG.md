@@ -2,6 +2,20 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.5] — 2026-12-25
+
+### Changed
+
+- Icons now come from Lucide (open-source icon set installed from npm),
+  mapped onto the existing icon names so every page updates at once. The
+  custom ScopePilot logo mark is unchanged. The globe emoji in the language
+  switcher and mobile menu is replaced with a matching Lucide globe icon.
+- Real human photography (Unsplash/Pexels free-license photos, self-hosted
+  and compressed): sticky-notes desk on About, hand writing a note on
+  Contact, sticky notes on a laptop on Tools. Photos are illustrative,
+  credited in captions, and served through next/image with descriptive
+  alt text.
+
 ## [0.4.4] — 2026-12-25
 
 ### Removed

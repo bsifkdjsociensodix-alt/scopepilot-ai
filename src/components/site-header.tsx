@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { Globe } from "lucide-react";
 import { COUNTRY_LOCALES } from "@/lib/international";
 import { NAV, SITE } from "@/lib/site";
 import { IconLogo } from "./icons";
@@ -78,11 +79,11 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link href="/countries" className="nav-link py-2.5">
-              🌐 Countries &amp; languages
+              <Globe className="-mt-0.5 inline h-4 w-4" aria-hidden /> Countries &amp; languages
             </Link>
             <div className="border-t border-line py-3">
               <p className="px-1 pb-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-text-faint">
-                🌐 Country &amp; language
+                <Globe className="-mt-0.5 inline h-3.5 w-3.5" aria-hidden /> Country &amp; language
               </p>
               <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
                 {COUNTRY_LOCALES.map((c) => (
