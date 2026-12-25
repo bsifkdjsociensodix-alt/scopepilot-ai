@@ -4,7 +4,7 @@ export const SITE = {
   description:
     "ScopePilot AI helps web designers, video editors, agencies and creative studios turn client briefs into clear, priced proposals with a protected scope.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://scopepilot-ai-iota.vercel.app",
-  email: "hello@scopepilot.ai",
+  email: "bilalbuledi778@gmail.com",
   founded: "2026",
   /** Last content review. Keeps sitemap lastmod stable between deploys. */
   updated: "2026-12-24",

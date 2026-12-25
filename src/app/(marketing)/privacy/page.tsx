@@ -74,7 +74,7 @@ export default function PrivacyPage() {
           heading: "Changes and contact",
           paras: [
             "We will update this page when the data handling changes, and change the date at the top.",
-            "For privacy questions, email hello@scopepilot.ai.",
+            "For privacy questions, email bilalbuledi778@gmail.com.",
           ],
         },
       ]}

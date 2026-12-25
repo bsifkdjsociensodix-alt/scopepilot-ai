@@ -54,7 +54,7 @@ export default function CookiesPage() {
         },
         {
           heading: "Contact",
-          paras: ["For questions about cookies or storage, email hello@scopepilot.ai."],
+          paras: ["For questions about cookies or storage, email bilalbuledi778@gmail.com."],
         },
       ]}
     />

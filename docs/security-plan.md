@@ -80,6 +80,6 @@ there are no accounts. The app must not imply otherwise.
 
 ## Reporting a vulnerability
 
-Email hello@scopepilot.ai with steps to reproduce. Do not include live client data. We will confirm
+Email bilalbuledi778@gmail.com with steps to reproduce. Do not include live client data. We will confirm
 receipt and a timeline. No bounty is offered in this build; that is stated plainly rather than
 implied.
