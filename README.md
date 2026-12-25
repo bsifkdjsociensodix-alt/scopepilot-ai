@@ -17,7 +17,9 @@ design, social media, SEO and branding.
 - Free tools: proposal health check, scope creep calculator, pricing calculator, quote generator,
   scope generator, timeline generator, service description writer, client email and follow-up
   writer.
-- Workspace at `/app`: overview, proposals list, clients, templates, tools.
+- Workspace at `/app`: overview, proposals list, clients, templates, tools, SEO dashboard.
+- International: 30 country & language entry pages (`/us/`, `/uk/`, `/de/`, ...) in 13 languages
+  with hreflang cluster, sitemap index and localized currency/tax wording. See `docs/global-seo.md`.
 - Builder at `/app/proposals/new`: five steps, validation, template prefill, example data.
 - Editor at `/app/proposals/[id]`: section editing and reordering, line items, discounts, estimated
   tax, milestones, revision policy, three themes, live preview, autosave, status, print/PDF.
@@ -56,7 +58,10 @@ Copy `.env.example` to `.env.local`.
 | `AI_API_KEY` | Server-only provider key. Absent means demo mode |
 | `AI_BASE_URL` | OpenAI-compatible base URL |
 | `AI_MODEL` | Model name. Cost estimates exist for known models |
-| `NEXT_PUBLIC_ADSENSE_CLIENT` / `NEXT_PUBLIC_ADSENSE_SLOT` | Ads, off unless both set |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` / `NEXT_PUBLIC_ADSENSE_SLOT` | Ads, off unless both set; drives `/ads.txt` |
+| `NEXT_PUBLIC_GA_ID` | GA4 measurement id; loads only after cookie consent |
+| `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` | Search Console / Bing verification meta |
+| `INDEXNOW_KEY` | Server-only IndexNow key (`/indexnow.txt`, `POST /api/indexnow`) |
 
 Never put a provider key in a `NEXT_PUBLIC_` variable. It would ship to the browser.
 
@@ -87,6 +92,7 @@ call is made. Read `docs/security-plan.md` before adding accounts or file upload
 - [Product strategy](docs/product-strategy.md)
 - [Technical architecture](docs/technical-architecture.md)
 - [SEO and GEO strategy](docs/seo-strategy.md)
+- [Global SEO & international growth](docs/global-seo.md)
 - [Monetization strategy](docs/monetization-strategy.md)
 - [Security plan](docs/security-plan.md)
 - [Development roadmap](docs/development-roadmap.md)

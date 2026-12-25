@@ -1,10 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import { Analytics } from "@/components/analytics";
+import { ConsentBanner } from "@/components/consent-banner";
+import { trackingConfigured } from "@/lib/consent";
 import { SITE } from "@/lib/site";
 
-const inter = Inter({
-  subsets: ["latin"],
+/**
+ * Self-hosted Inter (latin variable, ~48 KB woff2; OFL — see
+ * src/assets/fonts/INTER-LICENSE.txt). Self-hosting keeps the build hermetic,
+ * removes a third-party request, and matches the previous latin-only subset:
+ * Arabic, CJK and Indic text fall back to system fonts as before.
+ */
+const inter = localFont({
+  src: "../assets/fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-inter",
 });
@@ -34,6 +44,16 @@ export const metadata: Metadata = {
     description: SITE.description,
   },
   robots: { index: true, follow: true },
+  // Search-engine verification, configured server-side via env. Values are
+  // public verification tokens, never credentials. See .env.example.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+      : {}),
+    ...(process.env.BING_SITE_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+      : {}),
+  },
 };
 
 export const viewport: Viewport = {
@@ -59,14 +79,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           {children}
         </div>
-        <script
-          data-cfasync="false"
-          async
-          src="https://afders.org/1/d505b1392bdbc47a7b3d8025c1b8bcac"
-        />
-        <script
-          data-cfasync="false"
-          src="https://bicea.org/14/847ddb59ef0867899234e1acfe1f2af2"
+        <Analytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        <ConsentBanner
+          trackingEnabled={trackingConfigured(
+            process.env.NEXT_PUBLIC_GA_ID,
+            process.env.NEXT_PUBLIC_ADSENSE_CLIENT,
+          )}
         />
       </body>
     </html>

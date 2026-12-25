@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NAV, SITE } from "@/lib/site";
 import { IconLogo } from "./icons";
+import { LocaleSwitcher } from "./locale-switcher";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -45,6 +46,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LocaleSwitcher />
           <Link href="/app" className="btn btn-ghost hidden lg:inline-flex">
             Open workspace
           </Link>
@@ -74,6 +76,9 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
+            <Link href="/countries" className="nav-link py-2.5">
+              🌐 Countries &amp; languages
+            </Link>
             <div className="mt-2 grid grid-cols-2 gap-2 border-t border-line pt-3">
               <Link href="/app" className="btn btn-ghost">
                 Workspace

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Breadcrumbs, ButtonLink, JsonLd, SectionHead, breadcrumbLd } from "@/components/ui";
 import { IconArrow, IconCheck, IconDoc, IconScope } from "@/components/icons";
 import { COUNTRIES } from "@/lib/countries";
+import { COUNTRY_LOCALES, getLanguage, localePath } from "@/lib/international";
 import { SITE } from "@/lib/site";
 import { TONE, type Tone } from "@/lib/tones";
 
@@ -154,6 +155,34 @@ export default function CountriesPage() {
               <IconArrow />
             </ButtonLink>
           </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line py-14 sm:py-16">
+        <div className="shell">
+          <SectionHead
+            eyebrow={`${COUNTRY_LOCALES.length} country & language entry points`}
+            title="Country and language pages"
+            lead="Localized entry pages for each market: local currency, tax wording, conventions and FAQs in the local language. Pick a country — nothing redirects you automatically."
+          />
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {COUNTRY_LOCALES.map((c) => (
+              <li key={c.code} className="rounded-card border border-line p-4">
+                <Link href={localePath(c)} lang={c.locale} dir={c.dir} className="link-underline font-semibold">
+                  {c.localName}
+                </Link>
+                <span className="mt-1 block text-[13px] text-text-faint">
+                  {c.locale} · {c.currencyCode} · {c.taxLabel}
+                  {getLanguage(c.language) ? ` · ${getLanguage(c.language)!.nativeName}` : ""}
+                </span>
+                {c.guideSlug ? (
+                  <Link href={`/countries/${c.guideSlug}`} className="link-underline mt-1 block text-[13px] text-accent-strong">
+                    Deep guide: {c.name}
+                  </Link>
+                ) : null}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

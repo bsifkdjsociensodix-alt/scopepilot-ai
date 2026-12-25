@@ -14,6 +14,7 @@ import {
   IconPen,
 } from "@/components/icons";
 import { SAMPLE_PROPOSAL } from "@/lib/sample";
+import { hreflangCluster } from "@/lib/international";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
@@ -25,6 +26,7 @@ export const metadata: Metadata = pageMeta({
     "ScopePilot AI turns a client brief into a priced proposal with counted deliverables, milestones, revision limits and change-request rules. Free to start.",
   path: "/",
   ogTitle: `${SITE.name} — ${SITE.tagline}`,
+  languages: hreflangCluster(),
 });
 
 const FAQS = [
