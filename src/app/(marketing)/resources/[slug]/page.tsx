@@ -154,6 +154,24 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </p>
         </div>
 
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold tracking-tight">Try the free tools</h2>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+            {[
+              { href: "/tools/proposal-health-check", name: "Proposal health check", body: "Score a draft against 12 scope and pricing signals." },
+              { href: "/tools/pricing-calculator", name: "Pricing calculator", body: "Turn hours and rate into a defensible price." },
+              { href: "/tools/scope-creep-calculator", name: "Scope creep calculator", body: "Count what extra requests would really cost." },
+            ].map((t) => (
+              <li key={t.href} className="card p-4">
+                <Link href={t.href} className="text-sm font-semibold hover:text-accent-strong">
+                  {t.name}
+                </Link>
+                <p className="mt-1 text-[12px] leading-5 text-text-muted">{t.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {related.length ? (
           <section className="mt-10">
             <h2 className="text-lg font-semibold tracking-tight">Read next</h2>

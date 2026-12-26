@@ -21,9 +21,9 @@ import { TEMPLATES } from "@/lib/templates";
 import { categoryTone, TONE } from "@/lib/tones";
 
 export const metadata: Metadata = pageMeta({
-  title: "Proposal software for freelancers and studios",
+  title: "Freelance proposal software, templates & tools",
   description:
-    "ScopePilot AI turns a client brief into a priced proposal with counted deliverables, milestones, revision limits and change-request rules. Free to start.",
+    "ScopePilot AI turns a client brief into a priced proposal with counted deliverables, milestones, revision limits and change-request rules. Free templates and tools — no account needed.",
   path: "/",
   ogTitle: `${SITE.name} — ${SITE.tagline}`,
   languages: hreflangCluster(),

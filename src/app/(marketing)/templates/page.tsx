@@ -8,7 +8,7 @@ import { TEMPLATES } from "@/lib/templates";
 import { categoryTone, TONE } from "@/lib/tones";
 
 export const metadata: Metadata = pageMeta({
-  title: "Proposal templates for web design and video",
+  title: "Free proposal templates for web design & video",
   description:
     "Eight free proposal templates with scope lists and pricing: web design, WordPress, video editing, graphic design, logo, SEO, social media and branding.",
   path: "/templates",
