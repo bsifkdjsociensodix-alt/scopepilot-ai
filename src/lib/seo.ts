@@ -48,6 +48,11 @@ export function pageMeta(input: {
     alternates: {
       canonical: input.path || "/",
       ...(input.languages ? { languages: input.languages } : {}),
+      types: {
+        "application/rss+xml": [
+          { url: absoluteUrl("/feed.xml"), title: `${SITE.name} guides` },
+        ],
+      },
     },
     ...(input.robots
       ? { robots: { index: input.robots.index, follow: input.robots.follow ?? input.robots.index } }

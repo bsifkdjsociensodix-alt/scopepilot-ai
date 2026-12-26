@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site";
 import { TONE, type Tone } from "@/lib/tones";
 
 export const metadata: Metadata = pageMeta({
-  title: "Free freelance proposal tools",
+  title: "Free tools for freelancers: pricing & quotes",
   description:
     "Eight free tools for freelancers: proposal health check, scope creep and pricing calculators, quote, scope, timeline and email writers.",
   path: "/tools",

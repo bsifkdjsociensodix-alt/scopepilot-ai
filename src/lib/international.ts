@@ -395,7 +395,7 @@ export type LocaleCopy = {
 const EN: LocaleCopy = {
   home: "Home",
   switcherLabel: "Country & language",
-  title: "Proposal software for {country} freelancers and studios",
+  title: "Proposal software for {country} freelancers",
   description:
     "Write client proposals in {country}: prices in {currency}, {tax} shown separately, a counted scope, milestones and a revision limit. Free templates, tools and FAQ.",
   h1: "Proposals for {country} clients, priced in {currency}",
@@ -460,7 +460,7 @@ const EN: LocaleCopy = {
 const ES: LocaleCopy = {
   home: "Inicio",
   switcherLabel: "País e idioma",
-  title: "Software de propuestas para freelancers y estudios en {country}",
+  title: "Software de propuestas para freelancers en {country}",
   description:
     "Escribe propuestas para clientes en {country}: precios en {currency}, {tax} por separado, un alcance contado, hitos y un límite de revisiones. Plantillas, herramientas y preguntas frecuentes gratis.",
   h1: "Propuestas para clientes en {country}, con precios en {currency}",
@@ -720,7 +720,7 @@ const PT: LocaleCopy = {
 const AR: LocaleCopy = {
   home: "الرئيسية",
   switcherLabel: "الدولة واللغة",
-  title: "برنامج عروض الأسعار للمستقلين والاستوديوهات في {country}",
+  title: "برنامج عروض الأسعار للمستقلين في {localCountry}",
   description:
     "اكتبوا عروض أسعار لعملاء في {country}: الأسعار بـ{currency}، و{tax} موضحًا بشكل منفصل، ونطاقًا محسوبًا، ومراحل واضحة، وحدًا لجولات المراجعة. قوالب وأدوات وأسئلة شائعة مجانية.",
   h1: "عروض أسعار لعملاء في {country}، بأسعار بـ{currency}",
@@ -1045,7 +1045,7 @@ const KO: LocaleCopy = {
 const ID: LocaleCopy = {
   home: "Beranda",
   switcherLabel: "Negara & bahasa",
-  title: "Perangkat lunak proposal untuk freelancer dan studio di {country}",
+  title: "Software proposal untuk freelancer di {country}",
   description:
     "Tulis proposal untuk klien di {country}: harga dalam {currency}, {tax} ditampilkan terpisah, cakupan yang terhitung, milestone, dan batas revisi. Template, alat, dan FAQ gratis.",
   h1: "Proposal untuk klien di {country}, harga dalam {currency}",
@@ -1175,7 +1175,7 @@ const IT: LocaleCopy = {
 const NL: LocaleCopy = {
   home: "Home",
   switcherLabel: "Land en taal",
-  title: "Voorstelsoftware voor freelancers en studio's in {country}",
+  title: "Voorstelsoftware voor freelancers in {localCountry}",
   description:
     "Schrijf klantvoorstellen voor {country}: prijzen in {currency}, {tax} apart vermeld, een getelde scope, mijlpalen en een limiet voor revisierondes. Gratis sjablonen, tools en FAQ.",
   h1: "Voorstellen voor klanten in {country}, geprijsd in {currency}",

@@ -2,6 +2,21 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.7] — 2026-12-26
+
+### Changed (Google Search Console data, 9–24 Dec + full-site audit)
+
+- Data read: 19 impressions, 3 clicks (all 11 Dec, position 1 — branded),
+  then 0-click impressions at positions 5–17. Audit of all 94 sitemap URLs
+  found the site technically clean except five country titles long enough
+  to truncate in Google results (UK, NL, ID, AE, MX).
+- Shortened English/Spanish/Dutch/Indonesian/Arabic locale titles (Dutch and
+  Arabic now use the local country name too) so no title truncates.
+- CTR-sharper titles/descriptions on home, templates index, tools index and
+  pricing calculator, with the SEO registry kept in sync.
+- Every guide now links to the three core free tools ("Try the free tools").
+- RSS feed at `/feed.xml` (all guides, newest first) with head discovery tag.
+
 ## [0.4.6] — 2026-12-25
 
 ### Changed
