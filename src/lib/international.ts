@@ -395,7 +395,7 @@ export type LocaleCopy = {
 const EN: LocaleCopy = {
   home: "Home",
   switcherLabel: "Country & language",
-  title: "Proposal software for {country} freelancers",
+  title: "Proposal software for freelancers in {country}",
   description:
     "Write client proposals in {country}: prices in {currency}, {tax} shown separately, a counted scope, milestones and a revision limit. Free templates, tools and FAQ.",
   h1: "Proposals for {country} clients, priced in {currency}",
@@ -435,7 +435,7 @@ const EN: LocaleCopy = {
   toolsLead: "Check a draft, price the work, or count what scope creep would cost — all free, all in the browser.",
   guideTitle: "Deep local guide for {country}",
   guideLead: "Tax notes, payment terms, document checklists and example structures written for this market.",
-  faqTitle: "Questions from {country} freelancers",
+  faqTitle: "Questions from freelancers in {country}",
   faqs: [
     {
       q: "Should I quote {country} clients in {currency}?",
