@@ -2,6 +2,19 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.14] — 2026-12-27
+
+### Changed (Adsterra stats, 27 Dec: 7 impressions, 0 clicks, $0)
+
+- Removed lazy loading from the bottom banner iframes. With lazy loading,
+  a banner only requested an ad when the visitor scrolled near it, so most
+  pageviews produced no ad impressions at all. All five banners now load
+  with the page. Placement unchanged: five banners at the bottom of
+  marketing pages, none in the workspace, no popunders.
+- Revenue context from the same export: at this traffic level (single-digit
+  pageviews per day) seven impressions earn a fraction of a cent and round
+  to $0.00 — traffic growth, not ad placement, is the constraint.
+
 ## [0.4.13] — 2026-12-27
 
 ### Changed
