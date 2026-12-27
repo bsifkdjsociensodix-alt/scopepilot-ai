@@ -49,6 +49,8 @@ export const FOOTER_GROUPS = [
       { href: "/resources/proposal-checklist", label: "Proposal checklist" },
       { href: "/resources/scope-creep", label: "Scope creep guide" },
       { href: "/resources/international-proposals", label: "International proposals" },
+      { href: "/resources/proposal-software-guide", label: "Choosing proposal software" },
+      { href: "/resources/freelance-pricing", label: "Freelance pricing guide" },
     ],
   },
   {

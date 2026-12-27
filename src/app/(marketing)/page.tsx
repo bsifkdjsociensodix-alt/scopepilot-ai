@@ -15,6 +15,7 @@ import {
 } from "@/components/icons";
 import { SAMPLE_PROPOSAL } from "@/lib/sample";
 import { hreflangCluster } from "@/lib/international";
+import { GUIDES } from "@/lib/guides";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
@@ -615,6 +616,52 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Latest guides — direct links from the home page so the newest
+          guides are discovered in one click, not only via /resources. */}
+      <section className="shell py-16 sm:py-20">
+        <SectionHead
+          eyebrow="Guides"
+          title="Latest guides, straight from the workshop"
+          lead="Written and reviewed by the people who build the product. The three most recently updated guides:"
+        />
+        <ul className="reveal mt-8 grid gap-4 md:grid-cols-3">
+          {[...GUIDES]
+            .sort((a, b) => b.updated.localeCompare(a.updated))
+            .slice(0, 3)
+            .map((g) => (
+              <li key={g.slug} className="card p-6">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-text-faint">
+                  <span>{g.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{g.readingTime}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Updated {g.updated}</span>
+                </div>
+                <h3 className="mt-2 text-lg font-semibold tracking-tight">
+                  <Link href={`/resources/${g.slug}`} className="hover:text-accent-strong">
+                    {g.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-[14px] leading-6 text-text-muted">{g.description}</p>
+                <Link
+                  href={`/resources/${g.slug}`}
+                  className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent-strong hover:underline"
+                >
+                  Read the guide
+                  <IconArrow />
+                </Link>
+              </li>
+            ))}
+        </ul>
+        <Link
+          href="/resources"
+          className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-accent-strong hover:underline"
+        >
+          Browse all {GUIDES.length} guides
+          <IconArrow />
+        </Link>
       </section>
 
       {/* CTA */}
