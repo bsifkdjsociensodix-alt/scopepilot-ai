@@ -25,7 +25,6 @@ export function AdBanner() {
         height={AT_OPTIONS.height}
         srcDoc={doc}
         scrolling="no"
-        loading="lazy"
         style={{ border: 0, display: "block", maxWidth: "100%" }}
       />
     </div>
