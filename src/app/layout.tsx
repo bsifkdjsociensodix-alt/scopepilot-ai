@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@/components/analytics";
 import { ConsentBanner } from "@/components/consent-banner";
+import { JsonLd } from "@/components/ui";
 import { trackingConfigured } from "@/lib/consent";
 import { SITE } from "@/lib/site";
 
@@ -84,6 +85,38 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           {children}
         </div>
+        {/* Site identity on every page. Google reads the search-result site
+            name from this WebSite/Organization data (plus og:site_name), so
+            "ScopePilot AI" must be declared consistently site-wide, not
+            only on the home page. */}
+        <JsonLd
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: SITE.name,
+              url: SITE.url,
+              email: SITE.email,
+              foundingDate: SITE.founded,
+              description: SITE.description,
+              logo: {
+                "@type": "ImageObject",
+                url: `${SITE.url}/icon.svg`,
+                width: 64,
+                height: 64,
+              },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: SITE.name,
+              url: SITE.url,
+              description: SITE.description,
+              inLanguage: "en",
+              publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+            },
+          ]}
+        />
         <Analytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         <ConsentBanner
           trackingEnabled={trackingConfigured(

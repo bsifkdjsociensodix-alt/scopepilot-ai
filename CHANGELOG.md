@@ -2,6 +2,18 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.16] — 2026-12-27
+
+### Changed (Google site name showed "Vercel" instead of the brand)
+
+- Organization + WebSite JSON-LD now render from the root layout on every
+  page (previously only the home page carried them). Google reads the
+  search-result site name primarily from WebSite structured data (then
+  `og:site_name`, which was already correct), so the brand name
+  "ScopePilot AI" is now declared identically everywhere. The duplicated
+  nodes were removed from the home page's own schema block; no other
+  schema changed. Google picks the name up on its next crawl of each page.
+
 ## [0.4.15] — 2026-12-27
 
 ### Changed (owner request: multiple sitemaps for Search Console)
