@@ -2,6 +2,20 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.8] — 2026-12-27
+
+### Changed (Google Search Console data, 19–25 Dec)
+
+- Data read: 7 impressions in 7 days (3 on 20 Dec at average position 5.3,
+  4 on 25 Dec at 9.8), 0 clicks — a new domain at the start of indexing.
+  The chart export carries no query/page breakdown, so no keyword-level
+  changes were made from it; crawl audit showed every guide one extra
+  click from the home page (home -> /resources -> guide).
+- Home page now links directly to the three most recently updated guides.
+- Footer "Resources" group now also links the proposal-software guide and
+  the freelance-pricing guide, so those evergreen pages sit one click from
+  every page on the site.
+
 ## [0.4.7] — 2026-12-26
 
 ### Changed (Google Search Console data, 9–24 Dec + full-site audit)
