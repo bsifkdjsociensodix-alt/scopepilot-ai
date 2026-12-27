@@ -18,7 +18,7 @@ export function AdBanner() {
   )};</script><script data-cfasync="false" src="${SRC}"></script></body></html>`;
 
   return (
-    <div className="mx-auto flex w-full justify-center px-6 py-6">
+    <div className="flex shrink-0 justify-center">
       <iframe
         title="Advertisement"
         width={AT_OPTIONS.width}
