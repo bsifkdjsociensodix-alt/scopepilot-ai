@@ -2,6 +2,20 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.15] — 2026-12-27
+
+### Changed (owner request: multiple sitemaps for Search Console)
+
+- The single `/sitemap.xml` is split into three named files, each
+  submittable in Search Console on its own: `/sitemap.xml` (core pages,
+  18 URLs), `/sitemap1.xml` (templates, guides, tools, audiences and use
+  cases, 38 URLs) and `/sitemap2.xml` (country locales and country
+  guides, 38 URLs) — 94 URLs in total, unchanged set. Partitioning is
+  automatic by site section in `src/lib/sitemaps.ts`, so new pages land in
+  the right file without manual edits. `robots.txt` now advertises all
+  three files. (Google processes one file or several identically; the
+  split exists for per-section visibility in Search Console, not speed.)
+
 ## [0.4.14] — 2026-12-27
 
 ### Changed (Adsterra stats, 27 Dec: 7 impressions, 0 clicks, $0)

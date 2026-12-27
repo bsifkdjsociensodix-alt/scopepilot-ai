@@ -52,7 +52,7 @@ cluster is embedded in the sitemap alternates for `/` and locale pages.
 
 ## Technical SEO
 
-- One simple `/sitemap.xml` listing every indexable page directly (94 URLs).
+- Three sitemap files generated from the registry by page type: `/sitemap.xml` (core pages), `/sitemap1.xml` (templates, guides, tools, audiences, use cases) and `/sitemap2.xml` (country locales and country guides) — 94 URLs in total, each file submittable in Search Console on its own; `robots.txt` advertises all three.
   Home and country-locale entries carry hreflang alternates inside it.
 - `robots.txt`: public crawl allowed; `/app/` and `/api/` closed. AI *search*
   crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot,
