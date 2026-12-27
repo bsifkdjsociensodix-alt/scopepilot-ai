@@ -51,6 +51,7 @@ export const FOOTER_GROUPS = [
       { href: "/resources/international-proposals", label: "International proposals" },
       { href: "/resources/proposal-software-guide", label: "Choosing proposal software" },
       { href: "/resources/freelance-pricing", label: "Freelance pricing guide" },
+      { href: "/resources/fixed-vs-hourly-pricing", label: "Fixed price vs hourly" },
     ],
   },
   {
