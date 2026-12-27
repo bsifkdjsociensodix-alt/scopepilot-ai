@@ -18,13 +18,14 @@ export function AdBanner() {
   )};</script><script data-cfasync="false" src="${SRC}"></script></body></html>`;
 
   return (
-    <div className="flex shrink-0 justify-center">
+    <div className="flex shrink-0 justify-center overflow-hidden rounded-md border border-line bg-white">
       <iframe
         title="Advertisement"
         width={AT_OPTIONS.width}
         height={AT_OPTIONS.height}
         srcDoc={doc}
         scrolling="no"
+        loading="lazy"
         style={{ border: 0, display: "block", maxWidth: "100%" }}
       />
     </div>

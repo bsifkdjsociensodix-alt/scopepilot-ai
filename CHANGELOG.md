@@ -2,6 +2,18 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.13] — 2026-12-27
+
+### Changed
+
+- Bottom ad strip is now a distinct band (sunken background, top border)
+  with the five banners stacked one per row. Each banner slot has a border
+  and white background and loads lazily. Context: with the same ad code in
+  all five slots the network frequently fills only some positions, leaving
+  blank slots — the band makes the ad positions identifiable while that is
+  the case. Five separate ad units (five codes) are needed for five
+  guaranteed fills.
+
 ## [0.4.12] — 2026-12-27
 
 ### Changed
