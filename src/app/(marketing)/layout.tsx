@@ -1,3 +1,4 @@
+import { AdBanner } from "@/components/ad-banner";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -5,6 +6,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
   return (
     <>
       <SiteHeader />
+      <AdBanner />
       <main id="main">{children}</main>
       <SiteFooter />
     </>
