@@ -2,6 +2,15 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.11] — 2026-12-27
+
+### Added
+
+- Banner ad restored on marketing pages only: the previous 320x50 Adsterra
+  banner (iframe-isolated snippet, renders below the site header). Only the
+  banner — no popunder scripts and no native ad unit were brought back, and
+  the workspace (`/app`) stays ad-free.
+
 ## [0.4.10] — 2026-12-27
 
 ### Changed (Google Search Console Queries tab, 19–25 Dec)
