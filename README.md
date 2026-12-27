@@ -19,7 +19,7 @@ design, social media, SEO and branding.
   writer.
 - Workspace at `/app`: overview, proposals list, clients, templates, tools.
 - International: 30 country & language entry pages (`/us/`, `/uk/`, `/de/`, ...) in 13 languages
-  with hreflang cluster, one sitemap.xml and localized currency/tax wording. See `docs/global-seo.md`.
+  with hreflang cluster, three sitemap files (`sitemap.xml`, `sitemap1.xml`, `sitemap2.xml`) and localized currency/tax wording. See `docs/global-seo.md`.
 - Builder at `/app/proposals/new`: five steps, validation, template prefill, example data.
 - Editor at `/app/proposals/[id]`: section editing and reordering, line items, discounts, estimated
   tax, milestones, revision policy, three themes, live preview, autosave, status, print/PDF.

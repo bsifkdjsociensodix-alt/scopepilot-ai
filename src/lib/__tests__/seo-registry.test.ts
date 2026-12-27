@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sitemapEntries, sitemapXml } from "@/lib/sitemaps";
+import { SITEMAP_FILES, sitemapChunkEntries, sitemapEntries, sitemapXml } from "@/lib/sitemaps";
 import { parseConsent, trackingConfigured } from "@/lib/consent";
 import {
   SEO_PAGES,
@@ -98,17 +98,43 @@ describe("SEO registry", () => {
 });
 
 describe("sitemap", () => {
-  it("lists every indexable page exactly once in the single sitemap", () => {
+  it("lists every indexable page exactly once across the sitemap entries", () => {
     const entries = sitemapEntries();
     const urls = entries.map((e) => e.url);
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toHaveLength(indexablePages().length);
     expect(urls.some((u) => u.endsWith("/de"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/templates/website-design-proposal"))).toBe(true);
-    // Serialized XML: one <loc> per entry inside a single <urlset>.
+    // Serialized XML: one <loc> per entry inside the <urlset>.
     const xml = sitemapXml();
     expect(xml).toContain("<urlset");
     expect(xml.match(/<loc>/g)).toHaveLength(urls.length);
+  });
+
+  it("partitions entries across sitemap.xml, sitemap1.xml and sitemap2.xml with no overlap", () => {
+    const all = sitemapEntries().map((e) => e.url);
+    const seen = new Set<string>();
+    let total = 0;
+    for (const file of SITEMAP_FILES) {
+      const entries = sitemapChunkEntries(file);
+      total += entries.length;
+      for (const e of entries) {
+        expect(seen.has(e.url)).toBe(false);
+        seen.add(e.url);
+      }
+      const xml = sitemapXml(entries);
+      expect(xml).toContain("<urlset");
+      expect(xml.match(/<loc>/g)).toHaveLength(entries.length);
+    }
+    expect(total).toBe(all.length);
+    expect([...seen].sort()).toEqual([...all].sort());
+    // The international chunk carries the locale pages (e.g. /de, /no).
+    const intl = sitemapChunkEntries("sitemap2.xml").map((e) => e.url);
+    expect(intl.some((u) => u.endsWith("/de"))).toBe(true);
+    expect(intl.some((u) => u.endsWith("/no"))).toBe(true);
+    // Home lives in the main sitemap file.
+    const main = sitemapChunkEntries("sitemap.xml").map((e) => e.url);
+    expect(main.some((u) => u.endsWith("vercel.app") || u.endsWith("vercel.app/"))).toBe(true);
   });
 
   it("puts hreflang alternates on locale and home entries only", () => {
