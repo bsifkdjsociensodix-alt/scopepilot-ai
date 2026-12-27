@@ -116,7 +116,7 @@ export default function FeaturesPage() {
         <div className="shell py-12 sm:py-16">
           <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Features" }]} />
           <h1 className="display mt-4 max-w-3xl text-4xl sm:text-5xl">
-            The document does the protecting
+            The features that protect your scope
           </h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-7 text-text-muted">
             ScopePilot is built around one idea: a proposal is a record of what is included, what is

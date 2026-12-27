@@ -2,6 +2,27 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.9] — 2026-12-27
+
+### Changed (Google Search Console Pages tab, 19–25 Dec)
+
+- Pages tab read: 5 pages earned the week's 7 impressions — the
+  international-proposals guide (2), the Norway locale `/no` (2), `/features`
+  (1), the fixed-vs-hourly-pricing guide (1) and the scope-creep guide (1),
+  all at 0 clicks so far. The locale page appearing confirms the country
+  pages are being discovered.
+- Home page "Latest guides" now features the guides already earning
+  impressions (proposal-software, international-proposals,
+  fixed-vs-hourly-pricing) instead of three same-date guides picked by
+  array order.
+- Footer Resources group adds the fixed-vs-hourly-pricing guide, moving it
+  from two clicks to one click from every page.
+- `/features` headline now carries its topic ("The features that protect
+  your scope") instead of a slogan with no keyword; title and description
+  unchanged.
+- Audited the five showing pages: titles (42–59 chars), descriptions and
+  H1s are already clean, so no metadata rewrites were made.
+
 ## [0.4.8] — 2026-12-27
 
 ### Changed (Google Search Console data, 19–25 Dec)

@@ -15,7 +15,7 @@ import {
 } from "@/components/icons";
 import { SAMPLE_PROPOSAL } from "@/lib/sample";
 import { hreflangCluster } from "@/lib/international";
-import { GUIDES } from "@/lib/guides";
+import { GUIDES, type Guide } from "@/lib/guides";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
@@ -52,6 +52,19 @@ const FAQS = [
     a: "No. We do not claim close rates, customer numbers or reviews. ScopePilot gives you a clearer document and a written change process. Results depend on your work and your client.",
   },
 ];
+
+/**
+ * Guides featured on the home page. Picked from Search Console's Pages tab
+ * (27 Dec 2026): these already earn impressions, so they get the strongest
+ * internal links while Google is still deciding on the other guides.
+ */
+const FEATURED_GUIDES: Guide[] = [
+  "proposal-software-guide",
+  "international-proposals",
+  "fixed-vs-hourly-pricing",
+]
+  .map((slug) => GUIDES.find((g) => g.slug === slug))
+  .filter((g): g is Guide => Boolean(g));
 
 export default function HomePage() {
   return (
@@ -624,13 +637,10 @@ export default function HomePage() {
         <SectionHead
           eyebrow="Guides"
           title="Latest guides, straight from the workshop"
-          lead="Written and reviewed by the people who build the product. The three most recently updated guides:"
+          lead="Written and reviewed by the people who build the product. Start with the guides readers are finding first:"
         />
         <ul className="reveal mt-8 grid gap-4 md:grid-cols-3">
-          {[...GUIDES]
-            .sort((a, b) => b.updated.localeCompare(a.updated))
-            .slice(0, 3)
-            .map((g) => (
+          {FEATURED_GUIDES.map((g) => (
               <li key={g.slug} className="card p-6">
                 <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-text-faint">
                   <span>{g.category}</span>
