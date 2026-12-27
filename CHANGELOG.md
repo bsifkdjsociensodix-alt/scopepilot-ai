@@ -2,6 +2,15 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.12] — 2026-12-27
+
+### Changed
+
+- Banner ads moved from below the header to the very bottom of marketing
+  pages (below all content, just above the footer), and now run as a strip
+  of five 320x50 banners at once. Still banner-only: no popunder scripts,
+  no native unit, and the workspace (`/app`) stays ad-free.
+
 ## [0.4.11] — 2026-12-27
 
 ### Added
