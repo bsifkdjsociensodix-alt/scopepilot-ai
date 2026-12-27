@@ -73,29 +73,6 @@ export default function HomePage() {
         data={[
           {
             "@context": "https://schema.org",
-            "@type": "Organization",
-            name: SITE.name,
-            url: SITE.url,
-            email: SITE.email,
-            foundingDate: SITE.founded,
-            description: SITE.description,
-            logo: {
-              "@type": "ImageObject",
-              url: `${SITE.url}/icon.svg`,
-              width: 64,
-              height: 64,
-            },
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: SITE.name,
-            url: SITE.url,
-            description: SITE.description,
-            inLanguage: "en",
-          },
-          {
-            "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             name: SITE.name,
             applicationCategory: "BusinessApplication",
