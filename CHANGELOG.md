@@ -2,6 +2,25 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.10] — 2026-12-27
+
+### Changed (Google Search Console Queries tab, 19–25 Dec)
+
+- Queries tab read: the only disclosed query is "norwegian equipment for
+  freelancers" with 2 impressions and 0 clicks, matching the `/no` locale
+  page's 2 impressions. That query is about equipment, not proposals —
+  Google matched the page loosely on "Norway + freelancers". All other
+  queries are below Google's reporting threshold at this volume and stay
+  hidden. No off-topic content was created for that query.
+- Audit of the showing `/no` page found the English locale title template
+  was the one ungrammatical outlier among all 13 language templates:
+  "Proposal software for Norway freelancers". Changed to the natural
+  phrasing used by every other language — "Proposal software for
+  freelancers in Norway" — and the FAQ heading to match ("Questions from
+  freelancers in Norway"). Applies to all English-locale country pages;
+  registry titles derive from the same template, so they stay in sync.
+  All resulting titles are 75 characters or fewer including the brand.
+
 ## [0.4.9] — 2026-12-27
 
 ### Changed (Google Search Console Pages tab, 19–25 Dec)
