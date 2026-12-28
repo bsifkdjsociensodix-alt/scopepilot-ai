@@ -1,4 +1,5 @@
 import { AdBanner } from "@/components/ad-banner";
+import { AdsterraReferral } from "@/components/adsterra-referral";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -17,6 +18,13 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
         ))}
       </section>
       <SiteFooter />
+      {/* Referral banner at the very bottom of the page, below the footer. */}
+      <section
+        aria-label="Adsterra referral"
+        className="flex w-full justify-center border-t border-line bg-surface-sunken px-6 py-8"
+      >
+        <AdsterraReferral />
+      </section>
     </>
   );
 }

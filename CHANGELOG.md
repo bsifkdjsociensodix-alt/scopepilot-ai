@@ -2,6 +2,17 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.17] — 2026-12-27
+
+### Added
+
+- Adsterra publisher referral banner (300x250, hotlinked creative with the
+  owner's referral link) placed at the very bottom of marketing pages,
+  below the footer (the five regular banners remain in the strip above
+  the footer). Link carries `rel="sponsored nofollow noopener"`.
+  Referral earnings depend on publishers who click through and join —
+  they grow with traffic, like the banner impressions.
+
 ## [0.4.16] — 2026-12-27
 
 ### Changed (Google site name showed "Vercel" instead of the brand)
