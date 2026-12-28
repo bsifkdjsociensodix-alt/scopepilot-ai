@@ -8,6 +8,7 @@ import { IconArrow, IconCheck, IconPen } from "@/components/icons";
 import {
   briefFromTemplate,
   createProposal,
+  defaultLineItems,
   emptyBrief,
 } from "@/lib/generator";
 import { calculateTotals, CURRENCIES, formatMoney, impliedRate } from "@/lib/pricing";
@@ -17,6 +18,8 @@ import type { Brief, CurrencyCode, PricingMode } from "@/lib/types";
 
 const STEPS = ["Template", "Brief", "Scope", "Pricing", "Review"] as const;
 
+const DRAFT_KEY = "sp-builder-draft";
+
 export default function NewProposalPage() {
   const router = useRouter();
   const [step, setStep] = useState(0);
@@ -24,6 +27,12 @@ export default function NewProposalPage() {
   const [brief, setBrief] = useState<Brief>(emptyBrief());
   const [error, setError] = useState("");
   const [creating, setCreating] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [hydrated, setHydrated] = useState(false);
+
+  function clearFieldError(key: string) {
+    setFieldErrors((prev) => (prev[key] ? { ...prev, [key]: "" } : prev));
+  }
 
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get("template");
@@ -31,8 +40,40 @@ export default function NewProposalPage() {
       setTemplateId(slug);
       setBrief((b) => ({ ...b, ...briefFromTemplate(slug) }));
       setStep(1);
+    } else {
+      // Restore the autosaved draft so a refresh or accidental navigation
+      // never loses in-progress work.
+      try {
+        const raw = window.localStorage.getItem(DRAFT_KEY);
+        if (raw) {
+          const draft = JSON.parse(raw) as {
+            brief?: Partial<Brief>;
+            templateId?: string;
+            step?: number;
+          };
+          if (draft.brief) setBrief({ ...emptyBrief(), ...draft.brief });
+          if (draft.templateId && getTemplate(draft.templateId))
+            setTemplateId(draft.templateId);
+          if (typeof draft.step === "number")
+            setStep(Math.min(STEPS.length - 1, Math.max(0, draft.step)));
+        }
+      } catch {
+        // Corrupt draft: start fresh rather than crash the builder.
+      }
     }
+    setHydrated(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Autosave every change (only after the initial restore has run).
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ brief, templateId, step }));
+    } catch {
+      // Storage full or unavailable: the builder still works in-memory.
+    }
+  }, [brief, templateId, step, hydrated]);
 
   const template = getTemplate(templateId)!;
 
@@ -41,8 +82,38 @@ export default function NewProposalPage() {
   }
 
   function chooseTemplate(slug: string) {
+    const prev = getTemplate(templateId);
+    const fresh = briefFromTemplate(slug);
     setTemplateId(slug);
-    setBrief((b) => ({ ...b, ...briefFromTemplate(slug) }));
+    setBrief((b) => {
+      // Only replace fields that are empty or still hold the previous
+      // template's defaults — never overwrite what the user typed.
+      const sameList = (cur: string[], old: string[] | undefined) =>
+        !old ||
+        cur.length === 0 ||
+        (cur.length === old.length && cur.every((v, i) => v === old[i]));
+      return {
+        ...b,
+        // fresh.* come from a Partial; fall back to the current value when a
+        // template omits a field so Brief stays fully typed.
+        projectTitle:
+          !b.projectTitle.trim() || b.projectTitle === prev?.projectTitleExample
+            ? fresh.projectTitle ?? b.projectTitle
+            : b.projectTitle,
+        industry:
+          !b.industry.trim() || b.industry === prev?.industry ? fresh.industry ?? b.industry : b.industry,
+        services: sameList(b.services, prev?.services) ? fresh.services ?? b.services : b.services,
+        deliverables: sameList(b.deliverables, prev?.deliverables)
+          ? fresh.deliverables ?? b.deliverables
+          : b.deliverables,
+        exclusions: sameList(b.exclusions, prev?.exclusions) ? fresh.exclusions ?? b.exclusions : b.exclusions,
+        budget: b.budget === prev?.defaultPrice ? fresh.budget ?? b.budget : b.budget,
+        estimatedHours: b.estimatedHours === prev?.estimatedHours ? fresh.estimatedHours ?? b.estimatedHours : b.estimatedHours,
+        timelineWeeks: b.timelineWeeks === prev?.timelineWeeks ? fresh.timelineWeeks ?? b.timelineWeeks : b.timelineWeeks,
+        revisionRounds: b.revisionRounds === prev?.revisionRounds ? fresh.revisionRounds ?? b.revisionRounds : b.revisionRounds,
+        pricingMode: fresh.pricingMode ?? b.pricingMode,
+      };
+    });
   }
 
   function loadExample() {
@@ -64,13 +135,13 @@ export default function NewProposalPage() {
     () =>
       calculateTotals({
         mode: brief.pricingMode,
-        lineItems: [],
+        lineItems: defaultLineItems(brief, templateId),
         discountPercent: brief.discountPercent,
         taxPercent: brief.taxPercent,
         hourlyRate: brief.hourlyRate,
         estimatedHours: brief.estimatedHours,
       }),
-    [brief],
+    [brief, templateId],
   );
 
   const basePrice =
@@ -83,23 +154,46 @@ export default function NewProposalPage() {
   );
 
   function validateStep(index: number): string {
+    const errs: Record<string, string> = {};
     if (index === 1) {
       if (!brief.clientName.trim() && !brief.clientCompany.trim())
-        return "Add a client name or company so the proposal has a recipient.";
-      if (!brief.projectTitle.trim()) return "Add a project title. It appears on the cover.";
+        errs.client = "Add a client name or company so the proposal has a recipient.";
+      if (!brief.projectTitle.trim())
+        errs.projectTitle = "Add a project title. It appears on the cover.";
+      if (brief.clientEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(brief.clientEmail.trim()))
+        errs.clientEmail = "That email doesn't look complete — check for a typo.";
     }
     if (index === 2) {
       if (brief.deliverables.length === 0)
-        return "Add at least one deliverable. This list is the heart of the scope.";
-      if (brief.services.length === 0) return "Add at least one service area.";
+        errs.deliverables = "Add at least one deliverable. This list is the heart of the scope.";
+      if (brief.services.length === 0) errs.services = "Add at least one service area.";
     }
     if (index === 3) {
-      if (basePrice <= 0) return "Set a price above zero.";
-      if (brief.estimatedHours <= 0) return "Set an hour estimate above zero.";
+      if (brief.pricingMode === "hourly") {
+        if (!(brief.hourlyRate > 0)) errs.hourlyRate = "Set an hourly rate above zero.";
+      } else if (!(brief.budget > 0)) {
+        errs.budget = "Set a project price above zero.";
+      }
+      if (!(brief.estimatedHours > 0)) errs.estimatedHours = "Set an hour estimate above zero.";
       if (brief.discountPercent < 0 || brief.discountPercent > 100)
-        return "Discount must be between 0 and 100.";
+        errs.discount = "Discount must be between 0 and 100.";
+      if (brief.taxPercent < 0 || brief.taxPercent > 100)
+        errs.tax = "Tax must be between 0 and 100.";
     }
-    return "";
+    setFieldErrors((prev) => ({ ...prev, ...errs }));
+    return (
+      errs.client ||
+      errs.projectTitle ||
+      errs.clientEmail ||
+      errs.deliverables ||
+      errs.services ||
+      errs.budget ||
+      errs.hourlyRate ||
+      errs.estimatedHours ||
+      errs.discount ||
+      errs.tax ||
+      ""
+    );
   }
 
   function next() {
@@ -120,6 +214,11 @@ export default function NewProposalPage() {
       return;
     }
     setCreating(true);
+    try {
+      window.localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // Non-fatal: a stale draft is overwritten on the next visit anyway.
+    }
     const proposal = createProposal({ ...brief }, templateId);
     saveProposal(proposal);
     router.push(`/app/proposals/${proposal.id}`);
@@ -213,23 +312,26 @@ export default function NewProposalPage() {
                   <TextField
                     label="Client contact"
                     value={brief.clientName}
-                    onChange={(v) => patch({ clientName: v })}
-                    placeholder="Mara Ellison"
+                    onChange={(v) => { patch({ clientName: v }); clearFieldError("client"); }}
+                    placeholder="e.g. Mara Ellison"
                     required
+                    error={fieldErrors.client}
                   />
                   <TextField
                     label="Company"
                     value={brief.clientCompany}
-                    onChange={(v) => patch({ clientCompany: v })}
-                    placeholder="Northwind Studio"
+                    onChange={(v) => { patch({ clientCompany: v }); clearFieldError("client"); }}
+                    placeholder="e.g. Northwind Studio"
+                    error={fieldErrors.client}
                   />
                   <TextField
                     label="Email"
                     type="email"
                     value={brief.clientEmail}
-                    onChange={(v) => patch({ clientEmail: v })}
-                    placeholder="mara@northwind.example"
+                    onChange={(v) => { patch({ clientEmail: v }); clearFieldError("clientEmail"); }}
+                    placeholder="e.g. mara@northwind.example"
                     autoComplete="off"
+                    error={fieldErrors.clientEmail}
                   />
                   <TextField
                     label="Industry"
@@ -244,9 +346,10 @@ export default function NewProposalPage() {
                 <TextField
                   label="Project title"
                   value={brief.projectTitle}
-                  onChange={(v) => patch({ projectTitle: v })}
-                  placeholder={template.projectTitleExample}
+                  onChange={(v) => { patch({ projectTitle: v }); clearFieldError("projectTitle"); }}
+                  placeholder={`e.g. ${template.projectTitleExample}`}
                   required
+                  error={fieldErrors.projectTitle}
                 />
                 <TextArea
                   label="What the client asked for"
@@ -266,6 +369,7 @@ export default function NewProposalPage() {
                   <TextField
                     label="Timeline (weeks)"
                     type="number"
+                    inputMode="decimal"
                     min={1}
                     max={104}
                     value={brief.timelineWeeks}
@@ -285,16 +389,18 @@ export default function NewProposalPage() {
                 <ListEditor
                   label="Services"
                   items={brief.services}
-                  onChange={(services) => patch({ services })}
+                  onChange={(services) => { patch({ services }); clearFieldError("services"); }}
                   placeholder="Add a service area"
                   emptyNote="No services added. The scope section will be thin."
+                  error={fieldErrors.services}
                 />
                 <ListEditor
                   label="Deliverables"
                   items={brief.deliverables}
-                  onChange={(deliverables) => patch({ deliverables })}
+                  onChange={(deliverables) => { patch({ deliverables }); clearFieldError("deliverables"); }}
                   placeholder="Add a deliverable"
                   emptyNote="No deliverables added. Add at least one."
+                  error={fieldErrors.deliverables}
                 />
                 <ListEditor
                   label="Exclusions"
@@ -359,45 +465,55 @@ export default function NewProposalPage() {
                     <TextField
                       label="Hourly rate"
                       type="number"
+                      inputMode="decimal"
                       min={0}
                       value={brief.hourlyRate}
-                      onChange={(v) => patch({ hourlyRate: Number(v) || 0 })}
+                      onChange={(v) => { patch({ hourlyRate: Number(v) || 0 }); clearFieldError("hourlyRate"); }}
                       hint="The rate you charge before discount."
+                      error={fieldErrors.hourlyRate}
                     />
                   ) : (
                     <TextField
                       label="Project price"
                       type="number"
+                      inputMode="decimal"
                       min={0}
                       value={brief.budget}
-                      onChange={(v) => patch({ budget: Number(v) || 0 })}
+                      onChange={(v) => { patch({ budget: Number(v) || 0 }); clearFieldError("budget"); }}
                       hint="Total before discount and tax."
+                      error={fieldErrors.budget}
                     />
                   )}
                   <TextField
                     label="Estimated hours"
                     type="number"
+                    inputMode="decimal"
                     min={1}
                     value={brief.estimatedHours}
-                    onChange={(v) => patch({ estimatedHours: Number(v) || 0 })}
+                    onChange={(v) => { patch({ estimatedHours: Number(v) || 0 }); clearFieldError("estimatedHours"); }}
                     hint="Used to check the effective hourly rate."
+                    error={fieldErrors.estimatedHours}
                   />
                   <TextField
                     label="Discount (%)"
                     type="number"
+                    inputMode="decimal"
                     min={0}
                     max={100}
                     value={brief.discountPercent}
-                    onChange={(v) => patch({ discountPercent: Number(v) || 0 })}
+                    onChange={(v) => { patch({ discountPercent: Number(v) || 0 }); clearFieldError("discount"); }}
+                    error={fieldErrors.discount}
                   />
                   <TextField
                     label="Estimated tax (%)"
                     type="number"
+                    inputMode="decimal"
                     min={0}
                     max={100}
                     value={brief.taxPercent}
-                    onChange={(v) => patch({ taxPercent: Number(v) || 0 })}
+                    onChange={(v) => { patch({ taxPercent: Number(v) || 0 }); clearFieldError("tax"); }}
                     hint="You set this. ScopePilot does not supply tax rates or tax advice."
+                    error={fieldErrors.tax}
                   />
                 </div>
               </FormSection>
@@ -410,6 +526,7 @@ export default function NewProposalPage() {
                   <TextField
                     label="Included rounds"
                     type="number"
+                    inputMode="decimal"
                     min={0}
                     max={10}
                     value={brief.revisionRounds}
@@ -418,6 +535,7 @@ export default function NewProposalPage() {
                   <TextField
                     label="Extra round price"
                     type="number"
+                    inputMode="decimal"
                     min={0}
                     value={brief.extraRoundPrice}
                     onChange={(v) => patch({ extraRoundPrice: Number(v) || 0 })}
@@ -425,6 +543,7 @@ export default function NewProposalPage() {
                   <TextField
                     label="Support days"
                     type="number"
+                    inputMode="decimal"
                     min={0}
                     max={365}
                     value={brief.supportDays}
