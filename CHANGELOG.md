@@ -2,6 +2,17 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.21] — 2026-12-27
+
+### Changed
+
+- Adsterra referral banner is no longer fixed at the top of the page. It
+  now appears as a dismissible overlay popup **12 seconds after a
+  marketing page opens** (once per browser session), with a visible close
+  button, Escape/backdrop dismissal and an "Advertisement" label. The
+  five regular banners stay in their bottom strip; the workspace is
+  unchanged.
+
 ## [0.4.20] — 2026-12-27
 
 ### Changed
