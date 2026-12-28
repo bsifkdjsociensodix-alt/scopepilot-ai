@@ -24,16 +24,55 @@ export function AiTool({ task }: { task: AiTask }) {
   const [service, setService] = useState("");
   const [outcome, setOutcome] = useState("");
   const [validation, setValidation] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{
+    client?: string;
+    title?: string;
+    service?: string;
+    deliverables?: string;
+    timeline?: string;
+    days?: string;
+  }>({});
+  const [draftText, setDraftText] = useState("");
+
+  function clearError(key: "client" | "title" | "service" | "deliverables" | "timeline" | "days") {
+    setFieldErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setValidation("");
     setError("");
 
+    // Inline field errors first; the top alert stays as a one-line summary.
+    const errs: typeof fieldErrors = {};
+    if ((task === "client-email" || task === "follow-up") && !clientName.trim())
+      errs.client = "Add the client name.";
+    if (task !== "service-description" && !projectTitle.trim())
+      errs.title = "Add the project title.";
+    if (task === "scope" && deliverables.length === 0)
+      errs.deliverables = "Add at least one deliverable.";
+    if (task === "timeline") {
+      const w = Number(timelineWeeks);
+      if (!timelineWeeks.trim() || !Number.isFinite(w) || w < 1 || w > 104)
+        errs.timeline = "Enter a timeline between 1 and 104 weeks.";
+    }
+    if (task === "follow-up") {
+      const d = Number(daysSince);
+      if (!daysSince.trim() || !Number.isFinite(d) || d < 1 || d > 120)
+        errs.days = "Enter the days since you sent it (1 to 120).";
+    }
+    if (task === "service-description" && !service.trim())
+      errs.service = "Add the service name.";
+    setFieldErrors(errs);
+    const firstError =
+      errs.client || errs.title || errs.service || errs.deliverables || errs.timeline || errs.days;
+    if (firstError) {
+      setValidation(firstError);
+      return;
+    }
+
     let input: Record<string, unknown> = {};
     if (task === "client-email" || task === "follow-up") {
-      if (!clientName.trim()) return setValidation("Add the client name.");
-      if (!projectTitle.trim()) return setValidation("Add the project title.");
       input = {
         clientName,
         projectTitle,
@@ -42,16 +81,12 @@ export function AiTool({ task }: { task: AiTask }) {
       };
     }
     if (task === "scope") {
-      if (!projectTitle.trim()) return setValidation("Add the project title.");
-      if (deliverables.length === 0) return setValidation("Add at least one deliverable.");
       input = { projectTitle, deliverables };
     }
     if (task === "timeline") {
-      if (!projectTitle.trim()) return setValidation("Add the project title.");
       input = { projectTitle, timelineWeeks: Number(timelineWeeks) || 6, deliverables };
     }
     if (task === "service-description") {
-      if (!service.trim()) return setValidation("Add the service name.");
       input = { service, outcome };
     }
 
@@ -73,6 +108,7 @@ export function AiTool({ task }: { task: AiTask }) {
         throw new Error(json.error || "The writer did not return a result.");
       }
       setResult(json.output);
+      setDraftText(json.output.kind === "text" ? json.output.body.join("\n\n") : "");
       setMode(json.mode ?? "demo");
     } catch (err) {
       setError(err instanceof Error ? err.message : "The request failed.");
@@ -90,28 +126,30 @@ export function AiTool({ task }: { task: AiTask }) {
               <TextField
                 label="Service name"
                 value={service}
-                onChange={setService}
-                placeholder="Website design for service businesses"
+                onChange={(v) => { setService(v); clearError("service"); }}
+                placeholder="e.g. Website design for service businesses"
                 required
+                error={fieldErrors.service}
               />
               <TextField
                 label="Outcome for the client"
                 value={outcome}
                 onChange={setOutcome}
-                placeholder="more enquiries from the right customers"
+                placeholder="e.g. More enquiries from the right customers"
               />
             </>
           ) : (
             <>
               {(task === "client-email" || task === "follow-up") && (
-                <TextField label="Client name" value={clientName} onChange={setClientName} placeholder="Mara" required />
+                <TextField label="Client name" value={clientName} onChange={(v) => { setClientName(v); clearError("client"); }} placeholder="e.g. Mara" required error={fieldErrors.client} />
               )}
               <TextField
                 label="Project title"
                 value={projectTitle}
-                onChange={setProjectTitle}
-                placeholder="Marketing website redesign"
+                onChange={(v) => { setProjectTitle(v); clearError("title"); }}
+                placeholder="e.g. Marketing website redesign"
                 required
+                error={fieldErrors.title}
               />
             </>
           )}
@@ -120,7 +158,8 @@ export function AiTool({ task }: { task: AiTask }) {
             <ListEditor
               label="Deliverables"
               items={deliverables}
-              onChange={setDeliverables}
+              error={fieldErrors.deliverables}
+              onChange={(items) => { setDeliverables(items); clearError("deliverables"); }}
               placeholder="Add a deliverable"
               hint="Each item becomes a line in the output."
             />
@@ -133,7 +172,8 @@ export function AiTool({ task }: { task: AiTask }) {
               min={1}
               max={104}
               value={timelineWeeks}
-              onChange={setTimelineWeeks}
+              onChange={(v) => { setTimelineWeeks(v); clearError("timeline"); }}
+              error={fieldErrors.timeline}
             />
           ) : null}
 
@@ -157,7 +197,8 @@ export function AiTool({ task }: { task: AiTask }) {
               min={1}
               max={120}
               value={daysSince}
-              onChange={setDaysSince}
+              onChange={(v) => { setDaysSince(v); clearError("days"); }}
+              error={fieldErrors.days}
             />
           ) : null}
 
@@ -219,11 +260,16 @@ export function AiTool({ task }: { task: AiTask }) {
         {result && result.kind === "text" ? (
           <div className="mt-3">
             <h3 className="text-[13px] font-semibold">{result.title}</h3>
-            <div className="mt-2 space-y-2 whitespace-pre-wrap text-[13px] leading-6 text-text-muted">
-              {result.body.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
+            <label className="mt-3 block text-[11px] font-medium uppercase tracking-[0.12em] text-text-faint" htmlFor="ai-result-edit">
+              Generated text — editable before you copy
+            </label>
+            <textarea
+              id="ai-result-edit"
+              value={draftText}
+              onChange={(e) => setDraftText(e.target.value)}
+              rows={8}
+              className="input mt-1.5 resize-y text-[13px] leading-6"
+            />
             {result.bullets?.length ? (
               <ul className="mt-3 list-disc space-y-1 pl-5 text-[13px] leading-6 text-text-muted">
                 {result.bullets.map((b, i) => (
@@ -236,7 +282,7 @@ export function AiTool({ task }: { task: AiTask }) {
               className="btn btn-ghost mt-4 !min-h-9 !py-1.5 text-[12px]"
               onClick={() =>
                 navigator.clipboard?.writeText(
-                  `${result.title}\n\n${result.body.join("\n\n")}\n\n${(result.bullets ?? []).join("\n")}`,
+                  `${result.title}\n\n${draftText}\n\n${(result.bullets ?? []).join("\n")}`,
                 )
               }
             >
@@ -246,6 +292,7 @@ export function AiTool({ task }: { task: AiTask }) {
         ) : null}
 
         {result && result.kind === "timeline" ? (
+          <>
           <ol className="mt-4 space-y-3">
             {result.steps.map((s, i) => (
               <li key={i} className="flex gap-3">
@@ -261,6 +308,20 @@ export function AiTool({ task }: { task: AiTask }) {
               </li>
             ))}
           </ol>
+          <button
+            type="button"
+            className="btn btn-ghost mt-4 !min-h-9 !py-1.5 text-[12px]"
+            onClick={() =>
+              navigator.clipboard?.writeText(
+                result.steps
+                  .map((step, i) => `${i + 1}. ${step.name} (${step.duration}) — ${step.detail}`)
+                  .join("\n"),
+              )
+            }
+          >
+            Copy timeline
+          </button>
+          </>
         ) : null}
       </div>
     </div>

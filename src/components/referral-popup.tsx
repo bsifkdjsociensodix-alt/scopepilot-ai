@@ -54,7 +54,7 @@ export function ReferralPopup() {
       aria-label="Advertisement"
       onClick={() => setOpen(false)}
     >
-      <div className="relative" onClick={(e) => e.stopPropagation()}>
+      <div className="relative w-full max-w-[340px]" onClick={(e) => e.stopPropagation()}>
         <button
           type="button"
           onClick={() => setOpen(false)}

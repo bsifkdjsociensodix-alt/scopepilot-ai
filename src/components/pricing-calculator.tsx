@@ -2,8 +2,24 @@
 
 import { useMemo, useState } from "react";
 import { TextField, SelectField } from "./form";
-import { calculateTotals, CURRENCIES, formatMoney, impliedRate, suggestMilestones } from "@/lib/pricing";
+import { CURRENCIES, formatMoney, impliedRate, suggestMilestones } from "@/lib/pricing";
 import type { CurrencyCode, PricingMode } from "@/lib/types";
+
+function amountError(
+  raw: string,
+  label: string,
+  opts?: { percent?: boolean; allowZero?: boolean },
+): string | undefined {
+  const trimmed = raw.trim();
+  if (trimmed === "") return `Enter the ${label}.`;
+  const n = Number(trimmed);
+  if (!Number.isFinite(n)) return "Enter a valid number.";
+  if (n < 0) return `The ${label} can't be negative.`;
+  if (opts?.percent && n > 100) return "Enter a percentage between 0 and 100.";
+  if (!opts?.percent && n > 1_000_000_000_000)
+    return "That number looks too large — check for extra zeros.";
+  return undefined;
+}
 
 export function PricingCalculator() {
   const [mode, setMode] = useState<PricingMode>("fixed");
@@ -22,18 +38,12 @@ export function PricingCalculator() {
     tax: Math.min(100, Math.max(0, Number(tax) || 0)),
   };
 
-  const totals = useMemo(
-    () =>
-      calculateTotals({
-        mode,
-        lineItems: [],
-        discountPercent: values.discount,
-        taxPercent: values.tax,
-        hourlyRate: values.rate,
-        estimatedHours: values.hours,
-      }),
-    [mode, values.discount, values.tax, values.rate, values.hours],
-  );
+  // Inline validation: calculations always use safe clamped values above,
+  // but the user sees a specific message instead of a silent correction.
+  const priceError = amountError(price, mode === "hourly" ? "hourly rate" : "project price");
+  const hoursError = amountError(hours, "estimated hours", { allowZero: true });
+  const discountError = amountError(discount, "discount", { percent: true });
+  const taxError = amountError(tax, "tax rate", { percent: true });
 
   // The calculator has no line items, so the base comes from the mode.
   const base = mode === "hourly" ? values.rate * values.hours : values.price;
@@ -89,27 +99,31 @@ export function PricingCalculator() {
             options={CURRENCIES.map((c) => ({ value: c.code, label: `${c.code} — ${c.label}` }))}
           />
           {mode === "hourly" ? (
-            <TextField label="Hourly rate" type="number" min={0} value={rate} onChange={setRate} />
+            <TextField label="Hourly rate" type="number" inputMode="decimal" min={0} value={rate} onChange={setRate} error={priceError} />
           ) : (
-            <TextField label="Project price" type="number" min={0} value={price} onChange={setPrice} />
+            <TextField label="Project price" type="number" inputMode="decimal" min={0} value={price} onChange={setPrice} error={priceError} />
           )}
           <TextField
             label="Estimated hours"
             type="number"
+            inputMode="decimal"
             min={0}
             value={hours}
             onChange={setHours}
             hint="Your honest estimate, not the number the client wants."
+            error={hoursError}
           />
-          <TextField label="Discount (%)" type="number" min={0} max={100} value={discount} onChange={setDiscount} />
+          <TextField label="Discount (%)" type="number" inputMode="decimal" min={0} max={100} value={discount} onChange={setDiscount} error={discountError} />
           <TextField
             label="Estimated tax (%)"
             type="number"
+            inputMode="decimal"
             min={0}
             max={100}
             value={tax}
             onChange={setTax}
             hint="Enter your own rate. This tool does not know your tax rules."
+            error={taxError}
           />
         </div>
       </div>

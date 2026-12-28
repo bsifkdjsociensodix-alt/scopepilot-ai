@@ -88,7 +88,11 @@ export function suggestMilestones(total: number, mode: PricingMode) {
           { name: "Design and build", percent: 35 },
           { name: "Launch and handoff", percent: 25 },
         ];
-  return split.map((s) => ({ ...s, amount: round2((total * s.percent) / 100) }));
+  const amounts = split.map((s) => round2((total * s.percent) / 100));
+  // Absorb rounding drift into the last milestone so parts always sum to total.
+  const drift = round2(total - amounts.reduce((sum, a) => sum + a, 0));
+  if (amounts.length > 0) amounts[amounts.length - 1] = round2(amounts[amounts.length - 1] + drift);
+  return split.map((s, i) => ({ ...s, amount: amounts[i] }));
 }
 
 export function clamp(value: number, min: number, max: number): number {

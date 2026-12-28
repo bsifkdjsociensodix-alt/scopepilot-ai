@@ -2,6 +2,43 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.22] — 2026-12-28
+
+### Fixed
+
+- **Proposal builder totals**: Fixed/Milestone mode preview showed $0
+  because the builder calculated totals over an empty line-item list. The
+  preview now uses the same line items the saved proposal receives, so
+  subtotal, discount, tax and total match the final document.
+- **Builder draft autosave**: the builder draft now autosaves to this
+  browser (as the features and how-it-works pages describe) and is
+  restored after a refresh or accidental navigation; it is cleared once
+  the proposal is created.
+- **Template switching no longer overwrites your work**: choosing a
+  different template only replaces fields that are empty or still hold
+  the previous template's defaults.
+- **Pricing calculator validation**: empty, negative, non-numeric and
+  over-large entries now show a specific message under the field instead
+  of being silently corrected; all numeric fields use decimal keyboards
+  on touch devices. (No icon overlaps the Project Price input in the
+  current build — if one is seen, it comes from an ad creative or a
+  browser extension, not from this page.)
+- **Scope generator**: generated text is now editable before copying,
+  the timeline result gained a Copy button, field errors appear under
+  the field that needs attention, and placeholders are marked as
+  examples (lighter, italic) so they cannot be mistaken for typed text.
+- Placeholder text in every form now renders lighter and italic, so an
+  empty field is always distinguishable from a filled one.
+- Milestone splits in the pricing library absorb rounding drift into the
+  last milestone, so parts always sum exactly to the total.
+- Small-phone layout: the bottom ad strip and the referral popup no
+  longer risk clipping on 320–360px wide screens.
+
+### Added
+
+- Branded root error boundary and loading skeleton, so a failed page
+  load shows a recovery screen instead of a blank page.
+
 ## [0.4.21] — 2026-12-27
 
 ### Changed

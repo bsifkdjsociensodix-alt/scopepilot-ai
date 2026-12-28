@@ -151,6 +151,7 @@ export function SelectField({
 export function ListEditor({
   label,
   hint,
+  error,
   items,
   onChange,
   placeholder,
@@ -159,6 +160,7 @@ export function ListEditor({
 }: {
   label: string;
   hint?: string;
+  error?: string;
   items: string[];
   onChange: (items: string[]) => void;
   placeholder: string;
@@ -221,6 +223,11 @@ export function ListEditor({
         </button>
       </div>
       {hint ? <p className="field-hint">{hint}</p> : null}
+      {error ? (
+        <p role="alert" className="mt-1.5 text-xs text-danger">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }
