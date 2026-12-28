@@ -2,6 +2,16 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.18] — 2026-12-27
+
+### Changed
+
+- Adsterra referral banner moved from below the footer to the top of
+  marketing pages, directly under the header (referral earnings come from
+  clicks, so the banner needs to be visible without scrolling). The five
+  regular banners stay in their strip at the bottom, above the footer.
+  Ads now run at both the top (referral) and the bottom (five banners).
+
 ## [0.4.17] — 2026-12-27
 
 ### Added
