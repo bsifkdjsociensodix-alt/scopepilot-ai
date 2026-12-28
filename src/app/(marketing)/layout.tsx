@@ -7,6 +7,13 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
   return (
     <>
       <SiteHeader />
+      {/* Referral banner just below the top, directly under the header. */}
+      <section
+        aria-label="Adsterra referral"
+        className="flex w-full justify-center border-b border-line bg-surface-sunken px-6 py-6"
+      >
+        <AdsterraReferral />
+      </section>
       <main id="main">{children}</main>
       {/* Bottom banner strip: five banner ads together, below all content. */}
       <section
@@ -18,13 +25,6 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
         ))}
       </section>
       <SiteFooter />
-      {/* Referral banner at the very bottom of the page, below the footer. */}
-      <section
-        aria-label="Adsterra referral"
-        className="flex w-full justify-center border-t border-line bg-surface-sunken px-6 py-8"
-      >
-        <AdsterraReferral />
-      </section>
     </>
   );
 }
