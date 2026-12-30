@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 import Link from "next/link";
 
 export const metadata: Metadata = pageMeta({
-  title: "How ScopePilot works: brief to signed scope",
+  title: "How to write a proposal: brief to signed scope",
   description:
     "Five steps from brief to proposal: pick a template, describe the project, set scope and exclusions, price it, then export a PDF.",
   path: "/how-it-works",
@@ -175,6 +175,12 @@ export default function HowItWorksPage() {
               className="btn border-[#2b3348] bg-transparent text-text-inverse hover:bg-[#1e2622]"
             >
               Price a project
+            </Link>
+            <Link
+              href="/tools/scope-generator"
+              className="btn border-[#2b3348] bg-transparent text-text-inverse hover:bg-[#1e2622]"
+            >
+              Write a scope
             </Link>
           </div>
           <p className="mt-4 text-[11px] text-[#9aa39e]">

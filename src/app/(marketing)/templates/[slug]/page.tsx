@@ -23,7 +23,7 @@ export async function generateMetadata({
   const t = getTemplate(slug);
   if (!t) return { title: "Template not found" };
   return pageMeta({
-    title: `${t.name} template`,
+    title: `Free ${t.name} template`,
     description: `${t.tagline} Free template with ${t.deliverables.length} deliverables, ${t.exclusions.length} exclusions and ${t.revisionRounds} revision rounds.`,
     path: `/templates/${t.slug}`,
     ogTitle: `${t.name} — ${SITE.name}`,

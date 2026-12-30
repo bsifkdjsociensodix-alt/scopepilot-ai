@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Project scope generator",
+  title: "Scope of work generator: counted deliverables, free",
   description:
     "Turn a project title and a list of deliverables into a written scope statement with an out-of-scope clause. Runs in demo mode by default and labels its output.",
   path: "/tools/scope-generator",
@@ -19,7 +19,7 @@ export default function ScopeGeneratorPage() {
           {
             "@context": "https://schema.org",
             "@type": "WebApplication",
-            name: "Project scope generator",
+            name: "Scope of work generator",
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
             description:
@@ -32,6 +32,36 @@ export default function ScopeGeneratorPage() {
             { name: "Free tools", path: "/tools" },
             { name: "Scope generator", path: "/tools/scope-generator" },
           ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "What does the scope generator produce?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "A written scope statement built from your project title and your deliverables list, including an out-of-scope clause. The text is editable before you copy it into a proposal.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "Is the scope generator free?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Yes. It runs in demo mode and labels its output. Nothing you type is stored on a server.",
+                },
+              },
+              {
+                "@type": "Question",
+                name: "How is a counted scope different from a paragraph?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "A list defines work line by line, so both sides can see what is included and what counts as extra. A paragraph describes intent and leaves room for interpretation, which is the usual source of scope creep.",
+                },
+              },
+            ],
+          },
         ]}
       />
       <div className="border-b border-line bg-surface-sunken">
@@ -68,6 +98,28 @@ export default function ScopeGeneratorPage() {
             </p>
           </div>
           <AdSlot />
+        </div>
+      </section>
+      <section className="shell py-10">
+        <div className="doc-prose max-w-prose">
+          <h2>Scope generator questions</h2>
+          <h3>What does the scope generator produce?</h3>
+          <p>
+            A written scope statement built from your project title and your deliverables list,
+            including an out-of-scope clause. The text is editable before you copy it into a
+            proposal.
+          </p>
+          <h3>Is the scope generator free?</h3>
+          <p>
+            Yes. It runs in demo mode and labels its output. Nothing you type is stored on a
+            server.
+          </p>
+          <h3>How is a counted scope different from a paragraph?</h3>
+          <p>
+            A list defines work line by line, so both sides can see what is included and what
+            counts as extra. A paragraph describes intent and leaves room for interpretation,
+            which is the usual source of scope creep.
+          </p>
         </div>
       </section>
     </>
