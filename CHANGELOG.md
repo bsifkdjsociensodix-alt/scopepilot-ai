@@ -2,6 +2,21 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.24] — 2026-12-30
+
+### Changed
+
+- Consolidated the three sitemaps (`sitemap.xml`, `sitemap1.xml`,
+  `sitemap2.xml`) back into a **single `/sitemap.xml`** containing every
+  indexable page (94 URLs: core pages, templates, guides, tools,
+  audiences, use cases, country guides and country locales), per owner
+  request. The chunking logic was removed from `src/lib/sitemaps.ts`,
+  the `sitemap1.xml` / `sitemap2.xml` routes were deleted, `robots.txt`
+  advertises only `/sitemap.xml`, and the partition test now asserts
+  the single-file behaviour. In Google Search Console, remove the two
+  old sitemap entries and resubmit `sitemap.xml` so the four stale
+  404s do not linger as errors.
+
 ## [0.4.23] — 2026-12-30
 
 ### Changed
