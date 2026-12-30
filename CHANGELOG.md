@@ -2,6 +2,27 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.23] — 2026-12-30
+
+### Changed
+
+- Data-driven SEO improvements from the first 28 days of Search Console
+  data (39 impressions, positions settling in the 3–10 range on several
+  pages):
+  - `/tools/scope-generator` (13 impressions at position ~10) gets a
+    clearer title ("Scope of work generator: counted deliverables,
+    free"), a corrected registry description that matches the actual
+    tool, a visible FAQ section and FAQPage structured data.
+  - `/how-it-works` title now leads with the search intent it targets
+    ("How to write a proposal: brief to signed scope") instead of the
+    brand name; a "Write a scope" link to the scope generator was added
+    to its closing call-to-action.
+  - `/features` title spells out the benefit ("Proposal software
+    features: scope, pricing, milestones").
+  - All eight template pages lead their title with "Free" ("Free
+    Website Design Proposal template", etc.) to improve click-through;
+    the registry entries were updated in step.
+
 ## [0.4.22] — 2026-12-28
 
 ### Fixed
