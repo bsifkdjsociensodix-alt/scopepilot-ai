@@ -2,6 +2,26 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.25] — 2026-12-31
+
+### Changed
+
+- Second data-driven SEO pass from the first 28 days of Search Console
+  data (pages at positions 3–10 with impressions but no clicks):
+  - New guide `/resources/scope-of-work-examples` — three worked,
+    counted scopes (bakery website, logo package, monthly video batch)
+    with deliverables, exclusions and a plain-words out-of-scope
+    clause. It supports the scope generator tool (13 impressions at
+    position ~10) topically and links back to it; the tool page now
+    links to the guide in return.
+  - Every guide page's "Try the free tools" row gains the scope
+    generator card (it was missing), so all guides link to the tool.
+  - `/tools/service-description` (9 impressions at position ~5) gets a
+    benefit-led title ("Service description writer: inclusions,
+    exclusions, revisions"), a visible FAQ section and FAQPage
+    structured data, plus a link to the proposal checklist guide.
+  - The sitemap grows automatically from 94 to 95 URLs via the registry.
+
 ## [0.4.24] — 2026-12-30
 
 ### Changed

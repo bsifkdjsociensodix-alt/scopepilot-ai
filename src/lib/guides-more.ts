@@ -891,4 +891,116 @@ export const MORE_GUIDES: Guide[] = [
     ],
     related: ["freelance-pricing", "fixed-vs-hourly-pricing", "proposal-checklist"],
   },
+  {
+    slug: "scope-of-work-examples",
+    title: "Scope of work examples: three counted scopes you can copy",
+    seoTitle: "Scope of work examples: 3 worked samples to copy",
+    description:
+      "Three worked scope-of-work examples for freelancers — website, branding and video editing — with counted deliverables, exclusions and the out-of-scope clause written out.",
+    category: "Scope writing",
+    readingTime: "7 min",
+    updated: "2026-12-31",
+    author: "ScopePilot editorial",
+    intro:
+      "A scope of work is easier to judge from an example than from advice. Below are three counted scopes — a small website, a logo package and a monthly video batch — written the way a client can check them line by line. Copy the structure, replace every item with your own work, and keep the exclusions: they are the part that protects you.",
+    blocks: [
+      { type: "h2", text: "What every counted scope contains" },
+      {
+        type: "p",
+        text: "A scope statement that holds up in a disagreement has six parts. It names the project in one line. It lists what is included as items you can count. It lists what is excluded in the same plain language. It states the revision rounds and what an extra round costs. It names what the client must supply and by when. And it says what happens when the client asks for something new. Miss any part and the client fills the gap with assumptions.",
+      },
+      {
+        type: "list",
+        items: [
+          "A one-line title: the project, the client, the outcome.",
+          "Deliverables as counted nouns: pages, logos, cuts, rounds, files.",
+          "Exclusions written before the client asks for them.",
+          "Revision rounds included, and the price of one more.",
+          "Client-supplied inputs: assets, logins, approvals, deadlines.",
+          "A change-request path for anything outside the list.",
+        ],
+      },
+      { type: "h2", text: "Three worked examples" },
+      { type: "h3", text: "Example 1 — Website for a local bakery" },
+      {
+        type: "p",
+        text: "“Website with online ordering for a two-location bakery. Five pages (home, menu, about, catering, contact), menu page built from your photos and price list, ordering cart connected to your existing payment account, contact form to your inbox, and a one-hour handover call recorded for your team.”",
+      },
+      {
+        type: "list",
+        items: [
+          "Included: 5 designed pages, menu uploaded with photos you supply, ordering cart setup (one payment method), contact form, basic on-page titles, handover call.",
+          "Not included: food photography, writing menu descriptions, delivery-driver staffing, app development, search ads.",
+          "Revisions: two rounds on the design, one round of text corrections after launch.",
+          "You supply before kickoff: logo files, menu prices, photos, payment account access.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Notice what the exclusions do. Photography and copywriting are the two requests that arrive mid-project as “while you are in there”. Naming them here turns that conversation into a priced change instead of a favour.",
+      },
+      { type: "h3", text: "Example 2 — Logo and brand basics for a new studio" },
+      {
+        type: "p",
+        text: "“Identity starter package: one primary logo with monochrome and reversed versions, a one-page brand sheet (colours, fonts, clear space), and web-ready files in PNG and SVG.”",
+      },
+      {
+        type: "list",
+        items: [
+          "Included: two initial directions, one chosen direction developed, one-page brand sheet, final files (AI source, SVG, PNG), two revision rounds on the chosen direction.",
+          "Not included: full brand guidelines document, naming and trademark search, stationery or social templates, website design.",
+          "Directions beyond the two included are charged per additional concept.",
+          "You supply before kickoff: business name confirmed, any existing colours or references you want used or avoided.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The expensive sentence in this scope is “directions beyond the two included are charged per additional concept.” Logo work explodes when “just one more idea” is free. Price the extra concept before the client discovers it is free.",
+      },
+      { type: "h3", text: "Example 3 — Monthly short-form video editing" },
+      {
+        type: "p",
+        text: "“Monthly batch of six short-form edits from footage you shoot: captions burned in, your intro/outro applied, one vertical and one square export per video, delivered every Friday.”",
+      },
+      {
+        type: "list",
+        items: [
+          "Included: 6 edited videos per month, captions, branded intro/outro, 2 exports per video, one consolidated revision round per video.",
+          "Not included: filming, voiceover recording, posting or scheduling, thumbnail design, extra versions beyond the two exports.",
+          "Footage arrives by Wednesday 18:00 for Friday delivery; late footage moves to the next week.",
+          "Unused edits do not roll over; pauses require 7 days notice.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Retainer scopes fail on timing, not talent. The Wednesday cut-off and the no-rollover line are what stop six “quick” edits becoming fifteen.",
+      },
+      { type: "h2", text: "The out-of-scope clause, in plain words" },
+      {
+        type: "quote",
+        text: "“Anything not listed under Included is out of scope. If you would like it added, it is priced as a change request before work starts. The list above is the agreement; new requests do not silently join it.”",
+      },
+      {
+        type: "p",
+        text: "Keep the clause short enough to fit in the scope section and plain enough to point at in a message. Clients accept it when it is in the first document they sign. Clients resist it when it appears for the first time mid-project.",
+      },
+      { type: "h2", text: "Write yours in 10 minutes" },
+      {
+        type: "list",
+        items: [
+          "Write the title line: project, client, outcome.",
+          "List deliverables until every item is a noun you can count. Stop at the number you can defend.",
+          "Write the exclusions list from your last project — start with whatever the client assumed was free.",
+          "Add rounds, your inputs deadline, and the change path.",
+          "Read it aloud. Any item you cannot explain in five seconds is not ready to send.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Start from an example, not a blank page",
+        text: "Turn your list into a written scope statement with the free scope generator, then paste it into a proposal template. The output is editable before you copy it.",
+      },
+    ],
+    related: ["scope-creep", "proposal-checklist"],
+  },
 ];
