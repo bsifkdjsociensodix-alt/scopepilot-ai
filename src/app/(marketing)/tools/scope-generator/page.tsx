@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AiTool } from "@/components/ai-tool";
+import Link from "next/link";
 import { AdSlot, Breadcrumbs, JsonLd, breadcrumbLd } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -94,7 +95,15 @@ export default function ScopeGeneratorPage() {
             </p>
             <p>
               Add an exclusion line for every assumption you made. Third-party costs, client-supplied
-              assets and work outside the named channels are the usual gaps.
+              assets and work outside the named channels are the usual gaps. If you want a starting
+              structure, the{" "}
+              <Link
+                href="/resources/scope-of-work-examples"
+                className="font-medium text-accent-strong underline underline-offset-2 hover:text-text"
+              >
+                three worked scope examples
+              </Link>{" "}
+              show counted scopes for a website, a logo package and a video retainer.
             </p>
           </div>
           <AdSlot />
