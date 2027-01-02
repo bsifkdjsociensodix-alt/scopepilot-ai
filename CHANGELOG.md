@@ -2,6 +2,44 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.26] — 2026-12-31
+
+### Changed
+
+- **Master Prompt 2027 — Phase 1 (audit + technical fixes).** Full
+  technical SEO audit recorded in `docs/SEO-AUDIT-2026-12-31.md`
+  (canonical/domain state, metadata system, robots policy per crawler,
+  sitemap, structured data, i18n architecture, performance/accessibility,
+  and the phased roadmap toward 300–500 quality pages). Headline
+  findings: canonicals are already consistent on the single production
+  host (no `scopepilot.com` references exist in code; the domain is only
+  changed when the owner verifies ownership and sets
+  `NEXT_PUBLIC_SITE_URL`), and Search Console shows zero non-critical
+  issues.
+- **Native country names in localized titles**: non-English locale
+  titles/descriptions used the English country name inside native
+  sentences (e.g. "South Korea 프리랜서…"). They now use the native
+  endonym via `{localCountry}` — 대한민국, 日本, پاکستان, Deutschland,
+  España, Brasil, भारत, Italia, México — 94 placeholder replacements
+  across the 12 non-English language copies. English copy unchanged.
+- **FAQ completion on tool pages**: timeline generator, quote generator
+  and email writer gain benefit-led titles, visible FAQ sections and
+  FAQPage structured data; the scope-creep calculator registry entry now
+  declares the FAQPage schema its page already renders. All eight tools
+  now carry FAQPage where eligible.
+
+### Added
+
+- Guide `/resources/statement-of-work-template` — the nine parts of a
+  usable SOW (parties, objective, counted deliverables, schedule, fees,
+  assumptions, exclusions, acceptance, change process + signatures),
+  a filled website-redesign example, protective clauses and common
+  mistakes. Links to/from the scope-of-work-examples guide and the
+  proposal checklist. Sitemap grows 95 → 96 URLs automatically.
+- `docs/SEO-AUDIT-2026-12-31.md` — audit report and phased expansion
+  roadmap (Korean deepening within the existing `/kr` locale, topical
+  batches, measurement protocol).
+
 ## [0.4.25] — 2026-12-31
 
 ### Changed

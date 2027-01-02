@@ -1003,4 +1003,73 @@ export const MORE_GUIDES: Guide[] = [
     ],
     related: ["scope-creep", "proposal-checklist"],
   },
+
+  {
+    slug: "statement-of-work-template",
+    title: "Statement of work template: the one-page SOW",
+    seoTitle: "Statement of work (SOW) template for freelancers",
+    description:
+      "A practical statement of work template for freelancers: parties, objectives, counted deliverables, schedule, fees, assumptions, acceptance and signatures, with a filled example.",
+    category: "Scope writing",
+    readingTime: "8 min",
+    updated: "2026-12-31",
+    author: "ScopePilot editorial",
+    intro:
+      "A scope statement says what you will do. A statement of work (SOW) says who agreed it, what it costs, when it happens and how everyone knows it is finished. Attached to a proposal or contract, one page of SOW prevents most “that is not what I pictured” conversations. Below is the structure, a filled example, and the clauses that protect both sides.",
+    blocks: [
+      { type: "h2", text: "Scope statement vs statement of work" },
+      {
+        type: "p",
+        text: "They are cousins, not twins. Your scope statement lives inside the proposal: title, deliverables, exclusions, revision rounds. The SOW is the signed record both parties point to later: it repeats the scope and adds parties, fees and schedule, acceptance criteria, assumptions and signatures. Write the scope first; the SOW formalises it. If you only send one document, use the SOW structure with the proposal attached.",
+      },
+      { type: "h2", text: "The nine parts of a usable SOW" },
+      {
+        type: "list",
+        items: [
+          "Parties and date — legal or trading names, contact emails, signing date. Initial every page if it prints.",
+          "Objective — one or two sentences: the outcome the client is buying, in their words.",
+          "Deliverables — counted nouns only: pages, cuts, concepts, rounds, files. No verbs without numbers.",
+          "Schedule — start date, milestone dates, and the review window between each milestone.",
+          "Fees and payment schedule — the total, the split by milestone, and what happens on late payment.",
+          "Assumptions and client responsibilities — assets, access and approvals you need, with deadlines.",
+          "Exclusions — the not-included list, mirroring the proposal word for word.",
+          "Acceptance — how the client approves each deliverable, and the window to object.",
+          "Change process and signatures — out-of-scope work is priced before it starts; both parties sign.",
+        ],
+      },
+      { type: "h3", text: "Filled example (summary): website redesign SOW" },
+      {
+        type: "p",
+        text: "Parties: Northwind Studio (client) and the freelancer named on the invoice. Objective: replace the current marketing site so visitors can book a call in under a minute. Deliverables: 5 redesigned pages, CMS handover, contact form, basic on-page titles. Schedule: kickoff 12 January, design approval by 30 January, launch 13 February. Fees: 40% on signing, 40% at design approval, 20% at launch — replace the percentages and dates with your own terms. Assumptions: the client supplies the copy draft, logo files and photography by kickoff, and gives feedback within 3 business days per round. Exclusions: copywriting, photography, hosting fees. Acceptance: each milestone is approved in writing (email counts) or is deemed accepted after 5 business days without objection.",
+      },
+      { type: "h2", text: "Terms that protect both sides" },
+      {
+        type: "list",
+        items: [
+          "Acceptance window: objections within an agreed number of business days, or the deliverable is accepted. Silence is a decision — write that down.",
+          "Late feedback moves the schedule day-for-day. Say it in the schedule section, not in a later argument.",
+          "Out-of-scope requests are priced as change requests before work starts, never absorbed as favours.",
+          "Intellectual property transfers on final payment, not before. State it plainly.",
+          "A support period defined in days (for example 14 days of defect fixes), kept separate from new work.",
+        ],
+      },
+      { type: "h2", text: "Common SOW mistakes" },
+      {
+        type: "list",
+        items: [
+          "Deliverables written as verbs (“design the website”) instead of counted nouns (“5 page designs”).",
+          "A fee with no payment schedule, or a schedule with no dates.",
+          "No acceptance criteria, so “finished” becomes whatever the loudest opinion says.",
+          "Exclusions missing because “the client knows” — they do not, and memory differs.",
+          "Three unsigned versions floating around by email. One signed copy, stored where both sides can find it.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Write the scope, then formalise it",
+        text: "Draft the counted deliverables with the free scope generator, then build the full proposal around them with a template. The SOW is the last page you both sign, not the first thing you write.",
+      },
+    ],
+    related: ["scope-of-work-examples", "proposal-checklist"],
+  },
 ];

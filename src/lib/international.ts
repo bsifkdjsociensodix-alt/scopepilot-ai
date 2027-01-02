@@ -460,18 +460,18 @@ const EN: LocaleCopy = {
 const ES: LocaleCopy = {
   home: "Inicio",
   switcherLabel: "País e idioma",
-  title: "Software de propuestas para freelancers en {country}",
+  title: "Software de propuestas para freelancers en {localCountry}",
   description:
-    "Escribe propuestas para clientes en {country}: precios en {currency}, {tax} por separado, un alcance contado, hitos y un límite de revisiones. Plantillas, herramientas y preguntas frecuentes gratis.",
-  h1: "Propuestas para clientes en {country}, con precios en {currency}",
-  lead: "ScopePilot AI convierte un resumen breve del cliente en una propuesta con precio: entregables contados, hitos, un límite de revisiones y un proceso de cambios por escrito. Para trabajar en {country}, cotice en {currency}, muestre el {tax} en una línea propia y pacte el anticipo y el plazo de comentarios antes de empezar.",
+    "Escribe propuestas para clientes en {localCountry}: precios en {currency}, {tax} por separado, un alcance contado, hitos y un límite de revisiones. Plantillas, herramientas y preguntas frecuentes gratis.",
+  h1: "Propuestas para clientes en {localCountry}, con precios en {currency}",
+  lead: "ScopePilot AI convierte un resumen breve del cliente en una propuesta con precio: entregables contados, hitos, un límite de revisiones y un proceso de cambios por escrito. Para trabajar en {localCountry}, cotice en {currency}, muestre el {tax} en una línea propia y pacte el anticipo y el plazo de comentarios antes de empezar.",
   taxSentence:
     "En la factura, muestre el subtotal, luego el {tax} en una línea separada y después el total. Si no se cobra {tax}, escríbalo en lugar de dejar la línea en blanco. Confirme su registro y su tasa con un contable: esto es información general, no asesoría fiscal.",
   factsCurrency: "Moneda",
   factsTax: "Impuesto en facturas",
   factsLanguage: "Idioma",
   factsConventions: "Convenciones locales",
-  checklistTitle: "Lo que una propuesta para clientes en {country} debe indicar",
+  checklistTitle: "Lo que una propuesta para clientes en {localCountry} debe indicar",
   checklist: [
     {
       title: "Precio en {currency} con el {tax} por separado",
@@ -498,12 +498,12 @@ const ES: LocaleCopy = {
   templatesLead: "Cada plantilla incluye entregables contados, exclusiones y una política de revisiones que puede editar.",
   toolsTitle: "Herramientas gratuitas para mantener el alcance honesto",
   toolsLead: "Revise un borrador, calcule el precio o mida el costo de la desviación del alcance: gratis y en el navegador.",
-  guideTitle: "Guía local detallada para {country}",
+  guideTitle: "Guía local detallada para {localCountry}",
   guideLead: "Notas fiscales, condiciones de pago, listas de verificación y estructuras de ejemplo para este mercado.",
-  faqTitle: "Preguntas de freelancers en {country}",
+  faqTitle: "Preguntas de freelancers en {localCountry}",
   faqs: [
     {
-      q: "¿Debo cotizar en {currency} a clientes en {country}?",
+      q: "¿Debo cotizar en {currency} a clientes en {localCountry}?",
       a: "En la mayoría de los casos, sí. Cotice en {currency}, escriba la moneda en la tabla de precios y diga quién paga las comisiones de transferencia o conversión si le pagan desde otro país.",
     },
     {
@@ -525,18 +525,18 @@ const ES: LocaleCopy = {
 const DE: LocaleCopy = {
   home: "Start",
   switcherLabel: "Land & Sprache",
-  title: "Angebotssoftware für Freelancer und Studios in {country}",
+  title: "Angebotssoftware für Freelancer und Studios in {localCountry}",
   description:
-    "Schreiben Sie Angebote für Kunden in {country}: Preise in {currency}, {tax} separat ausgewiesen, ein gezählter Leistungsumfang, Meilensteine und ein Limit für Korrekturrunden. Kostenlose Vorlagen, Tools und FAQ.",
-  h1: "Angebote für Kunden in {country}, Preise in {currency}",
-  lead: "ScopePilot AI macht aus einer kurzen Kundenanfrage ein Angebot mit Preis: gezählte Leistungen, Meilensteine, ein Limit für Korrekturrunden und ein schriftlicher Änderungsprozess. Für Arbeit in {country} kalkulieren Sie in {currency}, weisen Sie die {tax} als eigene Zeile aus und halten Sie Anzahlung und Feedbackfrist vor dem Start schriftlich fest.",
+    "Schreiben Sie Angebote für Kunden in {localCountry}: Preise in {currency}, {tax} separat ausgewiesen, ein gezählter Leistungsumfang, Meilensteine und ein Limit für Korrekturrunden. Kostenlose Vorlagen, Tools und FAQ.",
+  h1: "Angebote für Kunden in {localCountry}, Preise in {currency}",
+  lead: "ScopePilot AI macht aus einer kurzen Kundenanfrage ein Angebot mit Preis: gezählte Leistungen, Meilensteine, ein Limit für Korrekturrunden und ein schriftlicher Änderungsprozess. Für Arbeit in {localCountry} kalkulieren Sie in {currency}, weisen Sie die {tax} als eigene Zeile aus und halten Sie Anzahlung und Feedbackfrist vor dem Start schriftlich fest.",
   taxSentence:
     "Weisen Sie auf der Rechnung den Nettobetrag, dann die {tax} als eigene Zeile und danach die Summe aus. Wenn keine {tax} anfällt, schreiben Sie das statt die Zeile leer zu lassen. Klären Sie Registrierung und Satz mit Ihrem Steuerberater — dies sind allgemeine Hinweise, keine Steuerberatung.",
   factsCurrency: "Währung",
   factsTax: "Steuer auf Rechnungen",
   factsLanguage: "Sprache",
   factsConventions: "Regionale Konventionen",
-  checklistTitle: "Was ein Angebot für Kunden in {country} enthalten sollte",
+  checklistTitle: "Was ein Angebot für Kunden in {localCountry} enthalten sollte",
   checklist: [
     {
       title: "Preis in {currency} mit {tax} separat",
@@ -563,12 +563,12 @@ const DE: LocaleCopy = {
   templatesLead: "Jede Vorlage enthält gezählte Leistungen, Ausschlüsse und eine Korrekturregel, die Sie anpassen können.",
   toolsTitle: "Kostenlose Tools für einen ehrlichen Leistungsumfang",
   toolsLead: "Prüfen Sie einen Entwurf, kalkulieren Sie den Preis oder berechnen Sie die Kosten von Scope Creep — kostenlos im Browser.",
-  guideTitle: "Ausführlicher Leitfaden für {country}",
+  guideTitle: "Ausführlicher Leitfaden für {localCountry}",
   guideLead: "Steuerhinweise, Zahlungsbedingungen, Checklisten und Beispielstrukturen für diesen Markt.",
-  faqTitle: "Fragen von Freelancern in {country}",
+  faqTitle: "Fragen von Freelancern in {localCountry}",
   faqs: [
     {
-      q: "Sollte ich Kunden in {country} in {currency} anbieten?",
+      q: "Sollte ich Kunden in {localCountry} in {currency} anbieten?",
       a: "In den meisten Fällen ja. Kalkulieren Sie in {currency}, schreiben Sie die Währung in die Preistabelle und sagen Sie, wer Überweisungs- oder Umrechnungsgebühren trägt, wenn Sie aus einem anderen Land bezahlt werden.",
     },
     {
@@ -590,18 +590,18 @@ const DE: LocaleCopy = {
 const FR: LocaleCopy = {
   home: "Accueil",
   switcherLabel: "Pays et langue",
-  title: "Logiciel de devis pour freelances et studios en {country}",
+  title: "Logiciel de devis pour freelances et studios en {localCountry}",
   description:
-    "Rédigez des devis pour des clients en {country} : prix en {currency}, {tax} affiché séparément, périmètre compté, jalons et limite de révisions. Modèles, outils et FAQ gratuits.",
-  h1: "Devis pour des clients en {country}, prix en {currency}",
-  lead: "ScopePilot AI transforme un court brief client en un devis chiffré : livrables comptés, jalons, limite de révisions et processus de changement écrit. Pour travailler en {country}, chiffrez en {currency}, affichez la {tax} sur sa propre ligne et consignez l'acompte et le délai de retour avant le démarrage.",
+    "Rédigez des devis pour des clients en {localCountry} : prix en {currency}, {tax} affiché séparément, périmètre compté, jalons et limite de révisions. Modèles, outils et FAQ gratuits.",
+  h1: "Devis pour des clients en {localCountry}, prix en {currency}",
+  lead: "ScopePilot AI transforme un court brief client en un devis chiffré : livrables comptés, jalons, limite de révisions et processus de changement écrit. Pour travailler en {localCountry}, chiffrez en {currency}, affichez la {tax} sur sa propre ligne et consignez l'acompte et le délai de retour avant le démarrage.",
   taxSentence:
     "Sur la facture, affichez le sous-total, puis la {tax} sur une ligne séparée, puis le total. Si aucune {tax} n'est facturée, écrivez-le au lieu de laisser la ligne vide. Confirmez votre immatriculation et votre taux auprès d'un comptable — informations générales, pas un conseil fiscal.",
   factsCurrency: "Devise",
   factsTax: "Taxe sur les factures",
   factsLanguage: "Langue",
   factsConventions: "Conventions locales",
-  checklistTitle: "Ce qu'un devis pour des clients en {country} doit indiquer",
+  checklistTitle: "Ce qu'un devis pour des clients en {localCountry} doit indiquer",
   checklist: [
     {
       title: "Prix en {currency} avec la {tax} séparée",
@@ -628,12 +628,12 @@ const FR: LocaleCopy = {
   templatesLead: "Chaque modèle inclut des livrables comptés, des exclusions et une règle de révision modifiable.",
   toolsTitle: "Des outils gratuits pour garder un périmètre honnête",
   toolsLead: "Vérifiez un brouillon, chiffrez le travail ou mesurez le coût d'un débordement — gratuit, dans le navigateur.",
-  guideTitle: "Guide local détaillé pour {country}",
+  guideTitle: "Guide local détaillé pour {localCountry}",
   guideLead: "Notes fiscales, conditions de paiement, listes de contrôle et structures d'exemple pour ce marché.",
-  faqTitle: "Questions de freelances en {country}",
+  faqTitle: "Questions de freelances en {localCountry}",
   faqs: [
     {
-      q: "Dois-je chiffrer en {currency} pour des clients en {country} ?",
+      q: "Dois-je chiffrer en {currency} pour des clients en {localCountry} ?",
       a: "Dans la plupart des cas, oui. Chiffrez en {currency}, écrivez la devise dans le tableau des prix et dites qui paie les frais de transfert ou de conversion si vous êtes payé depuis un autre pays.",
     },
     {
@@ -655,18 +655,18 @@ const FR: LocaleCopy = {
 const PT: LocaleCopy = {
   home: "Início",
   switcherLabel: "País e idioma",
-  title: "Software de propostas para freelancers e estúdios em {country}",
+  title: "Software de propostas para freelancers e estúdios em {localCountry}",
   description:
-    "Escreva propostas para clientes em {country}: preços em {currency}, {tax} separados, escopo contado, marcos e limite de revisões. Modelos, ferramentas e FAQ gratuitos.",
-  h1: "Propostas para clientes em {country}, preços em {currency}",
-  lead: "O ScopePilot AI transforma um resumo breve do cliente em uma proposta com preço: entregáveis contados, marcos, limite de revisões e um processo de alterações por escrito. Para trabalhos em {country}, cotize em {currency}, mostre os {tax} em linha própria e registre o sinal e o prazo de retorno antes do início.",
+    "Escreva propostas para clientes em {localCountry}: preços em {currency}, {tax} separados, escopo contado, marcos e limite de revisões. Modelos, ferramentas e FAQ gratuitos.",
+  h1: "Propostas para clientes em {localCountry}, preços em {currency}",
+  lead: "O ScopePilot AI transforma um resumo breve do cliente em uma proposta com preço: entregáveis contados, marcos, limite de revisões e um processo de alterações por escrito. Para trabalhos em {localCountry}, cotize em {currency}, mostre os {tax} em linha própria e registre o sinal e o prazo de retorno antes do início.",
   taxSentence:
     "Na nota, mostre o subtotal, depois os {tax} em linha separada e depois o total. Se não houver cobrança de {tax}, escreva isso em vez de deixar a linha em branco. Confirme seu cadastro e sua alíquota com um contador — informação geral, não consultoria fiscal.",
   factsCurrency: "Moeda",
   factsTax: "Imposto nas faturas",
   factsLanguage: "Idioma",
   factsConventions: "Convenções locais",
-  checklistTitle: "O que uma proposta para clientes em {country} deve declarar",
+  checklistTitle: "O que uma proposta para clientes em {localCountry} deve declarar",
   checklist: [
     {
       title: "Preço em {currency} com {tax} separados",
@@ -693,12 +693,12 @@ const PT: LocaleCopy = {
   templatesLead: "Cada modelo traz entregáveis contados, exclusões e uma regra de revisão que você pode editar.",
   toolsTitle: "Ferramentas gratuitas para manter o escopo honesto",
   toolsLead: "Revise um rascunho, precifique o trabalho ou calcule o custo do aumento de escopo — grátis, no navegador.",
-  guideTitle: "Guia local detalhado para {country}",
+  guideTitle: "Guia local detalhado para {localCountry}",
   guideLead: "Notas fiscais, condições de pagamento, listas de verificação e estruturas de exemplo para este mercado.",
-  faqTitle: "Perguntas de freelancers em {country}",
+  faqTitle: "Perguntas de freelancers em {localCountry}",
   faqs: [
     {
-      q: "Devo cotar em {currency} para clientes em {country}?",
+      q: "Devo cotar em {currency} para clientes em {localCountry}?",
       a: "Na maioria dos casos, sim. Cotize em {currency}, escreva a moeda na tabela de preços e diga quem paga taxas de transferência ou conversão quando você recebe de outro país.",
     },
     {
@@ -722,16 +722,16 @@ const AR: LocaleCopy = {
   switcherLabel: "الدولة واللغة",
   title: "برنامج عروض الأسعار للمستقلين في {localCountry}",
   description:
-    "اكتبوا عروض أسعار لعملاء في {country}: الأسعار بـ{currency}، و{tax} موضحًا بشكل منفصل، ونطاقًا محسوبًا، ومراحل واضحة، وحدًا لجولات المراجعة. قوالب وأدوات وأسئلة شائعة مجانية.",
-  h1: "عروض أسعار لعملاء في {country}، بأسعار بـ{currency}",
-  lead: "يحوّل ScopePilot AI موجز العميل القصير إلى عرض سعر محدد السعر: مخرجات محسوبة، ومراحل دفع، وحد لجولات المراجعة، ومسار مكتوب لطلب التغييرات. للعمل في {country}، سعّروا بـ{currency}، واظهروا {tax} في سطر مستقل، وثبّتوا الدفعة الأولى ومهلة التغذية الراجعة كتابةً قبل البدء.",
+    "اكتبوا عروض أسعار لعملاء في {localCountry}: الأسعار بـ{currency}، و{tax} موضحًا بشكل منفصل، ونطاقًا محسوبًا، ومراحل واضحة، وحدًا لجولات المراجعة. قوالب وأدوات وأسئلة شائعة مجانية.",
+  h1: "عروض أسعار لعملاء في {localCountry}، بأسعار بـ{currency}",
+  lead: "يحوّل ScopePilot AI موجز العميل القصير إلى عرض سعر محدد السعر: مخرجات محسوبة، ومراحل دفع، وحد لجولات المراجعة، ومسار مكتوب لطلب التغييرات. للعمل في {localCountry}، سعّروا بـ{currency}، واظهروا {tax} في سطر مستقل، وثبّتوا الدفعة الأولى ومهلة التغذية الراجعة كتابةً قبل البدء.",
   taxSentence:
     "في الفاتورة، اعرضوا المبلغ الفرعي، ثم {tax} في سطر مستقل، ثم الإجمالي. وإذا لم يُفرض {tax}، فاكتبوا ذلك بدل ترك السطر فارغًا. أكدوا تسجيلكم ومعدلكم مع محاسب — هذه معلومات عامة وليست استشارة ضريبية.",
   factsCurrency: "العملة",
   factsTax: "الضريبة على الفواتير",
   factsLanguage: "اللغة",
   factsConventions: "الأعراف المحلية",
-  checklistTitle: "ما الذي يجب أن يوضّحه عرض الأسعار لعملاء {country}",
+  checklistTitle: "ما الذي يجب أن يوضّحه عرض الأسعار لعملاء {localCountry}",
   checklist: [
     {
       title: "السعر بـ{currency} مع إظهار {tax} بشكل منفصل",
@@ -758,12 +758,12 @@ const AR: LocaleCopy = {
   templatesLead: "كل قالب يتضمن مخرجات محسوبة واستثناءات وسياسة مراجعة قابلة للتعديل.",
   toolsTitle: "أدوات مجانية تحافظ على صدق النطاق",
   toolsLead: "راجعوا مسودة، أو سعّروا العمل، أو احسبوا تكلفة توسّع النطاق — مجانًا وداخل المتصفح.",
-  guideTitle: "دليل محلي مفصّل لـ{country}",
+  guideTitle: "دليل محلي مفصّل لـ{localCountry}",
   guideLead: "ملاحظات ضريبية وشروط دفع وقوائم تحقق وبنى أمثلة مخصصة لهذا السوق.",
-  faqTitle: "أسئلة من مستقلين في {country}",
+  faqTitle: "أسئلة من مستقلين في {localCountry}",
   faqs: [
     {
-      q: "هل أُسعّر بالـ{currency} لعملاء في {country}؟",
+      q: "هل أُسعّر بالـ{currency} لعملاء في {localCountry}؟",
       a: "في معظم الحالات، نعم. سعّروا بـ{currency}، واكتبوا العملة في جدول الأسعار، وحددوا من يتحمل رسوم التحويل أو الصرف عند الدفع من بلد آخر.",
     },
     {
@@ -785,18 +785,18 @@ const AR: LocaleCopy = {
 const HI: LocaleCopy = {
   home: "होम",
   switcherLabel: "देश और भाषा",
-  title: "{country} के फ्रीलांसरों और स्टूडियो के लिए प्रस्ताव सॉफ़्टवेयर",
+  title: "{localCountry} के फ्रीलांसरों और स्टूडियो के लिए प्रस्ताव सॉफ़्टवेयर",
   description:
-    "{country} के ग्राहकों के लिए प्रस्ताव लिखें: कीमतें {currency} में, {tax} अलग से दिखाया गया, गिने हुए कार्य, माइलस्टोन और सुधार दौर की सीमा। मुफ़्त टेम्पलेट, टूल और FAQ।",
-  h1: "{country} के ग्राहकों के लिए प्रस्ताव, कीमतें {currency} में",
-  lead: "ScopePilot AI ग्राहक के छोटे विवरण को कीमत वाले प्रस्ताव में बदल देता है: गिने हुए डिलिवरेबल, माइलस्टोन, सुधार दौर की सीमा और बदलाव का लिखित तरीका। {country} के काम के लिए {currency} में भाव दें, {tax} अलग पंक्ति में दिखाएँ, और शुरुआत से पहले अग्रिम राशि और प्रतिक्रिया अवधि लिखित में तय करें।",
+    "{localCountry} के ग्राहकों के लिए प्रस्ताव लिखें: कीमतें {currency} में, {tax} अलग से दिखाया गया, गिने हुए कार्य, माइलस्टोन और सुधार दौर की सीमा। मुफ़्त टेम्पलेट, टूल और FAQ।",
+  h1: "{localCountry} के ग्राहकों के लिए प्रस्ताव, कीमतें {currency} में",
+  lead: "ScopePilot AI ग्राहक के छोटे विवरण को कीमत वाले प्रस्ताव में बदल देता है: गिने हुए डिलिवरेबल, माइलस्टोन, सुधार दौर की सीमा और बदलाव का लिखित तरीका। {localCountry} के काम के लिए {currency} में भाव दें, {tax} अलग पंक्ति में दिखाएँ, और शुरुआत से पहले अग्रिम राशि और प्रतिक्रिया अवधि लिखित में तय करें।",
   taxSentence:
     "चालान में उप-कुल, फिर {tax} अलग पंक्ति में, फिर कुल दिखाएँ। यदि {tax} नहीं लिया जाता है तो पंक्ति खाली न छोड़कर वही लिखें। अपना पंजीकरण और दर किसी लेखाकार से पुष्ट करें — यह सामान्य जानकारी है, कर सलाह नहीं।",
   factsCurrency: "मुद्रा",
   factsTax: "चालान पर कर",
   factsLanguage: "भाषा",
   factsConventions: "स्थानीय परंपराएँ",
-  checklistTitle: "{country} के ग्राहकों के लिए प्रस्ताव में क्या-क्या होना चाहिए",
+  checklistTitle: "{localCountry} के ग्राहकों के लिए प्रस्ताव में क्या-क्या होना चाहिए",
   checklist: [
     {
       title: "{currency} में कीमत, {tax} अलग दिखाकर",
@@ -823,12 +823,12 @@ const HI: LocaleCopy = {
   templatesLead: "हर टेम्पलेट गिने हुए डिलिवरेबल, अपवाद और संपादन योग्य सुधार नीति के साथ आता है।",
   toolsTitle: "दायरे को ईमानदार रखने वाले मुफ़्त टूल",
   toolsLead: "मसौदा जाँचें, काम की कीमत लगाएँ, या दायरे के फैलने की लागत गिनें — सब मुफ़्त, ब्राउज़र में।",
-  guideTitle: "{country} के लिए विस्तृत स्थानीय गाइड",
+  guideTitle: "{localCountry} के लिए विस्तृत स्थानीय गाइड",
   guideLead: "इस बाज़ार के लिए कर विवरण, भुगतान शर्तें, दस्तावेज़ चेकलिस्ट और उदाहरण संरचनाएँ।",
-  faqTitle: "{country} के फ्रीलांसरों के सवाल",
+  faqTitle: "{localCountry} के फ्रीलांसरों के सवाल",
   faqs: [
     {
-      q: "क्या मैं {country} के ग्राहकों को {currency} में भाव दूँ?",
+      q: "क्या मैं {localCountry} के ग्राहकों को {currency} में भाव दूँ?",
       a: "अधिकांश मामलों में, हाँ। {currency} में भाव दें, कीमत तालिका में मुद्रा लिखें, और कहें कि दूसरे देश से भुगतान पर स्थानांतरण या रूपांतरण शुल्क कौन देगा।",
     },
     {
@@ -850,18 +850,18 @@ const HI: LocaleCopy = {
 const UR: LocaleCopy = {
   home: "ہوم",
   switcherLabel: "ملک اور زبان",
-  title: "{country} کے فری لانسرز اور اسٹوڈیوز کے لیے تجویز سافٹ ویئر",
+  title: "{localCountry} کے فری لانسرز اور اسٹوڈیوز کے لیے تجویز سافٹ ویئر",
   description:
-    "{country} کے کلائنٹس کے لیے تجاویز لکھیں: قیمتیں {currency} میں، {tax} الگ دکھایا گیا، گنا ہوا کام، سنگِ میل اور ترامیم کی حد۔ مفت ٹیمپلیٹس، ٹولز اور عمومی سوالات۔",
-  h1: "{country} کے کلائنٹس کے لیے تجاویز، قیمتیں {currency} میں",
-  lead: "ScopePilot AI کلائنٹ کی مختصر بریف کو قیمت سمیت تجویز میں بدل دیتا ہے: گنتی کیے گئے نتائج، سنگِ میل، ترامیم کی حد اور تبدیلی کا تحریری طریقہ۔ {country} کے کام کے لیے {currency} میں نرخ دیں، {tax} کو الگ سطر میں دکھائیں، اور آغاز سے پہلے پیشگی رقم اور رائے کی مدت تحریر میں طے کریں۔",
+    "{localCountry} کے کلائنٹس کے لیے تجاویز لکھیں: قیمتیں {currency} میں، {tax} الگ دکھایا گیا، گنا ہوا کام، سنگِ میل اور ترامیم کی حد۔ مفت ٹیمپلیٹس، ٹولز اور عمومی سوالات۔",
+  h1: "{localCountry} کے کلائنٹس کے لیے تجاویز، قیمتیں {currency} میں",
+  lead: "ScopePilot AI کلائنٹ کی مختصر بریف کو قیمت سمیت تجویز میں بدل دیتا ہے: گنتی کیے گئے نتائج، سنگِ میل، ترامیم کی حد اور تبدیلی کا تحریری طریقہ۔ {localCountry} کے کام کے لیے {currency} میں نرخ دیں، {tax} کو الگ سطر میں دکھائیں، اور آغاز سے پہلے پیشگی رقم اور رائے کی مدت تحریر میں طے کریں۔",
   taxSentence:
     "انوائس میں ذیلی رقم، پھر {tax} الگ سطر میں، پھر کل رقم دکھائیں۔ اگر {tax} وصول نہیں کیا جاتا تو سطر خالی چھوڑنے کے بجائے یہ لکھیں۔ اپنی رجسٹریشن اور شرح کسی اکاؤنٹنٹ سے تصدیق کریں — یہ عمومی معلومات ہے، ٹیکس مشورہ نہیں۔",
   factsCurrency: "کرنسی",
   factsTax: "انوائس پر ٹیکس",
   factsLanguage: "زبان",
   factsConventions: "مقامی معمولات",
-  checklistTitle: "{country} کے کلائنٹس کے لیے تجویز میں کیا لکھنا چاہیے",
+  checklistTitle: "{localCountry} کے کلائنٹس کے لیے تجویز میں کیا لکھنا چاہیے",
   checklist: [
     {
       title: "{currency} میں قیمت، {tax} الگ دکھا کر",
@@ -888,12 +888,12 @@ const UR: LocaleCopy = {
   templatesLead: "ہر ٹیمپلیٹ گنے ہوئے نتائج، اخراجات اور قابلِ ترمیم ترامیم پالیسی کے ساتھ آتا ہے۔",
   toolsTitle: "دائرے کو دیانت دار رکھنے والے مفت ٹولز",
   toolsLead: "مسودہ جانچیں، کام کی قیمت لگائیں، یا دائرے کے پھیلنے کی لاگت گنیں — سب مفت، براؤزر میں۔",
-  guideTitle: "{country} کے لیے تفصیلی مقامی رہنما",
+  guideTitle: "{localCountry} کے لیے تفصیلی مقامی رہنما",
   guideLead: "اس مارکیٹ کے لیے ٹیکس نوٹس، ادائیگی کی شرائط، دستاویز چیک لسٹس اور مثالی ڈھانچے۔",
-  faqTitle: "{country} کے فری لانسرز کے سوالات",
+  faqTitle: "{localCountry} کے فری لانسرز کے سوالات",
   faqs: [
     {
-      q: "کیا میں {country} کے کلائنٹس کو {currency} میں نرخ دوں؟",
+      q: "کیا میں {localCountry} کے کلائنٹس کو {currency} میں نرخ دوں؟",
       a: "زیادہ تر صورتوں میں ہاں۔ {currency} میں نرخ دیں، قیمت کی جدول میں کرنسی لکھیں، اور کہیں کہ دوسرے ملک سے ادائیگی پر منتقلی یا تبدیلی فیس کون دے گا۔",
     },
     {
@@ -915,18 +915,18 @@ const UR: LocaleCopy = {
 const JA: LocaleCopy = {
   home: "ホーム",
   switcherLabel: "国と/or 言語",
-  title: "{country}のフリーランサーとスタジオ向け提案書ソフトウェア",
+  title: "{localCountry}のフリーランサーとスタジオ向け提案書ソフトウェア",
   description:
-    "{country}のクライアント向け提案書を書く：価格は{currency}、{tax}は別行で、数えた成果物、マイルストーン、修正回数の上限。無料テンプレート、ツール、FAQ。",
-  h1: "{country}のクライアント向け提案書、価格は{currency}",
-  lead: "ScopePilot AI は短い依頼メモを、価格付きの提案書に変えます：数えた成果物リスト、マイルストーン、修正回数の上限、変更依頼の手順つき。{country}での仕事では、{currency}で見積もり、{tax}を別行で示し、着手前に前払い金とフィードバック期間を書面で決めましょう。",
+    "{localCountry}のクライアント向け提案書を書く：価格は{currency}、{tax}は別行で、数えた成果物、マイルストーン、修正回数の上限。無料テンプレート、ツール、よくある質問（FAQ）。",
+  h1: "{localCountry}のクライアント向け提案書、価格は{currency}",
+  lead: "ScopePilot AI は短い依頼メモを、価格付きの提案書に変えます：数えた成果物リスト、マイルストーン、修正回数の上限、変更依頼の手順つき。{localCountry}での仕事では、{currency}で見積もり、{tax}を別行で示し、着手前に前払い金とフィードバック期間を書面で決めましょう。",
   taxSentence:
     "請求書では、小計、次に{tax}を別行、その後に合計を示します。{tax}がかからない場合は、行を空けずにその旨を書きます。登録と税率を会計士に確認してください。これは一般的な情報であり、税務助言ではありません。",
   factsCurrency: "通貨",
   factsLanguage: "言語",
   factsTax: "請求書の税金",
   factsConventions: "地域の表記慣習",
-  checklistTitle: "{country}のクライアント向け提案書に書くこと",
+  checklistTitle: "{localCountry}のクライアント向け提案書に書くこと",
   checklist: [
     {
       title: "{currency}での価格、{tax}は別行で",
@@ -953,12 +953,12 @@ const JA: LocaleCopy = {
   templatesLead: "各テンプレートには、数えた成果物、除外事項、編集可能な修正ポリシーが含まれます。",
   toolsTitle: "スコープを正直に保つ無料ツール",
   toolsLead: "下書きをチェックする、価格を計算する、スコープクリープのコストを数える——すべて無料でブラウザ内です。",
-  guideTitle: "{country}向けの詳しいローカルガイド",
+  guideTitle: "{localCountry}向けの詳しいローカルガイド",
   guideLead: "この市場向けの税務メモ、支払い条件、書類チェックリスト、構成例。",
-  faqTitle: "{country}のフリーランサーからの質問",
+  faqTitle: "{localCountry}のフリーランサーからの質問",
   faqs: [
     {
-      q: "{country}のクライアントには{currency}で見積もるべきですか？",
+      q: "{localCountry}のクライアントには{currency}で見積もるべきですか？",
       a: "多くの場合、はい。{currency}で見積もり、価格表に通貨を書き、海外から支払いを受ける場合は送金・換算手数料を誰が負担するか明記します。",
     },
     {
@@ -980,18 +980,18 @@ const JA: LocaleCopy = {
 const KO: LocaleCopy = {
   home: "홈",
   switcherLabel: "국가 및 언어",
-  title: "{country} 프리랜서와 스튜디오를 위한 제안서 소프트웨어",
+  title: "{localCountry} 프리랜서와 스튜디오를 위한 제안서 소프트웨어",
   description:
-    "{country} 고객을 위한 제안서를 작성하세요: 가격은 {currency}, {tax}는 별도 표시, 수량을 센 범위, 마일스톤, 수정 횟수 상한. 무료 템플릿, 도구 및 FAQ.",
-  h1: "{country} 고객을 위한 제안서, 가격은 {currency}",
-  lead: "ScopePilot AI는 짧은 고객 요청을 가격까지 담은 제안서로 바꿉니다: 수량을 센 납품 목록, 마일스톤, 수정 횟수 상한, 서면 변경 요청 절차까지. {country} 작업에서는 {currency}로 견적하고, {tax}를 별도 행으로 표시하며, 시작 전에 선금과 피드백 기간을 서면으로 확정하세요.",
+    "{localCountry} 고객을 위한 제안서를 작성하세요: 가격은 {currency}, {tax}는 별도 표시, 수량을 센 범위, 마일스톤, 수정 횟수 상한. 무료 템플릿, 도구 및 FAQ.",
+  h1: "{localCountry} 고객을 위한 제안서, 가격은 {currency}",
+  lead: "ScopePilot AI는 짧은 고객 요청을 가격까지 담은 제안서로 바꿉니다: 수량을 센 납품 목록, 마일스톤, 수정 횟수 상한, 서면 변경 요청 절차까지. {localCountry} 작업에서는 {currency}로 견적하고, {tax}를 별도 행으로 표시하며, 시작 전에 선금과 피드백 기간을 서면으로 확정하세요.",
   taxSentence:
     "인보이스에는 소계, 그다음 {tax}를 별도 행으로, 마지막에 합계를 표시하세요. {tax}가 부과되지 않으면 행을 비워 두지 말고 그 취지를 쓰세요. 등록과 세율은 회계사와 확인하세요 — 이는 일반 정보이며 세무 자문이 아닙니다.",
   factsCurrency: "통화",
   factsTax: "인보이스 세금",
   factsLanguage: "언어",
   factsConventions: "지역 표기 관행",
-  checklistTitle: "{country} 고객 제안서에 적어야 할 것",
+  checklistTitle: "{localCountry} 고객 제안서에 적어야 할 것",
   checklist: [
     {
       title: "{currency} 가격, {tax} 별도 표시",
@@ -1018,12 +1018,12 @@ const KO: LocaleCopy = {
   templatesLead: "각 템플릿에는 수량을 센 납품 목록, 제외 항목, 편집 가능한 수정 정책이 들어 있습니다.",
   toolsTitle: "범위를 솔직하게 지키는 무료 도구",
   toolsLead: "초안 점검, 가격 산정, 범위 변동 비용 계산까지 — 모두 무료이며 브라우저에서 실행됩니다.",
-  guideTitle: "{country} 심층 지역 가이드",
+  guideTitle: "{localCountry} 심층 지역 가이드",
   guideLead: "이 시장을 위한 세금 메모, 결제 조건, 문서 체크리스트, 예시 구조.",
-  faqTitle: "{country} 프리랜서의 질문",
+  faqTitle: "{localCountry} 프리랜서의 질문",
   faqs: [
     {
-      q: "{country} 고객에게는 {currency}로 견적해야 하나요?",
+      q: "{localCountry} 고객에게는 {currency}로 견적해야 하나요?",
       a: "대부분의 경우 그렇습니다. {currency}로 견적하고 가격표에 통화를 적으며, 해외에서 결제받을 때 송금·환전 수수료는 누가 부담하는지 쓰세요.",
     },
     {
@@ -1045,18 +1045,18 @@ const KO: LocaleCopy = {
 const ID: LocaleCopy = {
   home: "Beranda",
   switcherLabel: "Negara & bahasa",
-  title: "Software proposal untuk freelancer di {country}",
+  title: "Software proposal untuk freelancer di {localCountry}",
   description:
-    "Tulis proposal untuk klien di {country}: harga dalam {currency}, {tax} ditampilkan terpisah, cakupan yang terhitung, milestone, dan batas revisi. Template, alat, dan FAQ gratis.",
-  h1: "Proposal untuk klien di {country}, harga dalam {currency}",
-  lead: "ScopePilot AI mengubah brief singkat klien menjadi proposal berharga: daftar hasil yang terhitung, milestone, batas revisi, dan jalur permintaan perubahan tertulis. Untuk pekerjaan di {country}, berikan harga dalam {currency}, tampilkan {tax} sebagai baris tersendiri, dan tetapkan uang muka serta jendela umpan balik secara tertulis sebelum mulai.",
+    "Tulis proposal untuk klien di {localCountry}: harga dalam {currency}, {tax} ditampilkan terpisah, cakupan yang terhitung, milestone, dan batas revisi. Template, alat, dan FAQ gratis.",
+  h1: "Proposal untuk klien di {localCountry}, harga dalam {currency}",
+  lead: "ScopePilot AI mengubah brief singkat klien menjadi proposal berharga: daftar hasil yang terhitung, milestone, batas revisi, dan jalur permintaan perubahan tertulis. Untuk pekerjaan di {localCountry}, berikan harga dalam {currency}, tampilkan {tax} sebagai baris tersendiri, dan tetapkan uang muka serta jendela umpan balik secara tertulis sebelum mulai.",
   taxSentence:
     "Pada faktur, tunjukkan subtotal, lalu {tax} sebagai baris terpisah, lalu total. Jika tidak ada {tax} yang dibebankan, tuliskan itu daripada mengosongkan baris. Konfirmasikan pendaftaran dan tarif Anda dengan akuntan — ini informasi umum, bukan nasihat pajak.",
   factsCurrency: "Mata uang",
   factsTax: "Pajak pada faktur",
   factsLanguage: "Bahasa",
   factsConventions: "Konvensi lokal",
-  checklistTitle: "Hal yang harus dinyatakan proposal untuk klien di {country}",
+  checklistTitle: "Hal yang harus dinyatakan proposal untuk klien di {localCountry}",
   checklist: [
     {
       title: "Harga dalam {currency} dengan {tax} terpisah",
@@ -1083,12 +1083,12 @@ const ID: LocaleCopy = {
   templatesLead: "Setiap template dilengkapi hasil yang terhitung, pengecualian, dan kebijakan revisi yang bisa diedit.",
   toolsTitle: "Alat gratis yang menjaga cakupan tetap jujur",
   toolsLead: "Periksa draf, hitung harga pekerjaan, atau hitung biaya scope creep — semua gratis, di browser.",
-  guideTitle: "Panduan lokal mendalam untuk {country}",
+  guideTitle: "Panduan lokal mendalam untuk {localCountry}",
   guideLead: "Catatan pajak, syarat pembayaran, daftar periksa dokumen, dan struktur contoh untuk pasar ini.",
-  faqTitle: "Pertanyaan dari freelancer di {country}",
+  faqTitle: "Pertanyaan dari freelancer di {localCountry}",
   faqs: [
     {
-      q: "Haruskah saya memberi harga dalam {currency} untuk klien di {country}?",
+      q: "Haruskah saya memberi harga dalam {currency} untuk klien di {localCountry}?",
       a: "Dalam kebanyakan kasus, ya. Beri harga dalam {currency}, tuliskan mata uang di tabel harga, dan nyatakan siapa menanggung biaya transfer atau konversi saat Anda dibayar dari negara lain.",
     },
     {
@@ -1110,18 +1110,18 @@ const ID: LocaleCopy = {
 const IT: LocaleCopy = {
   home: "Home",
   switcherLabel: "Paese e lingua",
-  title: "Software di proposte per freelance e studi in {country}",
+  title: "Software di proposte per freelance e studi in {localCountry}",
   description:
-    "Scrivi proposte per clienti in {country}: prezzi in {currency}, {tax} indicato separatamente, un perimetro contato, milestone e un limite di revisioni. Modelli, strumenti e FAQ gratuiti.",
-  h1: "Proposte per clienti in {country}, prezzi in {currency}",
-  lead: "ScopePilot AI trasforma un breve brief del cliente in una proposta con prezzo: deliverable contati, milestone, un limite di revisioni e un percorso di modifica scritto. Per il lavoro in {country}, quota in {currency}, mostra l'{tax} come riga separata e fissa anticipo e finestra di feedback per iscritto prima di iniziare.",
+    "Scrivi proposte per clienti in {localCountry}: prezzi in {currency}, {tax} indicato separatamente, un perimetro contato, milestone e un limite di revisioni. Modelli, strumenti e FAQ gratuiti.",
+  h1: "Proposte per clienti in {localCountry}, prezzi in {currency}",
+  lead: "ScopePilot AI trasforma un breve brief del cliente in una proposta con prezzo: deliverable contati, milestone, un limite di revisioni e un percorso di modifica scritto. Per il lavoro in {localCountry}, quota in {currency}, mostra l'{tax} come riga separata e fissa anticipo e finestra di feedback per iscritto prima di iniziare.",
   taxSentence:
     "In fattura mostra il subtotale, poi l'{tax} come riga separata, poi il totale. Se l'{tax} non è dovuta, scrivilo invece di lasciare la riga vuota. Conferma registrazione e aliquota con un commercialista: queste sono informazioni generali, non consulenza fiscale.",
   factsCurrency: "Valuta",
   factsTax: "Imposta in fattura",
   factsLanguage: "Lingua",
   factsConventions: "Convenzioni locali",
-  checklistTitle: "Cosa una proposta per clienti in {country} deve dichiarare",
+  checklistTitle: "Cosa una proposta per clienti in {localCountry} deve dichiarare",
   checklist: [
     {
       title: "Prezzo in {currency} con {tax} separato",
@@ -1148,12 +1148,12 @@ const IT: LocaleCopy = {
   templatesLead: "Ogni modello include deliverable contati, esclusioni e una policy di revisione modificabile.",
   toolsTitle: "Strumenti gratuiti per un perimetro onesto",
   toolsLead: "Controlla una bozza, calcola il prezzo o misura il costo dello scope creep — gratis, nel browser.",
-  guideTitle: "Guida locale approfondita per {country}",
+  guideTitle: "Guida locale approfondita per {localCountry}",
   guideLead: "Note fiscali, condizioni di pagamento, checklist documentali e strutture di esempio per questo mercato.",
-  faqTitle: "Domande di freelance in {country}",
+  faqTitle: "Domande di freelance in {localCountry}",
   faqs: [
     {
-      q: "Devo quotare i clienti in {country} in {currency}?",
+      q: "Devo quotare i clienti in {localCountry} in {currency}?",
       a: "Nella maggior parte dei casi, sì. Quota in {currency}, scrivi la valuta nella tabella prezzi e dichiara chi paga le commissioni di trasferimento o conversione quando sei pagato dall'estero.",
     },
     {
@@ -1177,16 +1177,16 @@ const NL: LocaleCopy = {
   switcherLabel: "Land en taal",
   title: "Voorstelsoftware voor freelancers in {localCountry}",
   description:
-    "Schrijf klantvoorstellen voor {country}: prijzen in {currency}, {tax} apart vermeld, een getelde scope, mijlpalen en een limiet voor revisierondes. Gratis sjablonen, tools en FAQ.",
-  h1: "Voorstellen voor klanten in {country}, geprijsd in {currency}",
-  lead: "ScopePilot AI verandert een korte klantbrief in een geprijsd voorstel met getelde deliverables, mijlpalen, een limiet voor revisierondes en een schriftelijke wijzigingsroute. Voor werk in {country} prijs je in {currency}, vermeld je de {tax} als aparte regel en leg je aanbetaling en feedbackvenster vóór de start schriftelijk vast.",
+    "Schrijf klantvoorstellen voor {localCountry}: prijzen in {currency}, {tax} apart vermeld, een getelde scope, mijlpalen en een limiet voor revisierondes. Gratis sjablonen, tools en FAQ.",
+  h1: "Voorstellen voor klanten in {localCountry}, geprijsd in {currency}",
+  lead: "ScopePilot AI verandert een korte klantbrief in een geprijsd voorstel met getelde deliverables, mijlpalen, een limiet voor revisierondes en een schriftelijke wijzigingsroute. Voor werk in {localCountry} prijs je in {currency}, vermeld je de {tax} als aparte regel en leg je aanbetaling en feedbackvenster vóór de start schriftelijk vast.",
   taxSentence:
     "Vermeld op de factuur het subtotaal, dan de {tax} als aparte regel, dan het totaal. Als er geen {tax} wordt gerekend, schrijf dat dan in plaats van de regel leeg te laten. Bevestig je registratie en tarief bij een boekhouder — algemene informatie, geen fiscaal advies.",
   factsCurrency: "Valuta",
   factsTax: "Belasting op facturen",
   factsLanguage: "Taal",
   factsConventions: "Lokale conventies",
-  checklistTitle: "Wat een voorstel voor klanten in {country} moet vermelden",
+  checklistTitle: "Wat een voorstel voor klanten in {localCountry} moet vermelden",
   checklist: [
     {
       title: "Prijs in {currency} met {tax} apart",
@@ -1213,12 +1213,12 @@ const NL: LocaleCopy = {
   templatesLead: "Elk sjabloon bevat getelde deliverables, uitsluitingen en een bewerkbaar revisiebeleid.",
   toolsTitle: "Gratis tools die de scope eerlijk houden",
   toolsLead: "Controleer een concept, prijs het werk of tel de kosten van scope creep — gratis, in de browser.",
-  guideTitle: "Uitgebreide lokale gids voor {country}",
+  guideTitle: "Uitgebreide lokale gids voor {localCountry}",
   guideLead: "Fiscale notities, betalingsvoorwaarden, documentchecklists en voorbeeldstructuren voor deze markt.",
-  faqTitle: "Vragen van freelancers in {country}",
+  faqTitle: "Vragen van freelancers in {localCountry}",
   faqs: [
     {
-      q: "Moet ik klanten in {country} in {currency} prijzen?",
+      q: "Moet ik klanten in {localCountry} in {currency} prijzen?",
       a: "In de meeste gevallen ja. Prijs in {currency}, schrijf de valuta in de prijstabel en vermeld wie overboekings- of wisselkosten betaalt wanneer je vanuit een ander land wordt betaald.",
     },
     {
