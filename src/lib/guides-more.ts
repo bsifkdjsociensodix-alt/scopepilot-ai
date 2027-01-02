@@ -1072,4 +1072,124 @@ export const MORE_GUIDES: Guide[] = [
     ],
     related: ["scope-of-work-examples", "proposal-checklist"],
   },
+
+  {
+    slug: "freelance-hourly-rate-guide",
+    title: "How to calculate your freelance hourly rate",
+    seoTitle: "How to calculate your freelance hourly rate",
+    description:
+      "The freelance hourly rate formula that holds up: billable hours, real costs, buffer, and the effective-rate check after discounts. With a worked example you can adapt.",
+    category: "Pricing",
+    readingTime: "8 min",
+    updated: "2026-12-31",
+    author: "ScopePilot editorial",
+    intro:
+      "Most freelancers set their rate by copying a number they saw online, then wonder why a full calendar still leaves them short. A rate that survives is built from four inputs: what you need to take home, what the business costs to run, how many hours you can actually bill, and a buffer for the weeks nobody pays you. This guide works through each one and shows the effective-rate check that catches bad discounts before you send them.",
+    blocks: [
+      { type: "h2", text: "Your rate is a replacement cost, not a wage" },
+      {
+        type: "p",
+        text: "An employee salary hides a lot of employer-paid machinery: employer taxes, pension contributions, paid holiday and sick days, office and equipment, insurance, and the non-billable hours spent on sales, admin and invoicing. When you freelance, all of that moves onto your rate. Dividing a salary by 2,080 hours therefore understates the freelance number twice: once in the hours, once in the costs.",
+      },
+      { type: "h2", text: "The four inputs" },
+      {
+        type: "list",
+        items: [
+          "Target take-home pay, including the tax and pension you must fund yourself. Start from the life you need to pay for, not from last year's number.",
+          "Business costs for a year: software, insurance, accounting, equipment replacement, workspace, business taxes and fees.",
+          "Billable hours you can defend. A full-time year has about 2,080 working hours; holidays, sick days, admin, sales and learning come out first. Many freelancers bill 50–70% of the remainder — use your own last quarter if you have it.",
+          "A buffer for unpaid revisions, late-paying clients and slow months. Ten to twenty percent is a common working range; the point is that the line exists, not the exact figure.",
+        ],
+      },
+      { type: "h3", text: "Worked example (illustrative — replace every number)" },
+      {
+        type: "p",
+        text: "Say the take-home target plus business costs come to 72,000 in your currency for the year. At 1,200 genuinely billable hours, the floor is 72,000 ÷ 1,200 = 60 per hour before any buffer. Add a 15% buffer and the working rate is about 69 — round to a number you can say out loud, such as 70. Check it against your market: if 70 is far above what your buyers pay, the answer is to change the offer, the niche or the costs, not to quietly halve the rate and burn out in six months. Run your own numbers in the pricing calculator and watch the effective rate move as you change hours.",
+      },
+      { type: "h2", text: "Check the effective rate on every quote" },
+      {
+        type: "p",
+        text: "A quoted rate is not what you earn. Discounts, free revision rounds, unpaid meetings and scope added 'while you are in there' all divide the same invoice by more hours. For every fixed-price quote, divide the price (after any discount) by your honest hour estimate. If the effective rate falls below your floor, raise the price, cut the scope, or remove the discount — in that order. Absorbing the gap is the most expensive habit in freelancing.",
+      },
+      { type: "h2", text: "When the math says no" },
+      {
+        type: "list",
+        items: [
+          "Raise the rate by narrowing to buyers who feel the cost of the problem you solve. Rates follow value and scarcity, not effort.",
+          "Cut billable-hour leakage: templates, checklists and fixed-scope packages turn repeated hours into repeatable products.",
+          "Stop discounting below the floor. A discount that breaks the math is not generosity, it is a slow loan to the client.",
+          "Re-run the numbers every quarter. Costs, tax and your target all move; a rate set once in 2024 is a guess by now.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Run your numbers",
+        text: "Open the free pricing calculator, enter your target, costs and realistic billable hours, and read the effective hourly rate for your next quote before you discount it.",
+      },
+    ],
+    related: ["freelance-pricing", "fixed-vs-hourly-pricing"],
+  },
+  {
+    slug: "client-onboarding-checklist",
+    title: "Client onboarding checklist for freelancers",
+    seoTitle: "Client onboarding checklist for freelancers",
+    description:
+      "A freelancer client onboarding checklist: signed scope and deposit, inputs with deadlines, kickoff agenda, communication cadence and feedback rules — before billable work starts.",
+    category: "Client management",
+    readingTime: "7 min",
+    updated: "2026-12-31",
+    author: "ScopePilot editorial",
+    intro:
+      "Most project problems are onboarding problems discovered late: access that never arrived, a decision maker who was never named, feedback from six people instead of one. A short onboarding checklist, run before billable work starts, prevents nearly all of them. This is the version to run with every new client, scaled to the size of the engagement.",
+    blocks: [
+      { type: "h2", text: "Before you start: the paperwork" },
+      {
+        type: "list",
+        items: [
+          "Signed proposal or statement of work with the counted deliverables and exclusions both sides agreed.",
+          "Deposit paid or scheduled, with payment details confirmed in writing — not assumed.",
+          "One named decision maker for approvals, with an email. Committees give feedback; one person gives decisions.",
+          "Access list requested: accounts, files, logins and brand assets, each with an owner and a date.",
+          "Start date and review windows written into the shared calendar, with your response times stated.",
+        ],
+      },
+      { type: "h2", text: "The kickoff meeting agenda" },
+      {
+        type: "list",
+        items: [
+          "The goal, in the client's own words, and how success will be recognised at the end.",
+          "A walkthrough of the deliverables list: what is in, what is out, and what a change request looks like.",
+          "The timeline with review windows — and the rule that late feedback moves the dates.",
+          "How feedback will be given: consolidated per round, through one channel, by the named decision maker.",
+          "The next step and its date, before anyone leaves the call.",
+        ],
+      },
+      { type: "h2", text: "Inputs with deadlines" },
+      {
+        type: "p",
+        text: "The single most common cause of delay is client inputs arriving late or unusable. Convert the access list into dated inputs: asset, owner, deadline. Then state the consequence kindly and in advance — inputs after the deadline move the milestone, day for day. Clients rarely resent a rule they agreed to before it mattered.",
+      },
+      { type: "h2", text: "Communication cadence" },
+      {
+        type: "p",
+        text: "Pick one channel for project talk and answer inside windows you can keep: for example same-day replies on working days, a short written update each Friday, and calls booked rather than dropped in. A predictable cadence removes most 'just checking in' emails — and most of the anxiety behind them.",
+      },
+      { type: "h2", text: "Feedback rules that keep projects moving" },
+      {
+        type: "list",
+        items: [
+          "One consolidated comment set per round, from the decision maker — not five parallel threads.",
+          "Rounds counted against the proposal, with the price of an extra round known in advance.",
+          "A feedback window in business days; silence after the window means the milestone is accepted, if you agreed that rule in the SOW.",
+          "New requests are welcome — as change requests, priced before work starts, never absorbed as favours.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Put it in the signed scope first",
+        text: "Onboarding rules work when they are agreed in the statement of work, before pressure exists. Draft the counted scope, then formalise the terms both sides sign.",
+      },
+    ],
+    related: ["statement-of-work-template", "proposal-checklist"],
+  },
 ];

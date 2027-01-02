@@ -56,6 +56,7 @@ const CATEGORY_TONE: Record<string, Tone> = {
   Design: "teal",
   Brand: "amber",
   Marketing: "rose",
+  Writing: "teal",
 };
 
 export function categoryTone(category: string): Tone {

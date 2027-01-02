@@ -106,10 +106,10 @@ describe("createProposal", () => {
 });
 
 describe("template catalogue", () => {
-  it("has eight unique slugs", () => {
+  it("has unique slugs", () => {
     const slugs = TEMPLATES.map((t) => t.slug);
-    expect(slugs).toHaveLength(8);
-    expect(new Set(slugs).size).toBe(8);
+    expect(slugs.length).toBeGreaterThanOrEqual(8);
+    expect(new Set(slugs).size).toBe(slugs.length);
   });
 
   it("gives every template a real scope list and exclusions", () => {

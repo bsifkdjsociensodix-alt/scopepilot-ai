@@ -2,6 +2,39 @@
 
 All notable changes to this project are recorded here. Dates are ISO 8601.
 
+## [0.4.27] — 2026-12-31
+
+### Added
+
+- **Expansion Batch 1** (Master Prompt 2027, Phase 3 start) — 14 new
+  indexable pages, each backed by working data, not filler:
+  - Six new proposal templates with full builder data (deliverables,
+    exclusions, pricing defaults): Website Redesign, Landing Page,
+    YouTube Video Editing, Podcast Editing, Content Writing, UI/UX
+    Design. Each gets a template detail page with live preview, a
+    templates-hub card, a homepage card, a builder entry and registry
+    + sitemap inclusion — automatically, from `src/lib/templates.ts`.
+    Catalogue test relaxed from a hard-coded count of 8 to uniqueness.
+  - Six new industry/audience pages (`/for/…`): WordPress developers,
+    UI/UX designers, logo designers, copywriters, YouTube editors,
+    podcast editors — each with trade-specific problems, must-name
+    scope items, a worked scope sample, FAQs, and contextual links to
+    its templates, tools and guides. Added to the footer "Who it is
+    for" column so none are orphans.
+  - Two new guides: `freelance-hourly-rate-guide` (the four-input rate
+    formula with a clearly-labelled illustrative worked example and
+    the effective-rate check) and `client-onboarding-checklist`
+    (paperwork, kickoff agenda, dated inputs, cadence, feedback rules).
+- Sitemap grows 96 → 110 URLs automatically via the registry.
+
+### Notes
+
+- Per the master prompt's own quality rules (§§1, 6, 7), the remaining
+  expansion toward 300–500 ships in further batches of this kind —
+  distinct templates with builder data, distinct industries, data-led
+  guides — rather than hundreds of thin pages in one release, which
+  Google would largely leave unindexed.
+
 ## [0.4.26] — 2026-12-31
 
 ### Changed
