@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Client email and follow-up writer",
+  title: "Client email writer: cover letter & polite follow-up",
   description:
     "Write a short proposal email or a polite follow-up. Each draft asks for one clear reply and avoids pressure tactics or invented urgency.",
   path: "/tools/email-writer",
@@ -32,6 +32,36 @@ export default function EmailWriterPage() {
             { name: "Free tools", path: "/tools" },
             { name: "Email writer", path: "/tools/email-writer" },
           ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "What does the email writer produce?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Two short drafts: a proposal cover email that sends the document, and a polite follow-up that asks for one clear reply. Pick a tone for each, and tell the follow-up how many days have passed.",
+                },
+              },
+            {
+                "@type": "Question",
+                name: "Is the email writer free?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Yes. It runs in demo mode and labels its output. Nothing you type is stored on a server, and every draft is editable before you copy it.",
+                },
+              },
+            {
+                "@type": "Question",
+                name: "How do I follow up without pressure?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Give the client two easy answers — proceed, or change the scope — and a clear next step. Never invent a deadline or a discount that does not exist; a false deadline is a quick way to lose a referral.",
+                },
+              },
+            ],
+          },
         ]}
       />
       <div className="border-b border-line bg-surface-sunken">
@@ -73,6 +103,17 @@ export default function EmailWriterPage() {
             Never invent a deadline or a discount that does not exist. A false deadline is a quick way
             to lose a referral.
           </p>
+        </div>
+      </section>
+      <section className="shell py-10">
+        <div className="doc-prose max-w-prose">
+          <h2>Email writer questions</h2>
+          <h3>What does the email writer produce?</h3>
+          <p>Two short drafts: a proposal cover email that sends the document, and a polite follow-up that asks for one clear reply. Pick a tone for each, and tell the follow-up how many days have passed.</p>
+          <h3>Is the email writer free?</h3>
+          <p>Yes. It runs in demo mode and labels its output. Nothing you type is stored on a server, and every draft is editable before you copy it.</p>
+          <h3>How do I follow up without pressure?</h3>
+          <p>Give the client two easy answers — proceed, or change the scope — and a clear next step. Never invent a deadline or a discount that does not exist; a false deadline is a quick way to lose a referral.</p>
         </div>
       </section>
     </>

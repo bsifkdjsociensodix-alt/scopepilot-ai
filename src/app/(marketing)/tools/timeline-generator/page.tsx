@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Project timeline generator",
+  title: "Project timeline generator: milestones with review points",
   description:
     "Build a four-phase project timeline from your deliverables and week count, with a clear review point and handover step.",
   path: "/tools/timeline-generator",
@@ -32,6 +32,36 @@ export default function TimelineGeneratorPage() {
             { name: "Free tools", path: "/tools" },
             { name: "Timeline generator", path: "/tools/timeline-generator" },
           ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: "What does the timeline generator produce?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Four phases — discovery and kickoff, core production, review and revisions, and delivery and handover — placed across your week count, with a review point before handover. You can copy the numbered timeline into a proposal.",
+                },
+              },
+            {
+                "@type": "Question",
+                name: "Is the timeline generator free?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Yes. It runs in demo mode in your browser session and labels its output. Nothing you type is stored on a server.",
+                },
+              },
+            {
+                "@type": "Question",
+                name: "How do I use the timeline so the project stays on schedule?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Tie each phase to a milestone payment and give every review a working-day window. State in the proposal that the timeline moves if feedback arrives late — most late projects are late at the review step, not the production step.",
+                },
+              },
+            ],
+          },
         ]}
       />
       <div className="border-b border-line bg-surface-sunken">
@@ -64,6 +94,17 @@ export default function TimelineGeneratorPage() {
             Tie each phase to a milestone payment. A phase with a payment has a finish line. A phase
             without one drifts.
           </p>
+        </div>
+      </section>
+      <section className="shell py-10">
+        <div className="doc-prose max-w-prose">
+          <h2>Timeline generator questions</h2>
+          <h3>What does the timeline generator produce?</h3>
+          <p>Four phases — discovery and kickoff, core production, review and revisions, and delivery and handover — placed across your week count, with a review point before handover. You can copy the numbered timeline into a proposal.</p>
+          <h3>Is the timeline generator free?</h3>
+          <p>Yes. It runs in demo mode in your browser session and labels its output. Nothing you type is stored on a server.</p>
+          <h3>How do I use the timeline so the project stays on schedule?</h3>
+          <p>Tie each phase to a milestone payment and give every review a working-day window. State in the proposal that the timeline moves if feedback arrives late — most late projects are late at the review step, not the production step.</p>
         </div>
       </section>
     </>
